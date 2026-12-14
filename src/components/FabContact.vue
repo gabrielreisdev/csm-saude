@@ -9,7 +9,7 @@ const router = useRouter()
 
 <template>
   <div class="fixed bottom-6 right-6 z-[60]">
-    <BirusTooltip content="Fale com nossa equipe" position="left">
+    <!-- <BirusTooltip content="Fale com nossa equipe" position="left"> -->
       <BirusButton
         pill
         aria-label="Fale conosco"
@@ -23,6 +23,6 @@ const router = useRouter()
         <MessageSquareText class="w-4.5 h-4.5 text-white" />
         <span class="hidden sm:inline text-xs sm:text-sm font-semibold">Fale conosco</span>
       </BirusButton>
-    </BirusTooltip>
+    <!-- </BirusTooltip> -->
   </div>
 </template>

@@ -75,6 +75,12 @@ button[role="switch"][aria-checked="true"] > span {
   transform: translateX(1.25rem) !important;
 }
 
+/* Correção de compatibilidade de rotação (Tailwind v3 birus-ui vs Tailwind v4 utilities) */
+.rotate-180 {
+  --tw-rotate: 0deg;
+  transform: none;
+}
+
 [data-scroll-offset] {
   scroll-margin-top: calc(var(--header-height, 76px) + 4.75rem);
 }
