@@ -58,9 +58,7 @@ const router = createRouter({
     },
     {
       path: '/programas/resultados-e-evidencias',
-      name: 'programas-resultados',
-      component: ContentPageView,
-      meta: { title: 'Resultados e evidências' },
+      redirect: '/#feedbacks',
     },
 
     // =========================================================================

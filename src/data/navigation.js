@@ -101,12 +101,6 @@ export const NAV_SECTIONS = [
         icon: 'Smartphone',
         description: 'Jornada unificada para pacientes, médicos e gestores.',
       },
-      {
-        slug: 'resultados-e-evidencias',
-        label: 'Resultados e evidências',
-        icon: 'LineChart',
-        description: 'Indicadores de resolutividade, aprovação médica e estabilidade.',
-      },
     ],
   },
   {

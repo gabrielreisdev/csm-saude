@@ -23,7 +23,7 @@ const isConsentPage = computed(() => route.path === '/termo-de-consentimento')
     cta-to="/#fale-conosco-ouvidoria"
     hide-sub-nav
   >
-    <div class="max-w-5xl mx-auto px-5 md:px-10 py-12 md:py-16 space-y-10">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16 space-y-10">
       <!-- Card do PDF Oficial -->
       <BirusCard padding="none" class="rounded-3xl bg-[#F6F9FC] border-[#E2EAF2]">
         <div class="p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">

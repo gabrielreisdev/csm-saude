@@ -558,58 +558,6 @@ export const PAGES_CONTENT = {
     ],
   },
 
-  'programas/resultados-e-evidencias': {
-    sectionKey: 'programas',
-    badge: 'Programas • Indicadores & Evidências',
-    title: 'Resultados e evidências',
-    subtitle:
-      'Métricas assistenciais e técnicas que comprovam a resolutividade, a aprovação dos pacientes e a confiabilidade da CSM Saúde.',
-    ctaLabel: 'Solicitar estudo técnico ou proposta',
-    ctaTo: '/fale-conosco',
-    blocks: [
-      {
-        type: 'stats',
-        items: [
-          {
-            label: 'Aprovação na experiência médica completa',
-            value: '100%',
-            trend: 'Satisfação total',
-            trendDirection: 'up',
-            progress: 100,
-            caption: 'Avaliação positiva em toda a jornada assistencial.',
-          },
-          {
-            label: 'Resolutividade no 1º contato',
-            value: '99,2%',
-            trend: 'Alta eficiência',
-            trendDirection: 'up',
-            progress: 99,
-            caption: 'Casos resolvidos sem necessidade de retorno imediato.',
-          },
-          {
-            label: 'Estabilidade técnica da plataforma',
-            value: '98,8%',
-            trend: 'Zero fricção',
-            trendDirection: 'up',
-            progress: 99,
-            caption: 'Consultas concluídas sem dificuldades técnicas de acesso.',
-          },
-          {
-            label: 'Nota máxima em recomendação',
-            value: '75%',
-            trend: 'NPS Top Score',
-            trendDirection: 'up',
-            progress: 75,
-            caption: 'Pacientes que deram nota máxima ao recomendar o serviço.',
-          },
-        ],
-      },
-      {
-        type: 'charts',
-      },
-    ],
-  },
-
   // ============================================================================
   // PARA GESTÃO PÚBLICA (4 páginas + 1 dedicada PropostaView)
   // ============================================================================

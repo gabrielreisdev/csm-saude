@@ -60,12 +60,6 @@ const programs = [
                   <ArrowRight class="w-3.5 h-3.5" />
                 </BirusButton>
               </RouterLink>
-              <RouterLink to="/programas/resultados-e-evidencias">
-                <BirusButton variant="ghost" size="sm" class="rounded-full text-[#2484D6] hover:bg-[#EAF2F8] gap-1.5">
-                  <LineChart class="w-3.5 h-3.5" />
-                  Resultados e evidências
-                </BirusButton>
-              </RouterLink>
             </div>
           </div>
         </div>

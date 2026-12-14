@@ -52,10 +52,20 @@ const sectionObj = computed(() => (props.sectionKey ? getSectionByKey(props.sect
 
 const breadcrumbItems = computed(() => {
   const items = [{ label: 'Início', value: '/' }]
-  if (sectionObj.value) {
-    items.push({ label: sectionObj.value.label, sectionId: sectionObj.value.id })
+  const sectionLabel = sectionObj.value?.label?.trim()
+  const pageTitle = props.title?.trim()
+  const skipMiddleSection = props.sectionKey === 'programas' || props.sectionKey === 'conteudos'
+
+  if (
+    !skipMiddleSection &&
+    sectionObj.value &&
+    sectionLabel &&
+    sectionLabel.toLowerCase() !== pageTitle.toLowerCase()
+  ) {
+    items.push({ label: sectionLabel, sectionId: sectionObj.value.id })
   }
-  items.push({ label: props.title, value: route.path, current: true })
+
+  items.push({ label: pageTitle, value: route.path, current: true })
   return items
 })
 
@@ -78,68 +88,54 @@ function handleBreadcrumbNavigate(item) {
 
 <template>
   <div>
-    <!-- Hero Editorial da Página -->
-    <section
-      class="relative overflow-hidden border-b bg-linear-to-br from-[#072642] via-[#0D3B66] to-[#13466D] text-white border-white/10"
-    >
+    <!-- Hero Editorial da Página (claro, moderno e com separação visual clara) -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-[#E9F3FC] via-[#F1F7FD] to-[#E4EFFA] border-b border-[#CFE0F2]">
+      <!-- Detalhes gráficos sutis no lado direito para diferenciar do corpo da página -->
       <div
-        class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#2484D6]/20 blur-3xl"
+        class="pointer-events-none absolute inset-0 opacity-[0.45]"
+        style="background-image: radial-gradient(#9BC2E6 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(ellipse 65% 95% at 92% 45%, black 15%, transparent 75%);"
+      ></div>
+      <div
+        class="pointer-events-none absolute -top-28 -right-24 w-[420px] h-[420px] rounded-full bg-[#2484D6]/[0.11] blur-3xl"
+      ></div>
+      <div
+        class="pointer-events-none hidden lg:block absolute -right-16 top-1/2 -translate-y-1/2 w-[340px] h-[340px] rounded-full border border-[#2484D6]/15"
+      ></div>
+      <div
+        class="pointer-events-none hidden lg:block absolute -right-4 top-1/2 -translate-y-1/2 w-[230px] h-[230px] rounded-full border border-[#2484D6]/12 bg-white/25 backdrop-blur-[2px]"
       ></div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-5 py-6 md:px-10 lg:py-8 space-y-3">
-        <BirusBreadcrumb
-          :items="breadcrumbItems"
-          class="[&_button]:text-white/75 [&_button:hover]:text-white [&_span]:text-white"
-          @navigate="handleBreadcrumbNavigate"
-        />
+      <div class="relative z-10 max-w-7xl mx-auto px-5 md:px-10 pt-7 pb-9 md:pt-9 md:pb-12">
+        <div class="inline-flex items-center rounded-full bg-white/90 border border-[#D2E3F4] px-3.5 py-1 shadow-2xs">
+          <BirusBreadcrumb
+            :items="breadcrumbItems"
+            class="text-xs [&_button]:text-[#5A7189] [&_button:hover]:text-[#2484D6] [&_span]:text-[#0D3B66] [&_span]:font-semibold"
+            @navigate="handleBreadcrumbNavigate"
+          />
+        </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div
-            :class="[
-              'flex flex-col items-start gap-4',
-              heroMetrics.length ? 'lg:col-span-8' : 'lg:col-span-12',
-            ]"
+        <div class="mt-6 md:mt-7 max-w-3xl">
+          <span class="block w-12 h-1 rounded-full bg-gradient-to-r from-[#2484D6] to-[#0D3B66] mb-4"></span>
+
+          <BirusHeading
+            as="h1"
+            weight="bold"
+            class="text-2xl sm:text-3xl lg:text-[2.5rem] font-bold leading-[1.12] tracking-[-0.025em] text-[#072642]"
           >
-            <BirusBadge
-              v-if="badge"
-              dot
-              class="bg-white/12 text-[#BAE1FF] border-white/20"
-            >
-              {{ badge }}
-            </BirusBadge>
+            {{ title }}
+          </BirusHeading>
 
-            <BirusHeading
-              as="h1"
-              weight="bold"
-              class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.12] tracking-tight text-white"
-            >
-              {{ title }}
-            </BirusHeading>
-
-            <BirusText
-              v-if="subtitle"
-              class="text-xs sm:text-lg w-full leading-relaxed text-white/80"
-            >
-              {{ subtitle }}
-            </BirusText>
-          </div>
-
-          <div v-if="heroMetrics.length" class="lg:col-span-4 grid grid-cols-2 gap-3">
-            <div
-              v-for="metric in heroMetrics"
-              :key="metric.label"
-              class="rounded-2xl p-4 border bg-white/10 border-white/15 backdrop-blur-sm"
-            >
-              <p class="text-xl sm:text-2xl font-extrabold leading-tight text-white">
-                {{ metric.value }}
-              </p>
-              <p class="text-xs mt-1 leading-snug text-white/75">
-                {{ metric.label }}
-              </p>
-            </div>
-          </div>
+          <BirusText
+            v-if="subtitle"
+            class="mt-3.5 text-sm sm:text-base leading-relaxed text-[#475E75] max-w-2xl"
+          >
+            {{ subtitle }}
+          </BirusText>
         </div>
       </div>
+
+      <!-- Linha inferior de destaque sutil -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#2484D6]/50 via-[#2484D6]/15 to-transparent"></div>
     </section>
 
     <!-- Barra Sticky de Sub-Navegação entre Páginas da Seção -->

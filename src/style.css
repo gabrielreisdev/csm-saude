@@ -12,7 +12,7 @@
 
   html {
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 16px;
     scroll-behavior: smooth;
   }
 
@@ -21,7 +21,10 @@
     background-color: #FFFFFF;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
   }
@@ -41,6 +44,35 @@
 
 .text-shadow-md {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Correção de compatibilidade do BirusSwitch (Tailwind v3 birus-ui vs Tailwind v4 utilities) */
+button[role="switch"] {
+  background-color: #CBD5E1 !important;
+  transition: background-color 0.2s ease-in-out;
+}
+
+button[role="switch"]:hover:not(:disabled) {
+  background-color: #94A3B8 !important;
+}
+
+button[role="switch"][aria-checked="true"] {
+  background-color: #2484D6 !important;
+}
+
+button[role="switch"][aria-checked="true"]:hover:not(:disabled) {
+  background-color: #196BB5 !important;
+}
+
+button[role="switch"] > span {
+  translate: none !important;
+  transform: translateX(0) !important;
+  background-color: #FFFFFF !important;
+  box-shadow: 0 1px 3px rgba(7, 38, 66, 0.25);
+}
+
+button[role="switch"][aria-checked="true"] > span {
+  transform: translateX(1.25rem) !important;
 }
 
 [data-scroll-offset] {
@@ -81,6 +113,7 @@ html.reveal-ready [data-reveal="up"].is-visible {
     opacity: 0;
     transform: translateY(1.25rem);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -91,6 +124,7 @@ html.reveal-ready [data-reveal="up"].is-visible {
   [data-reveal="load"] {
     animation: none;
   }
+
   html.reveal-ready [data-reveal="up"] {
     opacity: 1;
     transition: none;

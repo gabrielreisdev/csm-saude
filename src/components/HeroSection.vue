@@ -59,7 +59,7 @@ const audienceShortcuts = [
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <!-- Esquerda -->
         <div class="lg:col-span-6 flex flex-col gap-6">
-          <div class="flex flex-wrap items-center gap-2.5" data-reveal="load">
+          <div class="flex flex-wrap items-center gap-2.5 relative z-40" data-reveal="load">
             <BirusBadge
               dot
               variant="info"
