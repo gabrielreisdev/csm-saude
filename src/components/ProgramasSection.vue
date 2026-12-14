@@ -35,8 +35,8 @@ const programs = [
 </script>
 
 <template>
-  <section id="programas" class="py-16 md:py-22 bg-[#F6F9FC] border-y border-[#E2EAF2]">
-    <div class="max-w-7xl mx-auto px-5 md:px-10 space-y-10" data-reveal="up">
+  <section id="programas" class="py-10 md:py-12 bg-[#F6F9FC] border-y border-[#E2EAF2]">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 space-y-8" data-reveal="up">
       <!-- Header alinhado -->
       <div class="space-y-4">
         <BirusBadge variant="secondary" class="bg-white text-[#0D3B66] border border-[#CBD8E6] px-3 py-1 text-xs font-semibold uppercase tracking-wider">

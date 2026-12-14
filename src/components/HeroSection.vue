@@ -55,7 +55,7 @@ const audienceShortcuts = [
       class="pointer-events-none absolute -top-28 right-[-8rem] w-[36rem] h-[36rem] rounded-full bg-[#2484D6]/12 blur-3xl"
     ></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-5 pt-10 pb-14 sm:px-8 lg:px-10 lg:pt-14 lg:pb-20">
+    <div class="relative z-10 max-w-7xl mx-auto px-5 pt-8 pb-10 sm:px-8 lg:px-10 lg:pt-12 lg:pb-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <!-- Esquerda -->
         <div class="lg:col-span-6 flex flex-col gap-6">
@@ -68,7 +68,7 @@ const audienceShortcuts = [
               Tecnologia &amp; Acolhimento Humano
             </BirusBadge>
 
-            <BirusHoverCard side="bottom" align="start" size="lg" class="bg-white text-[#0B1F33] border-[#E2EAF2] shadow-2xl z-[9999px]">
+            <BirusHoverCard side="bottom" align="start" size="lg" class="bg-white text-[#0B1F33] border-[#E2EAF2] shadow-2xl">
               <template #trigger>
                 <button
                   type="button"

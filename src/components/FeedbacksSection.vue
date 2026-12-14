@@ -91,8 +91,8 @@ const testimonials = [
 </script>
 
 <template>
-  <section id="feedbacks" class="py-16 md:py-22 bg-[#F6F9FC] border-y border-[#E2EAF2]">
-    <div class="max-w-7xl mx-auto px-5 md:px-10 space-y-12" data-reveal="up">
+  <section id="feedbacks" class="py-10 md:py-12 bg-[#F6F9FC] border-y border-[#E2EAF2]">
+    <div class="max-w-7xl mx-auto px-5 md:px-10 space-y-9" data-reveal="up">
       <!-- Cabeçalho principal -->
       <div class="flex flex-col items-start gap-3 max-w-2xl">
         <BirusBadge variant="secondary" class="bg-[#E8F4FD] text-[#0D3B66] border-0 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
