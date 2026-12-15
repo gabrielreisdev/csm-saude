@@ -18,6 +18,7 @@ import {
   MessageCircle,
   MessageSquarePlus,
   Trash2,
+  Upload,
   X,
 } from '@lucide/vue'
 import { usePageReviews } from '@/composables/usePageReviews'
@@ -36,7 +37,10 @@ const {
   buildMarkdownReport,
   exportMarkdownFile,
   exportJsonFile,
+  importCommentsFromText,
 } = usePageReviews()
+
+const importFileInputRef = ref(null)
 
 const isSelecting = ref(false)
 const isDrawerOpen = ref(false)
@@ -147,18 +151,36 @@ function getSectionLabel(el) {
   return 'Seção da página'
 }
 
+function findElementForComment(comment) {
+  if (comment.selector) {
+    try {
+      const direct = document.querySelector(comment.selector)
+      if (direct) return direct
+    } catch {
+      // Ignore invalid selector
+    }
+  }
+
+  if (comment.sectionLabel) {
+    const targetLabel = comment.sectionLabel.trim().toLowerCase()
+    const candidates = document.querySelectorAll('section, [data-scroll-offset], footer, header, article, main > div')
+    for (const el of candidates) {
+      if (el.closest('[data-review-ui]')) continue
+      if (getSectionLabel(el).trim().toLowerCase() === targetLabel) {
+        return el
+      }
+    }
+  }
+
+  return document.querySelector('main section, main, section')
+}
+
 function recalculatePositions() {
   const next = {}
   const maxLeft = Math.max(32, document.documentElement.scrollWidth - 28)
 
   for (const comment of currentPageComments.value) {
-    let el = null
-    try {
-      el = document.querySelector(comment.selector)
-    } catch {
-      el = null
-    }
-
+    const el = findElementForComment(comment)
     if (!el) continue
     const rect = el.getBoundingClientRect()
     if (rect.width === 0 && rect.height === 0) continue
@@ -316,6 +338,38 @@ function handleKeydown(e) {
     } else if (activeCommentId.value) {
       closeActivePopover()
     }
+  }
+}
+
+async function handleImportFile(event) {
+  const file = event.target?.files?.[0]
+  if (!file) return
+
+  try {
+    const text = await file.text()
+    const count = importCommentsFromText(text, file.name)
+    if (count > 0) {
+      scheduleRecalculate()
+      toast({
+        title: 'Avaliações importadas!',
+        description: `${count} ${count === 1 ? 'comentário carregado' : 'comentários carregados'} a partir de "${file.name}".`,
+        variant: 'success',
+      })
+    } else {
+      toast({
+        title: 'Nenhum comentário encontrado',
+        description: 'Verifique se o arquivo .json ou .md possui avaliações válidas.',
+        variant: 'destructive',
+      })
+    }
+  } catch {
+    toast({
+      title: 'Erro ao importar arquivo',
+      description: 'Não foi possível ler o arquivo selecionado. Use um .json ou .md exportado.',
+      variant: 'destructive',
+    })
+  } finally {
+    event.target.value = ''
   }
 }
 
@@ -543,15 +597,14 @@ onBeforeUnmount(() => {
     </BirusButton>
 
     <BirusButton
-      v-if="validTotalCount > 0"
       pill
       variant="outline"
-      aria-label="Ver todos os comentários salvos"
+      aria-label="Ver ou importar comentários salvos"
       class="h-12 px-3.5 rounded-full bg-white hover:bg-[#F6F9FC] text-[#072642] border-[#CFE0F2] shadow-[0_10px_24px_-6px_rgba(7,38,66,0.22)] flex items-center gap-1.5 cursor-pointer"
       @click="isDrawerOpen = true"
     >
       <List class="w-4 h-4 text-[#2484D6]" />
-      <span class="text-xs font-bold">{{ validTotalCount }}</span>
+      <span v-if="validTotalCount > 0" class="text-xs font-bold">{{ validTotalCount }}</span>
     </BirusButton>
   </div>
 
@@ -622,12 +675,31 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <BirusSeparator label="Exportar comentários" />
+      <BirusSeparator label="Importar e exportar" />
 
       <div class="rounded-2xl bg-[#F6F9FC] border border-[#E2EAF2] p-3.5 space-y-2.5">
         <p class="text-xs text-[#52657A] leading-relaxed">
-          Os balões ficam salvos automaticamente neste navegador. Exporte quando quiser compartilhar as mudanças.
+          Importe um arquivo <code class="font-mono text-[#0D3B66]">.json</code> ou <code class="font-mono text-[#0D3B66]">.md</code> para replicar os balões nesta tela, ou exporte suas avaliações.
         </p>
+
+        <input
+          ref="importFileInputRef"
+          type="file"
+          accept=".json,.md,application/json,text/markdown,text/plain"
+          class="hidden"
+          @change="handleImportFile"
+        />
+
+        <BirusButton
+          size="sm"
+          block
+          class="bg-[#0D3B66] hover:bg-[#072642] text-white rounded-xl text-xs font-semibold gap-1.5 border-0"
+          @click="importFileInputRef?.click()"
+        >
+          <Upload class="w-3.5 h-3.5" />
+          Importar .json ou .md
+        </BirusButton>
+
         <div class="grid grid-cols-3 gap-2">
           <BirusButton
             size="sm"

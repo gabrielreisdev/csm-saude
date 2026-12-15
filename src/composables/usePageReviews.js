@@ -90,6 +90,14 @@ export function usePageReviews() {
       group.items.forEach((item, idx) => {
         lines.push(`### ${idx + 1}. ${item.sectionLabel}`)
         lines.push(`*Atualizado em ${new Date(item.updatedAt).toLocaleString('pt-BR')}*`)
+        lines.push(
+          `<!-- csm-pin:${JSON.stringify({
+            id: item.id,
+            selector: item.selector,
+            relX: item.relX,
+            relY: item.relY,
+          })} -->`
+        )
         lines.push('')
         lines.push(item.text.trim())
         lines.push('')
@@ -120,6 +128,142 @@ export function usePageReviews() {
     downloadFile('comentarios-csm-saude.json', JSON.stringify(valid, null, 2), 'application/json;charset=utf-8')
   }
 
+  function normalizeImportedItem(raw, index = 0) {
+    if (!raw || typeof raw !== 'object') return null
+    const text = String(raw.text ?? raw.note ?? raw.comment ?? '').trim()
+    if (!text) return null
+
+    const path = String(raw.path || '/').trim() || '/'
+    const now = new Date().toISOString()
+
+    return {
+      id: String(raw.id || `imp-${Date.now()}-${index}-${Math.random().toString(36).slice(2, 6)}`),
+      path: path.startsWith('/') ? path : `/${path}`,
+      pageTitle: String(raw.pageTitle || path),
+      selector: String(raw.selector || ''),
+      sectionLabel: String(raw.sectionLabel || 'Seção da página'),
+      relX: typeof raw.relX === 'number' && Number.isFinite(raw.relX) ? raw.relX : 0.9,
+      relY: typeof raw.relY === 'number' && Number.isFinite(raw.relY) ? raw.relY : 28 + (index % 5) * 44,
+      text,
+      createdAt: raw.createdAt || now,
+      updatedAt: raw.updatedAt || now,
+    }
+  }
+
+  function parseMarkdownComments(mdText) {
+    const lines = String(mdText || '').replace(/\r\n/g, '\n').split('\n')
+    const parsed = []
+
+    let currentPath = '/'
+    let currentPageTitle = 'Início'
+    let currentItem = null
+
+    function flushCurrent() {
+      if (!currentItem) return
+      const body = currentItem.bodyLines.join('\n').trim()
+      if (body) {
+        const normalized = normalizeImportedItem(
+          {
+            id: currentItem.meta?.id,
+            path: currentPath,
+            pageTitle: currentPageTitle,
+            selector: currentItem.meta?.selector || '',
+            sectionLabel: currentItem.sectionLabel,
+            relX: currentItem.meta?.relX,
+            relY: currentItem.meta?.relY,
+            text: body,
+          },
+          parsed.length
+        )
+        if (normalized) parsed.push(normalized)
+      }
+      currentItem = null
+    }
+
+    for (const line of lines) {
+      const pageMatch = line.match(/^##\s+(.+?)\s+\(`([^`]+)`\)\s*$/)
+      if (pageMatch) {
+        flushCurrent()
+        currentPageTitle = pageMatch[1].trim()
+        currentPath = pageMatch[2].trim()
+        continue
+      }
+
+      const sectionMatch = line.match(/^###\s+(?:\d+\.\s*)?(.+?)\s*$/)
+      if (sectionMatch) {
+        flushCurrent()
+        currentItem = {
+          sectionLabel: sectionMatch[1].trim(),
+          meta: null,
+          bodyLines: [],
+        }
+        continue
+      }
+
+      if (!currentItem) {
+        // Suporte a formato antigo de anotações (sem ### de seção)
+        if (
+          currentPath &&
+          line.trim() &&
+          !line.startsWith('#') &&
+          !line.startsWith('Exportado em:') &&
+          !line.startsWith('*Atualizado em')
+        ) {
+          currentItem = {
+            sectionLabel: currentPageTitle,
+            meta: null,
+            bodyLines: [line],
+          }
+        }
+        continue
+      }
+
+      const metaMatch = line.match(/^<!--\s*csm-pin:(\{.*\})\s*-->$/)
+      if (metaMatch) {
+        try {
+          currentItem.meta = JSON.parse(metaMatch[1])
+        } catch {
+          // Ignore malformed metadata
+        }
+        continue
+      }
+
+      if (/^\*Atualizado em .+\*$/.test(line.trim())) {
+        continue
+      }
+
+      currentItem.bodyLines.push(line)
+    }
+
+    flushCurrent()
+    return parsed
+  }
+
+  function importCommentsFromText(content, filename = '') {
+    const raw = String(content || '').trim()
+    if (!raw) return 0
+
+    let imported = []
+    const isJson = filename.toLowerCase().endsWith('.json') || raw.startsWith('[') || raw.startsWith('{')
+
+    if (isJson) {
+      const data = JSON.parse(raw)
+      const list = Array.isArray(data) ? data : Array.isArray(data?.comments) ? data.comments : [data]
+      imported = list.map((item, idx) => normalizeImportedItem(item, idx)).filter(Boolean)
+    } else {
+      imported = parseMarkdownComments(raw)
+    }
+
+    if (!imported.length) return 0
+
+    const byId = new Map(comments.value.map((c) => [c.id, c]))
+    for (const item of imported) {
+      byId.set(item.id, item)
+    }
+    comments.value = Array.from(byId.values())
+    return imported.length
+  }
+
   return {
     comments,
     totalCount,
@@ -130,5 +274,6 @@ export function usePageReviews() {
     buildMarkdownReport,
     exportMarkdownFile,
     exportJsonFile,
+    importCommentsFromText,
   }
 }
