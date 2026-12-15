@@ -192,19 +192,22 @@ function submitDpo() {
     <div class="max-w-7xl mx-auto px-5 md:px-10 space-y-12" data-reveal="up">
       <!-- Header alinhado -->
       <div class="space-y-4">
-        <BirusBadge variant="secondary" class="bg-white text-[#2484D6] border border-[#CBD8E6] px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+        <BirusBadge variant="secondary"
+          class="bg-white text-[#2484D6] border border-[#CBD8E6] px-3 py-1 text-xs font-semibold uppercase tracking-wider">
           Fale conosco
         </BirusBadge>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 lg:items-start">
           <div class="lg:col-span-6">
-            <BirusHeading as="h2" weight="bold" class="text-[#072642] text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+            <BirusHeading as="h2" weight="bold"
+              class="text-[#072642] text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
               Atendimento direcionado para você ou sua instituição
             </BirusHeading>
           </div>
           <div class="lg:col-span-6">
             <BirusText class="text-base sm:text-lg text-[#52657A] leading-relaxed">
-              Escolha seu perfil, consulte nossos canais e horários, envie uma mensagem pelo formulário curto ou acesse a Ouvidoria e canal de dados pessoais.
+              Escolha seu perfil, consulte nossos canais e horários, envie uma mensagem pelo formulário curto ou acesse
+              a Ouvidoria e canal de dados pessoais.
             </BirusText>
           </div>
         </div>
@@ -213,12 +216,8 @@ function submitDpo() {
       <!-- 1. Escolha do perfil -->
       <div id="fale-conosco-perfil" class="space-y-3">
         <p class="text-xs font-bold uppercase tracking-wider text-[#0D3B66]">1. Escolha do perfil</p>
-        <BirusRadioGroup
-          v-model="activeTabs['fale-conosco-perfil']"
-          variant="cards"
-          orientation="horizontal"
-          :options="profileOptions"
-        />
+        <BirusRadioGroup v-model="activeTabs['fale-conosco-perfil']" variant="cards" orientation="horizontal"
+          :options="profileOptions" />
       </div>
 
       <!-- 2. Canais e horários + 3. Formulário curto -->
@@ -230,18 +229,15 @@ function submitDpo() {
             <div class="p-6 space-y-5">
               <div class="space-y-2">
                 <p class="text-xs font-bold uppercase tracking-wider text-[#2484D6]">E-mail institucional</p>
-                <div class="flex items-center justify-between gap-2 rounded-xl bg-[#F6F9FC] border border-[#E2EAF2] px-3.5 py-2.5">
+                <div
+                  class="flex items-center justify-between gap-2 rounded-xl bg-[#F6F9FC] border border-[#E2EAF2] px-3.5 py-2.5">
                   <span class="text-sm font-semibold text-[#072642] flex items-center gap-2 truncate">
                     <Mail class="w-4 h-4 text-[#2484D6] shrink-0" />
-                    contato@csmsaude.com.br
+                    contato@csmsaude.med.br
                   </span>
-                  <BirusCopyButton
-                    value="contato@csmsaude.com.br"
-                    label="Copiar"
-                    copied-label="Copiado"
+                  <BirusCopyButton value="contato@csmsaude.med.br" label="Copiar" copied-label="Copiado"
                     variant="button"
-                    class="h-7 px-3 text-xs bg-white hover:bg-[#EAF2F8] text-[#0D3B66] border border-[#CBD8E6] rounded-lg shrink-0"
-                  />
+                    class="h-7 px-3 text-xs bg-white hover:bg-[#EAF2F8] text-[#0D3B66] border border-[#CBD8E6] rounded-lg shrink-0" />
                 </div>
               </div>
 
@@ -259,12 +255,8 @@ function submitDpo() {
                   <Building2 class="w-4 h-4 text-[#0D3B66] shrink-0 mt-0.5" />
                   <span>Edifício Empresarial Alto do Parque — Salvador/BA</span>
                 </p>
-                <a
-                  href="https://maps.app.goo.gl/3C3x2fahH1vGvBHw8"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-xs text-[#2484D6] hover:underline flex items-start gap-2 pt-1"
-                >
+                <a href="https://maps.app.goo.gl/3C3x2fahH1vGvBHw8" target="_blank" rel="noopener noreferrer"
+                  class="text-xs text-[#2484D6] hover:underline flex items-start gap-2 pt-1">
                   <MapPin class="w-4 h-4 shrink-0 mt-0.5" />
                   Rua Professor Leopoldo Amaral 366, Pavimento 1001, Salas 09 e 10, Pituba, CEP 41.830-494
                 </a>
@@ -281,64 +273,24 @@ function submitDpo() {
               <BirusSelect v-model="form.subject" label="Assunto" :options="currentSubjects" />
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <BirusInput
-                  v-model="form.name"
-                  label="Nome"
-                  placeholder="Como você gosta de ser chamado(a)?"
-                  clearable
-                  required
-                  :error-message="errors.name"
-                  @update:model-value="clearFieldError('name')"
-                />
-                <BirusInput
-                  :model-value="form.phone"
-                  type="tel"
-                  label="Telefone"
-                  placeholder="(71) 99999-9999"
-                  :maxlength="15"
-                  required
-                  :error-message="errors.phone"
-                  @update:model-value="handlePhoneUpdate"
-                />
+                <BirusInput v-model="form.name" label="Nome" placeholder="Como você gosta de ser chamado(a)?" clearable
+                  required :error-message="errors.name" @update:model-value="clearFieldError('name')" />
+                <BirusInput :model-value="form.phone" type="tel" label="Telefone" placeholder="(71) 99999-9999"
+                  :maxlength="15" required :error-message="errors.phone" @update:model-value="handlePhoneUpdate" />
               </div>
 
-              <BirusInput
-                v-model="form.email"
-                type="email"
-                label="E-mail"
-                placeholder="seuemail@exemplo.com"
-                clearable
-                required
-                :error-message="errors.email"
-                @update:model-value="clearFieldError('email')"
-              />
+              <BirusInput v-model="form.email" type="email" label="E-mail" placeholder="seuemail@exemplo.com" clearable
+                required :error-message="errors.email" @update:model-value="clearFieldError('email')" />
 
-              <BirusTextarea
-                v-model="form.message"
-                label="Mensagem"
-                :rows="3"
-                :maxlength="600"
-                auto-resize
-                required
-                placeholder="Escreva aqui o que você precisa."
-                :error-message="errors.message"
-                @update:model-value="clearFieldError('message')"
-              />
+              <BirusTextarea v-model="form.message" label="Mensagem" :rows="3" :maxlength="600" auto-resize required
+                placeholder="Escreva aqui o que você precisa." :error-message="errors.message"
+                @update:model-value="clearFieldError('message')" />
 
-              <BirusCheckbox
-                v-model="form.consent"
-                size="sm"
-                label="Estou ciente do tratamento dos meus dados de contato conforme a Política de Privacidade."
-              />
+              <BirusCheckbox v-model="form.consent" size="sm"
+                label="Estou ciente do tratamento dos meus dados de contato conforme a Política de Privacidade." />
 
-              <BirusButton
-                type="submit"
-                block
-                size="lg"
-                :loading="isLoading"
-                :disabled="!form.consent"
-                class="bg-[#2484D6] hover:bg-[#196BB5] text-white rounded-full h-12 font-semibold border-0"
-              >
+              <BirusButton type="submit" block size="lg" :loading="isLoading" :disabled="!form.consent"
+                class="bg-[#2484D6] hover:bg-[#196BB5] text-white rounded-full h-12 font-semibold border-0">
                 {{ isLoading ? 'Enviando...' : 'Enviar mensagem' }}
               </BirusButton>
             </form>
@@ -365,22 +317,19 @@ function submitDpo() {
                 </div>
               </div>
 
-              <div class="flex items-center justify-between gap-2 rounded-xl bg-white/10 border border-white/15 px-4 py-2.5">
+              <div
+                class="flex items-center justify-between gap-2 rounded-xl bg-white/10 border border-white/15 px-4 py-2.5">
                 <span class="text-sm font-medium">dpo@csmtec.com.br</span>
-                <BirusCopyButton
-                  value="dpo@csmtec.com.br"
-                  label="Copiar"
-                  copied-label="Copiado"
-                  variant="button"
-                  class="h-7 px-3 text-xs bg-white/15 hover:bg-white/25 text-white border border-white/20 rounded-lg shrink-0"
-                />
+                <BirusCopyButton value="dpo@csmtec.com.br" label="Copiar" copied-label="Copiado" variant="button"
+                  class="h-7 px-3 text-xs bg-white/15 hover:bg-white/25 text-white border border-white/20 rounded-lg shrink-0" />
               </div>
 
               <p class="text-xs text-white/80 leading-relaxed">
                 Atendimento aos direitos dos titulares previstos nos arts. 17 a 22 da LGPD em até 15 dias.
               </p>
 
-              <RouterLink to="/politica-de-privacidade" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7CC8FF] hover:text-white">
+              <RouterLink to="/politica-de-privacidade"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7CC8FF] hover:text-white">
                 Ler Política de Privacidade
                 <ArrowRight class="w-3.5 h-3.5" />
               </RouterLink>
@@ -390,20 +339,12 @@ function submitDpo() {
           <BirusCard padding="none" class="lg:col-span-6 rounded-3xl border-[#E2EAF2] bg-white">
             <form class="p-7 space-y-4" @submit.prevent="submitDpo">
               <h3 class="text-lg font-bold text-[#072642]">Canal direto de Ouvidoria &amp; LGPD</h3>
-              <BirusAlert
-                v-if="dpoSent"
-                variant="success"
-                title="Protocolo registrado"
-                description="Retornaremos no e-mail informado dentro do prazo legal."
-              />
-              <BirusInput v-model="dpoEmail" type="email" label="E-mail de retorno" placeholder="titular@exemplo.com" required />
-              <BirusTextarea
-                v-model="dpoMessage"
-                label="Solicitação ao DPO / Ouvidoria"
-                :rows="2"
-                placeholder="Ex: Acesso ao prontuário, correção ou dúvida sobre dados pessoais."
-                required
-              />
+              <BirusAlert v-if="dpoSent" variant="success" title="Protocolo registrado"
+                description="Retornaremos no e-mail informado dentro do prazo legal." />
+              <BirusInput v-model="dpoEmail" type="email" label="E-mail de retorno" placeholder="titular@exemplo.com"
+                required />
+              <BirusTextarea v-model="dpoMessage" label="Solicitação ao DPO / Ouvidoria" :rows="2"
+                placeholder="Ex: Acesso ao prontuário, correção ou dúvida sobre dados pessoais." required />
               <BirusButton type="submit" class="bg-[#0D3B66] hover:bg-[#072642] text-white rounded-full px-6 border-0">
                 Enviar à Ouvidoria / DPO
               </BirusButton>

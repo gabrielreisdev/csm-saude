@@ -126,14 +126,9 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <PageShell
-    badge="Contato • Atendimento Direcionado"
-    title="Fale conosco"
+  <PageShell badge="Contato • Atendimento Direcionado" title="Fale conosco"
     subtitle="Conheça nossos canais e horários e envie sua mensagem diretamente para a equipe da CSM Saúde."
-    cta-label="Ver Perguntas Frequentes"
-    cta-to="/para-voce#perguntas-frequentes"
-    hide-sub-nav
-  >
+    cta-label="Ver Perguntas Frequentes" cta-to="/para-voce#perguntas-frequentes" hide-sub-nav>
     <div class="max-w-7xl mx-auto px-5 md:px-10 pt-6 pb-10 md:pt-8 md:pb-12 space-y-8">
       <!-- Canais e horários + Formulário curto (seção unificada) -->
       <section id="formulario" data-scroll-offset class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -149,23 +144,21 @@ async function handleSubmit() {
             <div class="p-6 space-y-5">
               <div class="space-y-2">
                 <p class="text-xs font-bold uppercase tracking-wider text-[#2484D6]">E-mail Institucional</p>
-                <div class="flex items-center justify-between gap-2 rounded-xl bg-white border border-[#E2EAF2] px-3.5 py-2.5">
+                <div
+                  class="flex items-center justify-between gap-2 rounded-xl bg-white border border-[#E2EAF2] px-3.5 py-2.5">
                   <span class="text-sm font-semibold text-[#072642] flex items-center gap-2 truncate">
                     <Mail class="w-4 h-4 text-[#2484D6] shrink-0" />
-                    contato@csmsaude.com.br
+                    contato@csmsaude.med.br
                   </span>
-                  <BirusCopyButton
-                    value="contato@csmsaude.com.br"
-                    label="Copiar"
-                    copied-label="Copiado"
+                  <BirusCopyButton value="contato@csmsaude.med.br" label="Copiar" copied-label="Copiado"
                     variant="button"
-                    class="h-7 px-3 text-xs bg-white hover:bg-[#EAF2F8] text-[#0D3B66] border border-[#CBD8E6] rounded-lg shrink-0"
-                  />
+                    class="h-7 px-3 text-xs bg-white hover:bg-[#EAF2F8] text-[#0D3B66] border border-[#CBD8E6] rounded-lg shrink-0" />
                 </div>
               </div>
 
               <div class="space-y-1.5">
-                <p class="text-xs font-bold uppercase tracking-wider text-[#2484D6]">Horário de Atendimento Administrativo</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-[#2484D6]">Horário de Atendimento
+                  Administrativo</p>
                 <p class="text-sm text-[#3B4F66] flex items-center gap-2">
                   <Clock3 class="w-4 h-4 text-[#0D3B66] shrink-0" />
                   Segunda a sexta-feira, das 08h às 18h (horário de Brasília)
@@ -178,12 +171,8 @@ async function handleSubmit() {
                   <Building2 class="w-4 h-4 text-[#0D3B66] shrink-0 mt-0.5" />
                   <span>Edifício Empresarial Alto do Parque — Salvador/BA</span>
                 </p>
-                <a
-                  href="https://maps.app.goo.gl/3C3x2fahH1vGvBHw8"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-xs text-[#2484D6] hover:underline flex items-start gap-2 pt-1"
-                >
+                <a href="https://maps.app.goo.gl/3C3x2fahH1vGvBHw8" target="_blank" rel="noopener noreferrer"
+                  class="text-xs text-[#2484D6] hover:underline flex items-start gap-2 pt-1">
                   <MapPin class="w-4 h-4 shrink-0 mt-0.5" />
                   Rua Professor Leopoldo Amaral 366, Pavimento 1001, Salas 09 e 10, Pituba, CEP 41.830-494
                 </a>
@@ -192,10 +181,8 @@ async function handleSubmit() {
               <BirusSeparator />
 
               <div class="flex flex-col gap-2">
-                <RouterLink
-                  to="/para-voce/suporte-ao-aplicativo"
-                  class="inline-flex items-center justify-between rounded-xl bg-white border border-[#E2EAF2] px-4 py-3 text-sm font-semibold text-[#0D3B66] hover:border-[#2484D6] transition-colors"
-                >
+                <RouterLink to="/para-voce/suporte-ao-aplicativo"
+                  class="inline-flex items-center justify-between rounded-xl bg-white border border-[#E2EAF2] px-4 py-3 text-sm font-semibold text-[#0D3B66] hover:border-[#2484D6] transition-colors">
                   <span class="flex items-center gap-2">
                     <Smartphone class="w-4 h-4 text-[#2484D6]" />
                     Suporte ao App O Bom Doutor
@@ -203,10 +190,8 @@ async function handleSubmit() {
                   <ArrowRight class="w-4 h-4" />
                 </RouterLink>
 
-                <RouterLink
-                  to="/para-empresas/solicite-uma-proposta"
-                  class="inline-flex items-center justify-between rounded-xl bg-white border border-[#E2EAF2] px-4 py-3 text-sm font-semibold text-[#0D3B66] hover:border-[#2484D6] transition-colors"
-                >
+                <RouterLink to="/para-empresas/solicite-uma-proposta"
+                  class="inline-flex items-center justify-between rounded-xl bg-white border border-[#E2EAF2] px-4 py-3 text-sm font-semibold text-[#0D3B66] hover:border-[#2484D6] transition-colors">
                   <span class="flex items-center gap-2">
                     <UserCheck class="w-4 h-4 text-[#2484D6]" />
                     Proposta para Empresas ou Gestão Pública
@@ -228,72 +213,29 @@ async function handleSubmit() {
 
           <BirusCard padding="none" class="rounded-3xl border-[#E2EAF2] bg-white shadow-md">
             <form novalidate class="p-6 sm:p-8 space-y-4" @submit.prevent="handleSubmit">
-              <BirusSelect
-                v-model="form.subject"
-                label="Assunto direcionado"
-                :options="currentSubjects"
-              />
+              <BirusSelect v-model="form.subject" label="Assunto direcionado" :options="currentSubjects" />
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <BirusInput
-                  v-model="form.name"
-                  label="Nome"
-                  placeholder="Como você gosta de ser chamado(a)?"
-                  clearable
-                  required
-                  :error-message="errors.name"
-                  @update:model-value="clearFieldError('name')"
-                />
+                <BirusInput v-model="form.name" label="Nome" placeholder="Como você gosta de ser chamado(a)?" clearable
+                  required :error-message="errors.name" @update:model-value="clearFieldError('name')" />
 
-                <BirusInput
-                  :model-value="form.phone"
-                  type="tel"
-                  label="Telefone / WhatsApp"
-                  placeholder="(71) 99999-9999"
-                  :maxlength="15"
-                  required
-                  :error-message="errors.phone"
-                  @update:model-value="handlePhoneUpdate"
-                />
+                <BirusInput :model-value="form.phone" type="tel" label="Telefone / WhatsApp"
+                  placeholder="(71) 99999-9999" :maxlength="15" required :error-message="errors.phone"
+                  @update:model-value="handlePhoneUpdate" />
               </div>
 
-              <BirusInput
-                v-model="form.email"
-                type="email"
-                label="E-mail"
-                placeholder="seuemail@exemplo.com"
-                clearable
-                required
-                :error-message="errors.email"
-                @update:model-value="clearFieldError('email')"
-              />
+              <BirusInput v-model="form.email" type="email" label="E-mail" placeholder="seuemail@exemplo.com" clearable
+                required :error-message="errors.email" @update:model-value="clearFieldError('email')" />
 
-              <BirusTextarea
-                v-model="form.message"
-                label="Mensagem"
-                :rows="4"
-                :maxlength="600"
-                auto-resize
-                required
-                placeholder="Conte brevemente como podemos ajudar."
-                :error-message="errors.message"
-                @update:model-value="clearFieldError('message')"
-              />
+              <BirusTextarea v-model="form.message" label="Mensagem" :rows="4" :maxlength="600" auto-resize required
+                placeholder="Conte brevemente como podemos ajudar." :error-message="errors.message"
+                @update:model-value="clearFieldError('message')" />
 
-              <BirusCheckbox
-                v-model="form.consent"
-                size="sm"
-                label="Estou ciente do tratamento dos meus dados de contato conforme a Política de Privacidade da CSM Saúde."
-              />
+              <BirusCheckbox v-model="form.consent" size="sm"
+                label="Estou ciente do tratamento dos meus dados de contato conforme a Política de Privacidade da CSM Saúde." />
 
-              <BirusButton
-                type="submit"
-                block
-                size="lg"
-                :loading="isLoading"
-                :disabled="!form.consent"
-                class="bg-[#2484D6] hover:bg-[#196BB5] text-white rounded-full h-12 font-semibold border-0"
-              >
+              <BirusButton type="submit" block size="lg" :loading="isLoading" :disabled="!form.consent"
+                class="bg-[#2484D6] hover:bg-[#196BB5] text-white rounded-full h-12 font-semibold border-0">
                 {{ isLoading ? 'Enviando...' : 'Enviar mensagem' }}
               </BirusButton>
             </form>

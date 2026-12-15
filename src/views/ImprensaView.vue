@@ -29,14 +29,9 @@ const releases = [
 </script>
 
 <template>
-  <PageShell
-    section-key="conteudos"
-    badge="Conteúdos • Sala de Imprensa"
-    title="Imprensa"
+  <PageShell section-key="conteudos" badge="Conteúdos • Sala de Imprensa" title="Imprensa"
     subtitle="Notas oficiais, kit de marca, dados institucionais e contato direto para jornalistas e veículos de comunicação."
-    cta-label="Enviar pauta para a assessoria"
-    cta-to="/fale-conosco"
-  >
+    cta-label="Enviar pauta para a assessoria" cta-to="/fale-conosco">
     <div class="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16 space-y-12">
       <!-- Contato & Press Kit -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -52,18 +47,14 @@ const releases = [
               </div>
             </div>
 
-            <div class="flex items-center justify-between gap-2 rounded-xl bg-white/10 border border-white/15 px-4 py-3">
+            <div
+              class="flex items-center justify-between gap-2 rounded-xl bg-white/10 border border-white/15 px-4 py-3">
               <span class="text-sm font-medium flex items-center gap-2">
                 <Mail class="w-4 h-4 text-[#7CC8FF]" />
-                contato@csmsaude.com.br
+                contato@csmsaude.med.br
               </span>
-              <BirusCopyButton
-                value="contato@csmsaude.com.br"
-                label="Copiar"
-                copied-label="Copiado"
-                variant="button"
-                class="h-7 px-3 text-xs bg-white/15 hover:bg-white/25 text-white border border-white/20 rounded-lg shrink-0"
-              />
+              <BirusCopyButton value="contato@csmsaude.med.br" label="Copiar" copied-label="Copiado" variant="button"
+                class="h-7 px-3 text-xs bg-white/15 hover:bg-white/25 text-white border border-white/20 rounded-lg shrink-0" />
             </div>
 
             <div class="flex items-center gap-3 pt-2">
@@ -90,9 +81,11 @@ const releases = [
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="rounded-2xl bg-white border border-[#E2EAF2] p-4 flex flex-col justify-between gap-4">
-                <img src="/images/logo-csm-saude.svg" alt="Logo CSM Saúde" class="h-9 w-auto object-contain object-left" />
+                <img src="/images/logo-csm-saude.svg" alt="Logo CSM Saúde"
+                  class="h-9 w-auto object-contain object-left" />
                 <a href="/images/logo-csm-saude.svg" download="logo-csm-saude.svg">
-                  <BirusButton variant="outline" size="sm" block class="rounded-xl border-[#CBD8E6] text-[#0D3B66] gap-1.5">
+                  <BirusButton variant="outline" size="sm" block
+                    class="rounded-xl border-[#CBD8E6] text-[#0D3B66] gap-1.5">
                     <Download class="w-3.5 h-3.5" />
                     Versão principal (SVG)
                   </BirusButton>
@@ -100,9 +93,11 @@ const releases = [
               </div>
 
               <div class="rounded-2xl bg-[#072642] border border-[#072642] p-4 flex flex-col justify-between gap-4">
-                <img src="/images/logo-csm-saude-branco.svg" alt="Logo CSM Saúde Branco" class="h-9 w-auto object-contain object-left" />
+                <img src="/images/logo-csm-saude-branco.svg" alt="Logo CSM Saúde Branco"
+                  class="h-9 w-auto object-contain object-left" />
                 <a href="/images/logo-csm-saude-branco.svg" download="logo-csm-saude-branco.svg">
-                  <BirusButton size="sm" block class="rounded-xl bg-[#2484D6] hover:bg-[#196BB5] text-white border-0 gap-1.5">
+                  <BirusButton size="sm" block
+                    class="rounded-xl bg-[#2484D6] hover:bg-[#196BB5] text-white border-0 gap-1.5">
                     <Download class="w-3.5 h-3.5" />
                     Versão branca (SVG)
                   </BirusButton>
@@ -120,7 +115,8 @@ const releases = [
         </BirusHeading>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <BirusCard v-for="rel in releases" :key="rel.title" accent-top padding="none" class="rounded-2xl border-[#E2EAF2] bg-white">
+          <BirusCard v-for="rel in releases" :key="rel.title" accent-top padding="none"
+            class="rounded-2xl border-[#E2EAF2] bg-white">
             <div class="p-6 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-medium text-[#52657A]">{{ rel.date }}</span>

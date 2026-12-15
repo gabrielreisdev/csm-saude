@@ -139,6 +139,23 @@ html.reveal-ready [data-reveal="up"].is-visible {
 }
 
 /* Prose refinado para Política de Privacidade, Termos e Artigos */
+.csm-prose {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.csm-prose * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.csm-prose pre,
+.csm-prose code {
+  white-space: pre-wrap;
+}
+
 .csm-prose h2 {
   color: #072642;
   font-size: 1.5rem;
