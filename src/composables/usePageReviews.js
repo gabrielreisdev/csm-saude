@@ -1,134 +1,26 @@
 import { computed, ref, watch } from 'vue'
 
 const STORAGE_KEY = 'csm_section_comments_v1'
+const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
 
-function loadComments() {
-  if (typeof window === 'undefined') return []
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    const parsed = raw ? JSON.parse(raw) : []
-    return Array.isArray(parsed) ? parsed : []
-  } catch {
-    return []
-  }
-}
-
-const comments = ref(loadComments())
-
-if (typeof window !== 'undefined') {
-  watch(
-    comments,
-    (next) => {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-      } catch {
-        // Ignore storage quota errors
-      }
-    },
-    { deep: true }
-  )
-}
-
-export function usePageReviews() {
-  const totalCount = computed(() => comments.value.length)
-
-  function getCommentsForPath(path) {
-    return comments.value.filter((c) => c.path === path)
-  }
-
-  function createComment({ path, pageTitle, selector, sectionLabel, relX, relY, box = null, text = '' }) {
-    const entry = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      path,
-      pageTitle: pageTitle || path,
-      selector: selector || '',
-      sectionLabel: sectionLabel || 'Seção da página',
-      relX: typeof relX === 'number' ? relX : 0.92,
-      relY: typeof relY === 'number' ? relY : 24,
-      box: box && typeof box === 'object' ? { ...box } : null,
-      text: String(text || ''),
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+  function loadLocalComments() {
+    if (typeof window === 'undefined') return []
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY)
+      const parsed = raw ? JSON.parse(raw) : []
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      return []
     }
-    comments.value.push(entry)
-    return entry
   }
 
-  function updateCommentText(id, text) {
-    const item = comments.value.find((c) => c.id === id)
-    if (!item) return
-    item.text = String(text ?? '')
-    item.updatedAt = new Date().toISOString()
-  }
+  const comments = ref(loadLocalComments())
+  const storageMode = ref('local') // 'kv' | 'local'
+  const syncStatus = ref('idle') // 'idle' | 'loading' | 'saving' | 'synced' | 'error'
 
-  function deleteComment(id) {
-    comments.value = comments.value.filter((c) => c.id !== id)
-  }
-
-  function buildMarkdownReport() {
-    const valid = comments.value.filter((c) => c.text.trim().length > 0)
-    if (!valid.length) {
-      return '# Comentários por Seção — CSM Saúde\n\nNenhum comentário registrado.'
-    }
-
-    const grouped = new Map()
-    for (const item of valid) {
-      if (!grouped.has(item.path)) {
-        grouped.set(item.path, { title: item.pageTitle, items: [] })
-      }
-      grouped.get(item.path).items.push(item)
-    }
-
-    const lines = [
-      '# Comentários por Seção — CSM Saúde',
-      `Exportado em: ${new Date().toLocaleString('pt-BR')}`,
-      '',
-    ]
-
-    for (const [path, group] of grouped.entries()) {
-      lines.push(`## ${group.title} (\`${path}\`)`)
-      lines.push('')
-      group.items.forEach((item, idx) => {
-        lines.push(`### ${idx + 1}. ${item.sectionLabel}`)
-        lines.push(`*Atualizado em ${new Date(item.updatedAt).toLocaleString('pt-BR')}*`)
-        lines.push(
-          `<!-- csm-pin:${JSON.stringify({
-            id: item.id,
-            selector: item.selector,
-            relX: item.relX,
-            relY: item.relY,
-            box: item.box || null,
-          })} -->`
-        )
-        lines.push('')
-        lines.push(item.text.trim())
-        lines.push('')
-      })
-    }
-
-    return lines.join('\n')
-  }
-
-  function downloadFile(filename, content, mimeType) {
-    const blob = new Blob([content], { type: mimeType })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = filename
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-    URL.revokeObjectURL(url)
-  }
-
-  function exportMarkdownFile() {
-    downloadFile('comentarios-csm-saude.md', buildMarkdownReport(), 'text/markdown;charset=utf-8')
-  }
-
-  function exportJsonFile() {
-    const valid = comments.value.filter((c) => c.text.trim().length > 0)
-    downloadFile('comentarios-csm-saude.json', JSON.stringify(valid, null, 2), 'application/json;charset=utf-8')
-  }
+  let hasInitializedRemote = false
+  let isHydratingFromRemote = false
+  let saveDebounceTimer = null
 
   function normalizeImportedItem(raw, index = 0) {
     if (!raw || typeof raw !== 'object') return null
@@ -153,21 +45,21 @@ export function usePageReviews() {
             typeof raw.box.relWidth === 'number' &&
             typeof raw.box.relHeight === 'number'
             ? {
-                relLeft: raw.box.relLeft,
-                relTop: raw.box.relTop,
-                relWidth: raw.box.relWidth,
-                relHeight: raw.box.relHeight,
-              }
+              relLeft: raw.box.relLeft,
+              relTop: raw.box.relTop,
+              relWidth: raw.box.relWidth,
+              relHeight: raw.box.relHeight,
+            }
             : typeof raw.box.left === 'number' &&
-                typeof raw.box.top === 'number' &&
-                typeof raw.box.width === 'number' &&
-                typeof raw.box.height === 'number'
+              typeof raw.box.top === 'number' &&
+              typeof raw.box.width === 'number' &&
+              typeof raw.box.height === 'number'
               ? {
-                  left: raw.box.left,
-                  top: raw.box.top,
-                  width: raw.box.width,
-                  height: raw.box.height,
-                }
+                left: raw.box.left,
+                top: raw.box.top,
+                width: raw.box.width,
+                height: raw.box.height,
+              }
               : null
           : null,
       text,
@@ -176,131 +68,329 @@ export function usePageReviews() {
     }
   }
 
-  function parseMarkdownComments(mdText) {
-    const lines = String(mdText || '').replace(/\r\n/g, '\n').split('\n')
-    const parsed = []
-
-    let currentPath = '/'
-    let currentPageTitle = 'Início'
-    let currentItem = null
-
-    function flushCurrent() {
-      if (!currentItem) return
-      const body = currentItem.bodyLines.join('\n').trim()
-      if (body) {
-        const normalized = normalizeImportedItem(
-          {
-            id: currentItem.meta?.id,
-            path: currentPath,
-            pageTitle: currentPageTitle,
-            selector: currentItem.meta?.selector || '',
-            sectionLabel: currentItem.sectionLabel,
-            relX: currentItem.meta?.relX,
-            relY: currentItem.meta?.relY,
-            box: currentItem.meta?.box || null,
-            text: body,
-          },
-          parsed.length
-        )
-        if (normalized) parsed.push(normalized)
+  async function fetchRemoteComments() {
+    if (typeof window === 'undefined') return false
+    syncStatus.value = 'loading'
+    try {
+      const res = await fetch(API_ENDPOINT, {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+      })
+      if (!res.ok) {
+        storageMode.value = 'local'
+        syncStatus.value = 'idle'
+        return false
       }
-      currentItem = null
+      const contentType = res.headers.get('content-type') || ''
+      if (!contentType.includes('application/json')) {
+        storageMode.value = 'local'
+        syncStatus.value = 'idle'
+        return false
+      }
+
+      const data = await res.json()
+      const remoteList = Array.isArray(data) ? data : Array.isArray(data?.comments) ? data.comments : []
+      const normalized = remoteList.map((item, idx) => normalizeImportedItem(item, idx)).filter(Boolean)
+
+      isHydratingFromRemote = true
+      comments.value = normalized
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized))
+      } catch {
+        // Ignore storage quota errors
+      }
+      isHydratingFromRemote = false
+
+      storageMode.value = 'kv'
+      syncStatus.value = 'synced'
+      return true
+    } catch {
+      storageMode.value = 'local'
+      syncStatus.value = 'idle'
+      return false
     }
+  }
 
-    for (const line of lines) {
-      const pageMatch = line.match(/^##\s+(.+?)\s+\(`([^`]+)`\)\s*$/)
-      if (pageMatch) {
-        flushCurrent()
-        currentPageTitle = pageMatch[1].trim()
-        currentPath = pageMatch[2].trim()
-        continue
+  async function pushRemoteComments(list) {
+    if (typeof window === 'undefined' || storageMode.value !== 'kv') return
+    syncStatus.value = 'saving'
+    try {
+      const payload = list.filter((c) => c.text && c.text.trim().length > 0)
+      const res = await fetch(API_ENDPOINT, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ comments: payload }),
+      })
+      if (!res.ok) {
+        syncStatus.value = 'error'
+        return
       }
+      syncStatus.value = 'synced'
+    } catch {
+      syncStatus.value = 'error'
+    }
+  }
 
-      const sectionMatch = line.match(/^###\s+(?:\d+\.\s*)?(.+?)\s*$/)
-      if (sectionMatch) {
-        flushCurrent()
-        currentItem = {
-          sectionLabel: sectionMatch[1].trim(),
-          meta: null,
-          bodyLines: [],
-        }
-        continue
-      }
+  function scheduleRemoteSave(list) {
+    if (storageMode.value !== 'kv') return
+    clearTimeout(saveDebounceTimer)
+    syncStatus.value = 'saving'
+    saveDebounceTimer = setTimeout(() => {
+      pushRemoteComments(list)
+    }, 600)
+  }
 
-      if (!currentItem) {
-        // Suporte a formato antigo de anotações (sem ### de seção)
-        if (
-          currentPath &&
-          line.trim() &&
-          !line.startsWith('#') &&
-          !line.startsWith('Exportado em:') &&
-          !line.startsWith('*Atualizado em')
-        ) {
-          currentItem = {
-            sectionLabel: currentPageTitle,
-            meta: null,
-            bodyLines: [line],
-          }
-        }
-        continue
-      }
-
-      const metaMatch = line.match(/^<!--\s*csm-pin:(\{.*\})\s*-->$/)
-      if (metaMatch) {
+  if (typeof window !== 'undefined') {
+    watch(
+      comments,
+      (next) => {
         try {
-          currentItem.meta = JSON.parse(metaMatch[1])
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
         } catch {
-          // Ignore malformed metadata
+          // Ignore storage quota errors
         }
-        continue
+        if (!isHydratingFromRemote && storageMode.value === 'kv') {
+          scheduleRemoteSave(next)
+        }
+      },
+      { deep: true }
+    )
+  }
+
+  export function usePageReviews() {
+    if (typeof window !== 'undefined' && !hasInitializedRemote) {
+      hasInitializedRemote = true
+      fetchRemoteComments()
+    }
+
+    const totalCount = computed(() => comments.value.length)
+
+    function getCommentsForPath(path) {
+      return comments.value.filter((c) => c.path === path)
+    }
+
+    function createComment({ path, pageTitle, selector, sectionLabel, relX, relY, box = null, text = '' }) {
+      const entry = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        path,
+        pageTitle: pageTitle || path,
+        selector: selector || '',
+        sectionLabel: sectionLabel || 'Seção da página',
+        relX: typeof relX === 'number' ? relX : 0.92,
+        relY: typeof relY === 'number' ? relY : 24,
+        box: box && typeof box === 'object' ? { ...box } : null,
+        text: String(text || ''),
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }
+      comments.value.push(entry)
+      return entry
+    }
+
+    function updateCommentText(id, text) {
+      const item = comments.value.find((c) => c.id === id)
+      if (!item) return
+      item.text = String(text ?? '')
+      item.updatedAt = new Date().toISOString()
+    }
+
+    function deleteComment(id) {
+      comments.value = comments.value.filter((c) => c.id !== id)
+    }
+
+    function buildMarkdownReport() {
+      const valid = comments.value.filter((c) => c.text.trim().length > 0)
+      if (!valid.length) {
+        return '# Comentários por Seção — CSM Saúde\n\nNenhum comentário registrado.'
       }
 
-      if (/^\*Atualizado em .+\*$/.test(line.trim())) {
-        continue
+      const grouped = new Map()
+      for (const item of valid) {
+        if (!grouped.has(item.path)) {
+          grouped.set(item.path, { title: item.pageTitle, items: [] })
+        }
+        grouped.get(item.path).items.push(item)
       }
 
-      currentItem.bodyLines.push(line)
+      const lines = [
+        '# Comentários por Seção — CSM Saúde',
+        `Exportado em: ${new Date().toLocaleString('pt-BR')}`,
+        '',
+      ]
+
+      for (const [path, group] of grouped.entries()) {
+        lines.push(`## ${group.title} (\`${path}\`)`)
+        lines.push('')
+        group.items.forEach((item, idx) => {
+          lines.push(`### ${idx + 1}. ${item.sectionLabel}`)
+          lines.push(`*Atualizado em ${new Date(item.updatedAt).toLocaleString('pt-BR')}*`)
+          lines.push(
+            `<!-- csm-pin:${JSON.stringify({
+              id: item.id,
+              selector: item.selector,
+              relX: item.relX,
+              relY: item.relY,
+              box: item.box || null,
+            })} -->`
+          )
+          lines.push('')
+          lines.push(item.text.trim())
+          lines.push('')
+        })
+      }
+
+      return lines.join('\n')
     }
 
-    flushCurrent()
-    return parsed
-  }
-
-  function importCommentsFromText(content, filename = '') {
-    const raw = String(content || '').trim()
-    if (!raw) return 0
-
-    let imported = []
-    const isJson = filename.toLowerCase().endsWith('.json') || raw.startsWith('[') || raw.startsWith('{')
-
-    if (isJson) {
-      const data = JSON.parse(raw)
-      const list = Array.isArray(data) ? data : Array.isArray(data?.comments) ? data.comments : [data]
-      imported = list.map((item, idx) => normalizeImportedItem(item, idx)).filter(Boolean)
-    } else {
-      imported = parseMarkdownComments(raw)
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = filename
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      URL.revokeObjectURL(url)
     }
 
-    if (!imported.length) return 0
-
-    const byId = new Map(comments.value.map((c) => [c.id, c]))
-    for (const item of imported) {
-      byId.set(item.id, item)
+    function exportMarkdownFile() {
+      downloadFile('comentarios-csm-saude.md', buildMarkdownReport(), 'text/markdown;charset=utf-8')
     }
-    comments.value = Array.from(byId.values())
-    return imported.length
-  }
 
-  return {
-    comments,
-    totalCount,
-    getCommentsForPath,
-    createComment,
-    updateCommentText,
-    deleteComment,
-    buildMarkdownReport,
-    exportMarkdownFile,
-    exportJsonFile,
-    importCommentsFromText,
+    function exportJsonFile() {
+      const valid = comments.value.filter((c) => c.text.trim().length > 0)
+      downloadFile('comentarios-csm-saude.json', JSON.stringify(valid, null, 2), 'application/json;charset=utf-8')
+    }
+
+    function parseMarkdownComments(mdText) {
+      const lines = String(mdText || '').replace(/\r\n/g, '\n').split('\n')
+      const parsed = []
+
+      let currentPath = '/'
+      let currentPageTitle = 'Início'
+      let currentItem = null
+
+      function flushCurrent() {
+        if (!currentItem) return
+        const body = currentItem.bodyLines.join('\n').trim()
+        if (body) {
+          const normalized = normalizeImportedItem(
+            {
+              id: currentItem.meta?.id,
+              path: currentPath,
+              pageTitle: currentPageTitle,
+              selector: currentItem.meta?.selector || '',
+              sectionLabel: currentItem.sectionLabel,
+              relX: currentItem.meta?.relX,
+              relY: currentItem.meta?.relY,
+              box: currentItem.meta?.box || null,
+              text: body,
+            },
+            parsed.length
+          )
+          if (normalized) parsed.push(normalized)
+        }
+        currentItem = null
+      }
+
+      for (const line of lines) {
+        const pageMatch = line.match(/^##\s+(.+?)\s+\(`([^`]+)`\)\s*$/)
+        if (pageMatch) {
+          flushCurrent()
+          currentPageTitle = pageMatch[1].trim()
+          currentPath = pageMatch[2].trim()
+          continue
+        }
+
+        const sectionMatch = line.match(/^###\s+(?:\d+\.\s*)?(.+?)\s*$/)
+        if (sectionMatch) {
+          flushCurrent()
+          currentItem = {
+            sectionLabel: sectionMatch[1].trim(),
+            meta: null,
+            bodyLines: [],
+          }
+          continue
+        }
+
+        if (!currentItem) {
+          if (
+            currentPath &&
+            line.trim() &&
+            !line.startsWith('#') &&
+            !line.startsWith('Exportado em:') &&
+            !line.startsWith('*Atualizado em')
+          ) {
+            currentItem = {
+              sectionLabel: currentPageTitle,
+              meta: null,
+              bodyLines: [line],
+            }
+          }
+          continue
+        }
+
+        const metaMatch = line.match(/^<!--\s*csm-pin:(\{.*\})\s*-->$/)
+        if (metaMatch) {
+          try {
+            currentItem.meta = JSON.parse(metaMatch[1])
+          } catch {
+            // Ignore malformed metadata
+          }
+          continue
+        }
+
+        if (/^\*Atualizado em .+\*$/.test(line.trim())) {
+          continue
+        }
+
+        currentItem.bodyLines.push(line)
+      }
+
+      flushCurrent()
+      return parsed
+    }
+
+    function importCommentsFromText(content, filename = '') {
+      const raw = String(content || '').trim()
+      if (!raw) return 0
+
+      let imported = []
+      const isJson = filename.toLowerCase().endsWith('.json') || raw.startsWith('[') || raw.startsWith('{')
+
+      if (isJson) {
+        const data = JSON.parse(raw)
+        const list = Array.isArray(data) ? data : Array.isArray(data?.comments) ? data.comments : [data]
+        imported = list.map((item, idx) => normalizeImportedItem(item, idx)).filter(Boolean)
+      } else {
+        imported = parseMarkdownComments(raw)
+      }
+
+      if (!imported.length) return 0
+
+      const byId = new Map(comments.value.map((c) => [c.id, c]))
+      for (const item of imported) {
+        byId.set(item.id, item)
+      }
+      comments.value = Array.from(byId.values())
+      return imported.length
+    }
+
+    return {
+      comments,
+      totalCount,
+      storageMode,
+      syncStatus,
+      refreshFromCloud: fetchRemoteComments,
+      getCommentsForPath,
+      createComment,
+      updateCommentText,
+      deleteComment,
+      buildMarkdownReport,
+      exportMarkdownFile,
+      exportJsonFile,
+      importCommentsFromText,
+    }
   }
-}

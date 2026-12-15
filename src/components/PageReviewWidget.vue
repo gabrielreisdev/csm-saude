@@ -11,12 +11,15 @@ import {
 } from 'birus-ui'
 import {
   Check,
+  Cloud,
+  CloudOff,
   Copy,
   Download,
   ExternalLink,
   List,
   MessageCircle,
   MessageSquarePlus,
+  RefreshCw,
   Trash2,
   Upload,
   X,
@@ -30,6 +33,9 @@ const { toast } = useToast()
 const {
   comments,
   totalCount,
+  storageMode,
+  syncStatus,
+  refreshFromCloud,
   getCommentsForPath,
   createComment,
   updateCommentText,
@@ -660,7 +666,24 @@ function getStableSelector(el) {
     }
   }
 
-  async function handleImportFile(event) {
+  async function handleRefreshFromCloud() {
+  const ok = await refreshFromCloud()
+  if (ok) {
+    scheduleRecalculate()
+    toast({
+      title: 'Sincronizado com Cloudflare KV',
+      description: 'Os comentários mais recentes foram carregados da nuvem.',
+      variant: 'success',
+    })
+  } else {
+    toast({
+      title: 'Modo local ativo',
+      description: 'API /api/comments indisponível neste ambiente. Usando armazenamento local.',
+    })
+  }
+}
+
+async function handleImportFile(event) {
     const file = event.target?.files?.[0]
     if (!file) return
 
@@ -955,6 +978,35 @@ function getStableSelector(el) {
   <BirusDrawer v-model="isDrawerOpen" side="left" size="md" title="Comentários Salvos"
     description="Todos os balões de comentário registrados nas páginas do site">
     <div data-review-ui class="flex flex-col gap-4 pt-2 pb-6">
+      <!-- Status da sincronização (Cloudflare KV vs Local) -->
+      <div class="rounded-2xl bg-[#F6F9FC] border border-[#E2EAF2] px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <Cloud v-if="storageMode === 'kv'" class="w-4 h-4 text-emerald-600 shrink-0" />
+          <CloudOff v-else class="w-4 h-4 text-[#64748B] shrink-0" />
+          <div class="min-w-0">
+            <p class="text-xs font-bold text-[#072642] truncate">
+              {{ storageMode === 'kv' ? 'Cloudflare KV ativo' : 'Modo local (navegador)' }}
+            </p>
+            <p class="text-[11px] text-[#52657A] truncate">
+              <template v-if="syncStatus === 'saving'">Salvando na nuvem...</template>
+              <template v-else-if="syncStatus === 'loading'">Sincronizando...</template>
+              <template v-else-if="syncStatus === 'error'">Erro ao salvar no KV</template>
+              <template v-else-if="storageMode === 'kv'">Sincronizado automaticamente</template>
+              <template v-else>Usando localStorage (sem /api/comments)</template>
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          title="Recarregar comentários do Cloudflare KV"
+          class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white border border-[#CBD8E6] hover:bg-[#EAF2F8] text-[#0D3B66] text-[11px] font-semibold cursor-pointer shrink-0"
+          @click="handleRefreshFromCloud"
+        >
+          <RefreshCw :class="['w-3.5 h-3.5', syncStatus === 'loading' && 'animate-spin']" />
+          Atualizar
+        </button>
+      </div>
+
       <p v-if="!groupedAllComments.length" class="text-xs text-center text-[#52657A] py-6">
         Nenhum comentário registrado ainda. Clique em "Avaliar página" e selecione uma seção.
       </p>

@@ -1,0 +1,10 @@
+name = "csm-saude"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+# Após criar o namespace com:
+#   npx wrangler kv namespace create COMMENTS_KV
+# substitua o id abaixo (ou configure o binding COMMENTS_KV direto no painel do Cloudflare Pages)
+[[kv_namespaces]]
+binding = "COMMENTS_KV"
+id = "SUBSTITUA_PELO_ID_DO_SEU_KV_NAMESPACE"
