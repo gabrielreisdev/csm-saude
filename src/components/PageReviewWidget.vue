@@ -45,9 +45,13 @@ const importFileInputRef = ref(null)
 const isSelecting = ref(false)
 const isDrawerOpen = ref(false)
 const activeCommentId = ref(null)
+const hoveredPinId = ref(null)
 const hoveredBox = ref(null) // { top, left, width, height, label }
-const pinPositions = ref({}) // { [commentId]: { left, top } }
+const dragRect = ref(null) // { left, top, width, height } in viewport coords while dragging
+const pinPositions = ref({}) // { [commentId]: { left, top, box?: { left, top, width, height } } }
 
+let dragStart = null
+let suppressNextClick = false
 let resizeObserver = null
 let recalcTimers = []
 
@@ -86,18 +90,38 @@ const groupedAllComments = computed(() => {
 
 const validTotalCount = computed(() => comments.value.filter((c) => c.text.trim().length > 0).length)
 
+const INLINE_SKIP_TAGS = new Set([
+  'SVG',
+  'PATH',
+  'CIRCLE',
+  'RECT',
+  'LINE',
+  'POLYLINE',
+  'POLYGON',
+  'G',
+  'SPAN',
+  'STRONG',
+  'EM',
+  'B',
+  'I',
+  'SMALL',
+  'BR',
+])
+
 function findSectionElement(target) {
   if (!(target instanceof Element)) return null
   if (target.closest('[data-review-ui]')) return null
 
-  const preferred = target.closest('section, [data-scroll-offset], footer, header')
-  if (preferred && !preferred.closest('[data-review-ui]')) {
-    return preferred
-  }
-
-  const fallback = target.closest('article, main > div > div, main > div, main')
-  if (fallback && !fallback.closest('[data-review-ui]')) {
-    return fallback
+  let current = target
+  while (current && current !== document.body && current.id !== 'app') {
+    if (current.closest('[data-review-ui]')) return null
+    if (!INLINE_SKIP_TAGS.has(current.tagName)) {
+      const rect = current.getBoundingClientRect()
+      if (rect.width >= 20 && rect.height >= 16) {
+        return current
+      }
+    }
+    current = current.parentElement
   }
 
   return null
@@ -129,15 +153,26 @@ function getStableSelector(el) {
 }
 
 function getSectionLabel(el) {
-  if (!el) return 'Seção'
-  const heading = el.querySelector('h1, h2, h3')
+  if (!el) return 'Elemento da página'
+
+  const ariaLabel = el.getAttribute('aria-label')?.trim()
+  if (ariaLabel) return ariaLabel
+
+  if (el.tagName === 'IMG') {
+    const alt = el.getAttribute('alt')?.trim()
+    return alt ? `Imagem: ${alt.slice(0, 36)}` : 'Imagem'
+  }
+
+  if (['H1', 'H2', 'H3', 'H4', 'BUTTON', 'A'].includes(el.tagName)) {
+    const txt = el.textContent?.trim().replace(/\s+/g, ' ')
+    if (txt) return txt.length > 46 ? `${txt.slice(0, 45)}…` : txt
+  }
+
+  const heading = el.querySelector('h1, h2, h3, h4')
   const headingText = heading?.textContent?.trim().replace(/\s+/g, ' ')
   if (headingText) {
     return headingText.length > 46 ? `${headingText.slice(0, 45)}…` : headingText
   }
-
-  const ariaLabel = el.getAttribute('aria-label')?.trim()
-  if (ariaLabel) return ariaLabel
 
   if (el.tagName === 'HEADER') return 'Barra de navegação'
   if (el.tagName === 'FOOTER') return 'Rodapé'
@@ -148,7 +183,12 @@ function getSectionLabel(el) {
       .replace(/\b\w/g, (char) => char.toUpperCase())
   }
 
-  return 'Seção da página'
+  const ownText = el.textContent?.trim().replace(/\s+/g, ' ')
+  if (ownText) {
+    return ownText.length > 42 ? `${ownText.slice(0, 41)}…` : ownText
+  }
+
+  return `Bloco (${el.tagName.toLowerCase()})`
 }
 
 function findElementForComment(comment) {
@@ -180,17 +220,46 @@ function recalculatePositions() {
   const maxLeft = Math.max(32, document.documentElement.scrollWidth - 28)
 
   for (const comment of currentPageComments.value) {
+    if (comment.box && typeof comment.box.left === 'number' && typeof comment.box.top === 'number') {
+      const boxLeft = Math.round(comment.box.left)
+      const boxTop = Math.round(comment.box.top)
+      const boxWidth = Math.round(comment.box.width)
+      const boxHeight = Math.round(comment.box.height)
+
+      next[comment.id] = {
+        left: Math.round(Math.min(Math.max(boxLeft + boxWidth, 24), maxLeft)),
+        top: Math.round(Math.max(boxTop, 24)),
+        box: {
+          left: boxLeft,
+          top: boxTop,
+          width: boxWidth,
+          height: boxHeight,
+        },
+        isCustomBox: true,
+      }
+      continue
+    }
+
     const el = findElementForComment(comment)
     if (!el) continue
     const rect = el.getBoundingClientRect()
     if (rect.width === 0 && rect.height === 0) continue
 
-    const rawLeft = rect.left + window.scrollX + Math.min(Math.max(comment.relX, 0.04), 0.96) * rect.width
-    const rawTop = rect.top + window.scrollY + Math.min(Math.max(comment.relY, 18), Math.max(18, rect.height - 22))
+    const docLeft = Math.round(rect.left + window.scrollX)
+    const docTop = Math.round(rect.top + window.scrollY)
+    const rawLeft = docLeft + Math.min(Math.max(comment.relX, 0.04), 0.96) * rect.width
+    const rawTop = docTop + Math.min(Math.max(comment.relY, 16), Math.max(16, rect.height - 16))
 
     next[comment.id] = {
       left: Math.round(Math.min(Math.max(rawLeft, 24), maxLeft)),
       top: Math.round(Math.max(rawTop, 24)),
+      box: {
+        left: docLeft,
+        top: docTop,
+        width: Math.round(rect.width),
+        height: Math.round(rect.height),
+      },
+      isCustomBox: false,
     }
   }
 
@@ -234,11 +303,19 @@ function startSelecting() {
   isDrawerOpen.value = false
   isSelecting.value = true
   hoveredBox.value = null
+  dragRect.value = null
+  dragStart = null
+  document.body.style.cursor = 'crosshair'
+  document.body.style.userSelect = 'none'
 }
 
 function cancelSelecting() {
   isSelecting.value = false
   hoveredBox.value = null
+  dragRect.value = null
+  dragStart = null
+  document.body.style.cursor = ''
+  document.body.style.userSelect = ''
 }
 
 function closeActivePopover() {
@@ -284,8 +361,37 @@ function togglePin(id) {
   }
 }
 
+function handleDocumentMouseDown(e) {
+  if (!isSelecting.value || e.button !== 0) return
+  if (e.target instanceof Element && e.target.closest('[data-review-ui]')) return
+
+  e.preventDefault()
+  dragStart = {
+    clientX: e.clientX,
+    clientY: e.clientY,
+    target: e.target,
+  }
+  dragRect.value = null
+}
+
 function handleDocumentMouseMove(e) {
   if (!isSelecting.value) return
+
+  if (dragStart) {
+    const dx = e.clientX - dragStart.clientX
+    const dy = e.clientY - dragStart.clientY
+    if (Math.hypot(dx, dy) >= 12) {
+      hoveredBox.value = null
+      dragRect.value = {
+        left: Math.min(dragStart.clientX, e.clientX),
+        top: Math.min(dragStart.clientY, e.clientY),
+        width: Math.abs(dx),
+        height: Math.abs(dy),
+      }
+      return
+    }
+  }
+
   const el = findSectionElement(e.target)
   if (!el) {
     hoveredBox.value = null
@@ -301,15 +407,48 @@ function handleDocumentMouseMove(e) {
   }
 }
 
-function handleDocumentClick(e) {
-  if (!isSelecting.value) return
-  if (e.target instanceof Element && e.target.closest('[data-review-ui]')) return
+function handleDocumentMouseUp(e) {
+  if (!isSelecting.value || !dragStart) return
 
-  const el = findSectionElement(e.target)
+  const startInfo = dragStart
+  dragStart = null
+
+  const currentDrag = dragRect.value
+  dragRect.value = null
+
+  suppressNextClick = true
+  setTimeout(() => {
+    suppressNextClick = false
+  }, 50)
+
+  // Caso 1: usuário arrastou uma caixa personalizada (estilo seleção do Windows)
+  if (currentDrag && currentDrag.width >= 16 && currentDrag.height >= 16) {
+    const underlyingEl = findSectionElement(startInfo.target)
+    const contextLabel = underlyingEl ? `Área em: ${getSectionLabel(underlyingEl)}` : 'Área selecionada'
+
+    const entry = createComment({
+      path: currentPath.value,
+      pageTitle: currentPageTitle.value,
+      selector: underlyingEl ? getStableSelector(underlyingEl) : '',
+      sectionLabel: contextLabel.length > 52 ? `${contextLabel.slice(0, 51)}…` : contextLabel,
+      box: {
+        left: Math.round(currentDrag.left + window.scrollX),
+        top: Math.round(currentDrag.top + window.scrollY),
+        width: Math.round(currentDrag.width),
+        height: Math.round(currentDrag.height),
+      },
+      text: '',
+    })
+
+    cancelSelecting()
+    scheduleRecalculate()
+    activeCommentId.value = entry.id
+    return
+  }
+
+  // Caso 2: clique simples em um elemento/div específico
+  const el = findSectionElement(e.target) || findSectionElement(startInfo.target)
   if (!el) return
-
-  e.preventDefault()
-  e.stopPropagation()
 
   const rect = el.getBoundingClientRect()
   const relX = rect.width > 0 ? (e.clientX - rect.left) / rect.width : 0.92
@@ -325,10 +464,21 @@ function handleDocumentClick(e) {
     text: '',
   })
 
-  isSelecting.value = false
-  hoveredBox.value = null
+  cancelSelecting()
   scheduleRecalculate()
   activeCommentId.value = entry.id
+}
+
+function handleDocumentClick(e) {
+  if (suppressNextClick) {
+    e.preventDefault()
+    e.stopPropagation()
+    return
+  }
+  if (!isSelecting.value) return
+  if (e.target instanceof Element && e.target.closest('[data-review-ui]')) return
+  e.preventDefault()
+  e.stopPropagation()
 }
 
 function handleKeydown(e) {
@@ -440,7 +590,9 @@ watch(
 onMounted(() => {
   scheduleRecalculate()
   window.addEventListener('resize', recalculatePositions, { passive: true })
+  document.addEventListener('mousedown', handleDocumentMouseDown, true)
   document.addEventListener('mousemove', handleDocumentMouseMove, true)
+  document.addEventListener('mouseup', handleDocumentMouseUp, true)
   document.addEventListener('click', handleDocumentClick, true)
   window.addEventListener('keydown', handleKeydown)
 
@@ -453,9 +605,12 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  cancelSelecting()
   recalcTimers.forEach((t) => clearTimeout(t))
   window.removeEventListener('resize', recalculatePositions)
+  document.removeEventListener('mousedown', handleDocumentMouseDown, true)
   document.removeEventListener('mousemove', handleDocumentMouseMove, true)
+  document.removeEventListener('mouseup', handleDocumentMouseUp, true)
   document.removeEventListener('click', handleDocumentClick, true)
   window.removeEventListener('keydown', handleKeydown)
   resizeObserver?.disconnect()
@@ -483,6 +638,25 @@ onBeforeUnmount(() => {
     </span>
   </div>
 
+  <!-- Caixa de seleção por arrasto (estilo Windows) -->
+  <div
+    v-if="isSelecting && dragRect"
+    data-review-ui
+    class="pointer-events-none fixed z-[41] rounded-xl border-2 border-dashed border-[#2484D6] bg-[#2484D6]/15 shadow-xs"
+    :style="{
+      top: `${dragRect.top}px`,
+      left: `${dragRect.left}px`,
+      width: `${dragRect.width}px`,
+      height: `${dragRect.height}px`,
+    }"
+  >
+    <span
+      class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#2484D6] text-white text-[11px] font-semibold -translate-y-1/2 ml-3"
+    >
+      Solte para comentar nesta área
+    </span>
+  </div>
+
   <!-- Banner superior de instrução no modo de seleção -->
   <div
     v-if="isSelecting"
@@ -491,7 +665,7 @@ onBeforeUnmount(() => {
   >
     <MessageSquarePlus class="w-4 h-4 text-[#7CC8FF] shrink-0" />
     <span class="text-xs sm:text-sm font-medium truncate">
-      Clique na seção da página que deseja comentar
+      Clique em um elemento ou arraste para desenhar uma caixa
     </span>
     <button
       type="button"
@@ -503,14 +677,36 @@ onBeforeUnmount(() => {
     </button>
   </div>
 
-  <!-- Balõezinhos (pins) fixados nas seções da página atual -->
+  <!-- Caixas destacadas e balõezinhos (pins) fixados na página atual -->
   <template v-for="(comment, index) in currentPageComments" :key="comment.id">
+    <!-- Caixa da área comentada (sempre sutil para caixa desenhada; destacada no hover ou quando aberta) -->
+    <div
+      v-if="
+        pinPositions[comment.id]?.box &&
+        (comment.text.trim().length > 0 || activeCommentId === comment.id) &&
+        (pinPositions[comment.id].isCustomBox || activeCommentId === comment.id || hoveredPinId === comment.id)
+      "
+      data-review-ui
+      :class="[
+        'pointer-events-none absolute z-[39] rounded-xl border-2 transition-all duration-150',
+        activeCommentId === comment.id || hoveredPinId === comment.id
+          ? 'border-[#2484D6] bg-[#2484D6]/12 border-solid'
+          : 'border-[#2484D6]/55 bg-[#2484D6]/5 border-dashed',
+      ]"
+      :style="{
+        left: `${pinPositions[comment.id].box.left}px`,
+        top: `${pinPositions[comment.id].box.top}px`,
+        width: `${pinPositions[comment.id].box.width}px`,
+        height: `${pinPositions[comment.id].box.height}px`,
+      }"
+    ></div>
+
     <button
       v-if="pinPositions[comment.id] && (comment.text.trim().length > 0 || activeCommentId === comment.id)"
       type="button"
       data-review-ui
       :title="`${comment.sectionLabel}: ${comment.text.slice(0, 80) || 'Novo comentário'}`"
-      :aria-label="`Ver comentário na seção ${comment.sectionLabel}`"
+      :aria-label="`Ver comentário em ${comment.sectionLabel}`"
       :class="[
         'absolute z-[42] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-9 h-9 rounded-full rounded-bl-xs shadow-[0_8px_22px_-4px_rgba(7,38,66,0.45)] border-2 border-white transition-transform duration-150 cursor-pointer hover:scale-110',
         activeCommentId === comment.id
@@ -521,6 +717,8 @@ onBeforeUnmount(() => {
         left: `${pinPositions[comment.id].left}px`,
         top: `${pinPositions[comment.id].top}px`,
       }"
+      @mouseenter="hoveredPinId = comment.id"
+      @mouseleave="hoveredPinId = null"
       @click.stop="togglePin(comment.id)"
     >
       <span class="text-xs font-bold leading-none">{{ index + 1 }}</span>

@@ -36,15 +36,16 @@ export function usePageReviews() {
     return comments.value.filter((c) => c.path === path)
   }
 
-  function createComment({ path, pageTitle, selector, sectionLabel, relX, relY, text = '' }) {
+  function createComment({ path, pageTitle, selector, sectionLabel, relX, relY, box = null, text = '' }) {
     const entry = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       path,
       pageTitle: pageTitle || path,
-      selector,
+      selector: selector || '',
       sectionLabel: sectionLabel || 'Seção da página',
       relX: typeof relX === 'number' ? relX : 0.92,
       relY: typeof relY === 'number' ? relY : 24,
+      box: box && typeof box === 'object' ? { ...box } : null,
       text: String(text || ''),
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -96,6 +97,7 @@ export function usePageReviews() {
             selector: item.selector,
             relX: item.relX,
             relY: item.relY,
+            box: item.box || null,
           })} -->`
         )
         lines.push('')
@@ -144,6 +146,19 @@ export function usePageReviews() {
       sectionLabel: String(raw.sectionLabel || 'Seção da página'),
       relX: typeof raw.relX === 'number' && Number.isFinite(raw.relX) ? raw.relX : 0.9,
       relY: typeof raw.relY === 'number' && Number.isFinite(raw.relY) ? raw.relY : 28 + (index % 5) * 44,
+      box:
+        raw.box &&
+        typeof raw.box.left === 'number' &&
+        typeof raw.box.top === 'number' &&
+        typeof raw.box.width === 'number' &&
+        typeof raw.box.height === 'number'
+          ? {
+              left: raw.box.left,
+              top: raw.box.top,
+              width: raw.box.width,
+              height: raw.box.height,
+            }
+          : null,
       text,
       createdAt: raw.createdAt || now,
       updatedAt: raw.updatedAt || now,
@@ -171,6 +186,7 @@ export function usePageReviews() {
             sectionLabel: currentItem.sectionLabel,
             relX: currentItem.meta?.relX,
             relY: currentItem.meta?.relY,
+            box: currentItem.meta?.box || null,
             text: body,
           },
           parsed.length
