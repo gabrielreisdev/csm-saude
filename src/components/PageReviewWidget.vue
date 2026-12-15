@@ -215,11 +215,76 @@ function findElementForComment(comment) {
   return document.querySelector('main section, main, section')
 }
 
+function findBestAnchorForBox(vBox, fallbackTarget) {
+  const centerX = vBox.left + vBox.width / 2
+  const centerY = vBox.top + vBox.height / 2
+
+  const elementsAtCenter = document.elementsFromPoint(centerX, centerY)
+  const startEl =
+    elementsAtCenter.find((el) => el instanceof Element && !el.closest('[data-review-ui]')) ||
+    (fallbackTarget instanceof Element ? fallbackTarget : null)
+
+  if (!startEl) return document.querySelector('main, section') || document.body
+
+  const tol = 8
+  let current = startEl
+  while (current && current !== document.body && current.id !== 'app') {
+    if (!current.closest('[data-review-ui]')) {
+      const r = current.getBoundingClientRect()
+      const encloses =
+        r.width > 0 &&
+        r.height > 0 &&
+        r.left <= vBox.left + tol &&
+        r.top <= vBox.top + tol &&
+        r.right >= vBox.left + vBox.width - tol &&
+        r.bottom >= vBox.top + vBox.height - tol
+
+      if (encloses) {
+        return current
+      }
+    }
+    current = current.parentElement
+  }
+
+  return findSectionElement(startEl) || document.querySelector('main, section') || document.body
+}
+
 function recalculatePositions() {
   const next = {}
   const maxLeft = Math.max(32, document.documentElement.scrollWidth - 28)
 
   for (const comment of currentPageComments.value) {
+    // Caixa personalizada relativa ao container âncora (responsiva entre resoluções)
+    if (
+      comment.box &&
+      typeof comment.box.relLeft === 'number' &&
+      typeof comment.box.relTop === 'number'
+    ) {
+      const anchorEl = findElementForComment(comment)
+      if (!anchorEl) continue
+      const r = anchorEl.getBoundingClientRect()
+      if (r.width === 0 && r.height === 0) continue
+
+      const boxLeft = Math.round(r.left + window.scrollX + comment.box.relLeft * r.width)
+      const boxTop = Math.round(r.top + window.scrollY + comment.box.relTop * r.height)
+      const boxWidth = Math.round(Math.max(20, comment.box.relWidth * r.width))
+      const boxHeight = Math.round(Math.max(20, comment.box.relHeight * r.height))
+
+      next[comment.id] = {
+        left: Math.round(Math.min(Math.max(boxLeft + boxWidth, 24), maxLeft)),
+        top: Math.round(Math.max(boxTop, 24)),
+        box: {
+          left: boxLeft,
+          top: boxTop,
+          width: boxWidth,
+          height: boxHeight,
+        },
+        isCustomBox: true,
+      }
+      continue
+    }
+
+    // Compatibilidade com caixas antigas em coordenadas absolutas
     if (comment.box && typeof comment.box.left === 'number' && typeof comment.box.top === 'number') {
       const boxLeft = Math.round(comment.box.left)
       const boxTop = Math.round(comment.box.top)
@@ -421,22 +486,33 @@ function handleDocumentMouseUp(e) {
     suppressNextClick = false
   }, 50)
 
-  // Caso 1: usuário arrastou uma caixa personalizada (estilo seleção do Windows)
+  // Caso 1: usuário arrastou uma caixa personalizada (ancorada relativamente ao container)
   if (currentDrag && currentDrag.width >= 16 && currentDrag.height >= 16) {
-    const underlyingEl = findSectionElement(startInfo.target)
-    const contextLabel = underlyingEl ? `Área em: ${getSectionLabel(underlyingEl)}` : 'Área selecionada'
+    const anchorEl = findBestAnchorForBox(currentDrag, startInfo.target)
+    const anchorRect = anchorEl.getBoundingClientRect()
+    const contextLabel = anchorEl ? `Área em: ${getSectionLabel(anchorEl)}` : 'Área selecionada'
+
+    const relBox =
+      anchorRect.width > 0 && anchorRect.height > 0
+        ? {
+          relLeft: Number(((currentDrag.left - anchorRect.left) / anchorRect.width).toFixed(4)),
+          relTop: Number(((currentDrag.top - anchorRect.top) / anchorRect.height).toFixed(4)),
+          relWidth: Number((currentDrag.width / anchorRect.width).toFixed(4)),
+          relHeight: Number((currentDrag.height / anchorRect.height).toFixed(4)),
+        }
+        : {
+          left: Math.round(currentDrag.left + window.scrollX),
+          top: Math.round(currentDrag.top + window.scrollY),
+          width: Math.round(currentDrag.width),
+          height: Math.round(currentDrag.height),
+        }
 
     const entry = createComment({
       path: currentPath.value,
       pageTitle: currentPageTitle.value,
-      selector: underlyingEl ? getStableSelector(underlyingEl) : '',
+      selector: anchorEl ? getStableSelector(anchorEl) : '',
       sectionLabel: contextLabel.length > 52 ? `${contextLabel.slice(0, 51)}…` : contextLabel,
-      box: {
-        left: Math.round(currentDrag.left + window.scrollX),
-        top: Math.round(currentDrag.top + window.scrollY),
-        width: Math.round(currentDrag.width),
-        height: Math.round(currentDrag.height),
-      },
+      box: relBox,
       text: '',
     })
 
@@ -619,59 +695,46 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- Overlay de destaque da seção durante o modo de seleção -->
-  <div
-    v-if="isSelecting && hoveredBox"
-    data-review-ui
+  <div v-if="isSelecting && hoveredBox" data-review-ui
     class="pointer-events-none fixed z-[40] rounded-2xl border-2 border-[#2484D6] bg-[#2484D6]/10 transition-all duration-100"
     :style="{
       top: `${hoveredBox.top}px`,
       left: `${hoveredBox.left}px`,
       width: `${hoveredBox.width}px`,
       height: `${hoveredBox.height}px`,
-    }"
-  >
+    }">
     <span
-      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#072642] text-white text-xs font-semibold shadow-md -translate-y-1/2 ml-4"
-    >
+      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#072642] text-white text-xs font-semibold shadow-md -translate-y-1/2 ml-4">
       <MessageSquarePlus class="w-3.5 h-3.5 text-[#7CC8FF]" />
       Comentar em: {{ hoveredBox.label }}
     </span>
   </div>
 
   <!-- Caixa de seleção por arrasto (estilo Windows) -->
-  <div
-    v-if="isSelecting && dragRect"
-    data-review-ui
+  <div v-if="isSelecting && dragRect" data-review-ui
     class="pointer-events-none fixed z-[41] rounded-xl border-2 border-dashed border-[#2484D6] bg-[#2484D6]/15 shadow-xs"
     :style="{
       top: `${dragRect.top}px`,
       left: `${dragRect.left}px`,
       width: `${dragRect.width}px`,
       height: `${dragRect.height}px`,
-    }"
-  >
+    }">
     <span
-      class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#2484D6] text-white text-[11px] font-semibold -translate-y-1/2 ml-3"
-    >
+      class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#2484D6] text-white text-[11px] font-semibold -translate-y-1/2 ml-3">
       Solte para comentar nesta área
     </span>
   </div>
 
   <!-- Banner superior de instrução no modo de seleção -->
-  <div
-    v-if="isSelecting"
-    data-review-ui
-    class="fixed top-22 left-1/2 -translate-x-1/2 z-[45] flex items-center gap-3 rounded-full bg-[#072642] text-white pl-5 pr-2.5 py-2 shadow-[0_16px_40px_-10px_rgba(7,38,66,0.55)] border border-white/15 max-w-[92vw]"
-  >
+  <div v-if="isSelecting" data-review-ui
+    class="fixed top-22 left-1/2 -translate-x-1/2 z-[45] flex items-center gap-3 rounded-full bg-[#072642] text-white pl-5 pr-2.5 py-2 shadow-[0_16px_40px_-10px_rgba(7,38,66,0.55)] border border-white/15 max-w-[92vw]">
     <MessageSquarePlus class="w-4 h-4 text-[#7CC8FF] shrink-0" />
     <span class="text-xs sm:text-sm font-medium truncate">
       Clique em um elemento ou arraste para desenhar uma caixa
     </span>
-    <button
-      type="button"
+    <button type="button"
       class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold cursor-pointer transition-colors shrink-0"
-      @click="cancelSelecting"
-    >
+      @click="cancelSelecting">
       <X class="w-3.5 h-3.5" />
       Cancelar
     </button>
@@ -680,96 +743,67 @@ onBeforeUnmount(() => {
   <!-- Caixas destacadas e balõezinhos (pins) fixados na página atual -->
   <template v-for="(comment, index) in currentPageComments" :key="comment.id">
     <!-- Caixa da área comentada (sempre sutil para caixa desenhada; destacada no hover ou quando aberta) -->
-    <div
-      v-if="
-        pinPositions[comment.id]?.box &&
-        (comment.text.trim().length > 0 || activeCommentId === comment.id) &&
-        (pinPositions[comment.id].isCustomBox || activeCommentId === comment.id || hoveredPinId === comment.id)
-      "
-      data-review-ui
-      :class="[
+    <div v-if="
+      pinPositions[comment.id]?.box &&
+      (comment.text.trim().length > 0 || activeCommentId === comment.id) &&
+      (pinPositions[comment.id].isCustomBox || activeCommentId === comment.id || hoveredPinId === comment.id)
+    " data-review-ui :class="[
         'pointer-events-none absolute z-[39] rounded-xl border-2 transition-all duration-150',
         activeCommentId === comment.id || hoveredPinId === comment.id
           ? 'border-[#2484D6] bg-[#2484D6]/12 border-solid'
           : 'border-[#2484D6]/55 bg-[#2484D6]/5 border-dashed',
-      ]"
-      :style="{
+      ]" :style="{
         left: `${pinPositions[comment.id].box.left}px`,
         top: `${pinPositions[comment.id].box.top}px`,
         width: `${pinPositions[comment.id].box.width}px`,
         height: `${pinPositions[comment.id].box.height}px`,
-      }"
-    ></div>
+      }"></div>
 
-    <button
-      v-if="pinPositions[comment.id] && (comment.text.trim().length > 0 || activeCommentId === comment.id)"
-      type="button"
-      data-review-ui
-      :title="`${comment.sectionLabel}: ${comment.text.slice(0, 80) || 'Novo comentário'}`"
-      :aria-label="`Ver comentário em ${comment.sectionLabel}`"
-      :class="[
+    <button v-if="pinPositions[comment.id] && (comment.text.trim().length > 0 || activeCommentId === comment.id)"
+      type="button" data-review-ui :title="`${comment.sectionLabel}: ${comment.text.slice(0, 80) || 'Novo comentário'}`"
+      :aria-label="`Ver comentário em ${comment.sectionLabel}`" :class="[
         'absolute z-[42] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-9 h-9 rounded-full rounded-bl-xs shadow-[0_8px_22px_-4px_rgba(7,38,66,0.45)] border-2 border-white transition-transform duration-150 cursor-pointer hover:scale-110',
         activeCommentId === comment.id
           ? 'bg-[#2484D6] text-white scale-110 ring-4 ring-[#2484D6]/25'
           : 'bg-[#072642] text-white hover:bg-[#2484D6]',
-      ]"
-      :style="{
+      ]" :style="{
         left: `${pinPositions[comment.id].left}px`,
         top: `${pinPositions[comment.id].top}px`,
-      }"
-      @mouseenter="hoveredPinId = comment.id"
-      @mouseleave="hoveredPinId = null"
-      @click.stop="togglePin(comment.id)"
-    >
+      }" @mouseenter="hoveredPinId = comment.id" @mouseleave="hoveredPinId = null" @click.stop="togglePin(comment.id)">
       <span class="text-xs font-bold leading-none">{{ index + 1 }}</span>
     </button>
   </template>
 
   <!-- Popover flutuante do balãozinho ativo -->
-  <div
-    v-if="activeComment && pinPositions[activeComment.id]"
-    data-review-ui
+  <div v-if="activeComment && pinPositions[activeComment.id]" data-review-ui
     class="absolute z-[46] rounded-2xl bg-white border border-[#CFE0F2] shadow-[0_20px_50px_-12px_rgba(7,38,66,0.28)] p-4 space-y-3"
-    :style="getPopoverStyle(activeComment.id)"
-    @click.stop
-  >
+    :style="getPopoverStyle(activeComment.id)" @click.stop>
     <div class="flex items-start justify-between gap-2">
       <div class="min-w-0">
         <p class="text-[11px] font-bold uppercase tracking-wider text-[#2484D6]">Seção selecionada</p>
         <p class="text-sm font-bold text-[#072642] truncate">{{ activeComment.sectionLabel }}</p>
       </div>
-      <button
-        type="button"
-        aria-label="Fechar comentário"
+      <button type="button" aria-label="Fechar comentário"
         class="p-1 rounded-lg text-[#52657A] hover:bg-[#F1F5F9] hover:text-[#072642] cursor-pointer shrink-0"
-        @click="closeActivePopover"
-      >
+        @click="closeActivePopover">
         <X class="w-4 h-4" />
       </button>
     </div>
 
-    <BirusTextarea
-      v-model="activeCommentText"
-      :rows="4"
-      auto-resize
-      placeholder="Escreva o comentário ou mudança sugerida para esta seção..."
-    />
+    <BirusTextarea v-model="activeCommentText" :rows="4" auto-resize
+      placeholder="Escreva o comentário ou mudança sugerida para esta seção..." />
 
     <div class="flex items-center justify-between gap-2 pt-0.5">
-      <button
-        type="button"
+      <button type="button"
         class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:text-rose-700 px-2 py-1 rounded-lg hover:bg-rose-50 cursor-pointer"
-        @click="handleRemoveComment(activeComment.id)"
-      >
+        @click="handleRemoveComment(activeComment.id)">
         <Trash2 class="w-3.5 h-3.5" />
         Excluir
       </button>
 
-      <BirusButton
-        size="sm"
+      <BirusButton size="sm"
         class="bg-[#2484D6] hover:bg-[#196BB5] text-white rounded-full px-4 text-xs font-semibold gap-1.5 border-0"
-        @click="finishActiveComment"
-      >
+        @click="finishActiveComment">
         <Check class="w-3.5 h-3.5" />
         Concluir
       </BirusButton>
@@ -778,15 +812,11 @@ onBeforeUnmount(() => {
 
   <!-- Controles flutuantes no canto inferior esquerdo -->
   <div data-review-ui class="fixed bottom-6 left-6 z-[45] flex items-center gap-2">
-    <BirusButton
-      pill
-      :aria-label="isSelecting ? 'Cancelar seleção de seção' : 'Avaliar página e comentar em uma seção'"
+    <BirusButton pill :aria-label="isSelecting ? 'Cancelar seleção de seção' : 'Avaliar página e comentar em uma seção'"
       :class="[
         'h-12 px-4 sm:px-5 rounded-full text-white shadow-[0_12px_30px_-6px_rgba(7,38,66,0.45)] flex items-center justify-center gap-2.5 cursor-pointer active:scale-95 transition-all duration-300 border border-white/20',
         isSelecting ? 'bg-[#2484D6] hover:bg-[#196BB5]' : 'bg-[#072642] hover:bg-[#0D3B66]',
-      ]"
-      @click="isSelecting ? cancelSelecting() : startSelecting()"
-    >
+      ]" @click="isSelecting ? cancelSelecting() : startSelecting()">
       <X v-if="isSelecting" class="w-4.5 h-4.5 text-white shrink-0" />
       <MessageSquarePlus v-else class="w-4.5 h-4.5 text-[#7CC8FF] shrink-0" />
       <span class="hidden sm:inline text-xs sm:text-sm font-semibold">
@@ -794,37 +824,25 @@ onBeforeUnmount(() => {
       </span>
     </BirusButton>
 
-    <BirusButton
-      pill
-      variant="outline"
-      aria-label="Ver ou importar comentários salvos"
+    <BirusButton pill variant="outline" aria-label="Ver ou importar comentários salvos"
       class="h-12 px-3.5 rounded-full bg-white hover:bg-[#F6F9FC] text-[#072642] border-[#CFE0F2] shadow-[0_10px_24px_-6px_rgba(7,38,66,0.22)] flex items-center gap-1.5 cursor-pointer"
-      @click="isDrawerOpen = true"
-    >
+      @click="isDrawerOpen = true">
       <List class="w-4 h-4 text-[#2484D6]" />
       <span v-if="validTotalCount > 0" class="text-xs font-bold">{{ validTotalCount }}</span>
     </BirusButton>
   </div>
 
   <!-- Drawer com lista de todos os comentários e exportação -->
-  <BirusDrawer
-    v-model="isDrawerOpen"
-    side="left"
-    size="md"
-    title="Comentários Salvos"
-    description="Todos os balões de comentário registrados nas páginas do site"
-  >
+  <BirusDrawer v-model="isDrawerOpen" side="left" size="md" title="Comentários Salvos"
+    description="Todos os balões de comentário registrados nas páginas do site">
     <div data-review-ui class="flex flex-col gap-4 pt-2 pb-6">
       <p v-if="!groupedAllComments.length" class="text-xs text-center text-[#52657A] py-6">
         Nenhum comentário registrado ainda. Clique em "Avaliar página" e selecione uma seção.
       </p>
 
       <div v-else class="space-y-4">
-        <div
-          v-for="group in groupedAllComments"
-          :key="group.path"
-          class="rounded-2xl border border-[#E2EAF2] bg-white p-3.5 space-y-2.5"
-        >
+        <div v-for="group in groupedAllComments" :key="group.path"
+          class="rounded-2xl border border-[#E2EAF2] bg-white p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2 border-b border-[#F1F5F9] pb-2">
             <div class="min-w-0">
               <p class="text-sm font-bold text-[#072642] truncate">{{ group.pageTitle }}</p>
@@ -835,31 +853,23 @@ onBeforeUnmount(() => {
             </BirusBadge>
           </div>
 
-          <div
-            v-for="item in group.items"
-            :key="item.id"
-            class="rounded-xl bg-[#F6F9FC] border border-[#E2EAF2] p-3 space-y-1.5"
-          >
+          <div v-for="item in group.items" :key="item.id"
+            class="rounded-xl bg-[#F6F9FC] border border-[#E2EAF2] p-3 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#072642] truncate">
                 <MessageCircle class="w-3.5 h-3.5 text-[#2484D6] shrink-0" />
                 <span class="truncate">{{ item.sectionLabel }}</span>
               </span>
               <div class="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
+                <button type="button"
                   class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2484D6] hover:text-[#0D3B66] px-1.5 py-0.5 rounded hover:bg-white cursor-pointer"
-                  @click="goToComment(item)"
-                >
+                  @click="goToComment(item)">
                   Ver
                   <ExternalLink class="w-3 h-3" />
                 </button>
-                <button
-                  type="button"
-                  title="Excluir comentário"
+                <button type="button" title="Excluir comentário"
                   class="p-1 rounded hover:bg-rose-50 text-[#94A3B8] hover:text-rose-600 cursor-pointer"
-                  @click="handleRemoveComment(item.id)"
-                >
+                  @click="handleRemoveComment(item.id)">
                   <Trash2 class="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -877,55 +887,33 @@ onBeforeUnmount(() => {
 
       <div class="rounded-2xl bg-[#F6F9FC] border border-[#E2EAF2] p-3.5 space-y-2.5">
         <p class="text-xs text-[#52657A] leading-relaxed">
-          Importe um arquivo <code class="font-mono text-[#0D3B66]">.json</code> ou <code class="font-mono text-[#0D3B66]">.md</code> para replicar os balões nesta tela, ou exporte suas avaliações.
+          Importe um arquivo <code class="font-mono text-[#0D3B66]">.json</code> ou <code
+            class="font-mono text-[#0D3B66]">.md</code> para replicar os balões nesta tela, ou exporte suas avaliações.
         </p>
 
-        <input
-          ref="importFileInputRef"
-          type="file"
-          accept=".json,.md,application/json,text/markdown,text/plain"
-          class="hidden"
-          @change="handleImportFile"
-        />
+        <input ref="importFileInputRef" type="file" accept=".json,.md,application/json,text/markdown,text/plain"
+          class="hidden" @change="handleImportFile" />
 
-        <BirusButton
-          size="sm"
-          block
+        <BirusButton size="sm" block
           class="bg-[#0D3B66] hover:bg-[#072642] text-white rounded-xl text-xs font-semibold gap-1.5 border-0"
-          @click="importFileInputRef?.click()"
-        >
+          @click="importFileInputRef?.click()">
           <Upload class="w-3.5 h-3.5" />
           Importar .json ou .md
         </BirusButton>
 
         <div class="grid grid-cols-3 gap-2">
-          <BirusButton
-            size="sm"
-            variant="outline"
-            :disabled="!validTotalCount"
-            class="rounded-xl text-xs gap-1.5"
-            @click="handleCopyMarkdown"
-          >
+          <BirusButton size="sm" variant="outline" :disabled="!validTotalCount" class="rounded-xl text-xs gap-1.5"
+            @click="handleCopyMarkdown">
             <Copy class="w-3.5 h-3.5" />
             Copiar MD
           </BirusButton>
-          <BirusButton
-            size="sm"
-            variant="outline"
-            :disabled="!validTotalCount"
-            class="rounded-xl text-xs gap-1.5"
-            @click="exportMarkdownFile"
-          >
+          <BirusButton size="sm" variant="outline" :disabled="!validTotalCount" class="rounded-xl text-xs gap-1.5"
+            @click="exportMarkdownFile">
             <Download class="w-3.5 h-3.5" />
             .md
           </BirusButton>
-          <BirusButton
-            size="sm"
-            variant="outline"
-            :disabled="!validTotalCount"
-            class="rounded-xl text-xs gap-1.5"
-            @click="exportJsonFile"
-          >
+          <BirusButton size="sm" variant="outline" :disabled="!validTotalCount" class="rounded-xl text-xs gap-1.5"
+            @click="exportJsonFile">
             <Download class="w-3.5 h-3.5" />
             .json
           </BirusButton>

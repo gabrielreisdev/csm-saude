@@ -147,17 +147,28 @@ export function usePageReviews() {
       relX: typeof raw.relX === 'number' && Number.isFinite(raw.relX) ? raw.relX : 0.9,
       relY: typeof raw.relY === 'number' && Number.isFinite(raw.relY) ? raw.relY : 28 + (index % 5) * 44,
       box:
-        raw.box &&
-        typeof raw.box.left === 'number' &&
-        typeof raw.box.top === 'number' &&
-        typeof raw.box.width === 'number' &&
-        typeof raw.box.height === 'number'
-          ? {
-              left: raw.box.left,
-              top: raw.box.top,
-              width: raw.box.width,
-              height: raw.box.height,
-            }
+        raw.box && typeof raw.box === 'object'
+          ? typeof raw.box.relLeft === 'number' &&
+            typeof raw.box.relTop === 'number' &&
+            typeof raw.box.relWidth === 'number' &&
+            typeof raw.box.relHeight === 'number'
+            ? {
+                relLeft: raw.box.relLeft,
+                relTop: raw.box.relTop,
+                relWidth: raw.box.relWidth,
+                relHeight: raw.box.relHeight,
+              }
+            : typeof raw.box.left === 'number' &&
+                typeof raw.box.top === 'number' &&
+                typeof raw.box.width === 'number' &&
+                typeof raw.box.height === 'number'
+              ? {
+                  left: raw.box.left,
+                  top: raw.box.top,
+                  width: raw.box.width,
+                  height: raw.box.height,
+                }
+              : null
           : null,
       text,
       createdAt: raw.createdAt || now,
