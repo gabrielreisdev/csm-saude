@@ -139,6 +139,14 @@ function getStableSelector(el) {
   const parts = []
   let current = el
   while (current && current !== document.body && current.id !== 'app') {
+    if (current !== el && current.id) {
+      const escaped = CSS.escape(current.id)
+      if (document.querySelectorAll(`#${escaped}`).length === 1) {
+        parts.unshift(`#${escaped}`)
+        return parts.join(' > ')
+      }
+    }
+
     const tag = current.tagName.toLowerCase()
     const parent = current.parentElement
     if (!parent) break
@@ -215,19 +223,61 @@ function findElementForComment(comment) {
   return document.querySelector('main section, main, section')
 }
 
+function isFullViewportWidth(rect) {
+  return rect.width >= window.innerWidth - 16
+}
+
+function unwrapFullWidthAnchor(el, vBox) {
+  if (!el) return el
+  const elRect = el.getBoundingClientRect()
+  if (!isFullViewportWidth(elRect)) return el
+
+  const vCenterY = vBox.top + vBox.height / 2
+  const candidates = el.querySelectorAll('[class*="max-w-"], :scope > div')
+  let bestInner = null
+  let bestArea = Infinity
+
+  for (const child of candidates) {
+    if (child.closest('[data-review-ui]')) continue
+    const r = child.getBoundingClientRect()
+    if (r.width < 260 || r.height < 40) continue
+    if (isFullViewportWidth(r)) continue
+
+    // Verifica se o container centralizado cobre verticalmente o centro da caixa desenhada
+    const overlapsY = r.top <= vCenterY + 60 && r.bottom >= vCenterY - 60
+    if (!overlapsY) continue
+
+    const area = r.width * r.height
+    if (area < bestArea) {
+      bestArea = area
+      bestInner = child
+    }
+  }
+
+  return bestInner || el
+}
+
 function findBestAnchorForBox(vBox, fallbackTarget) {
   const centerX = vBox.left + vBox.width / 2
   const centerY = vBox.top + vBox.height / 2
 
   const elementsAtCenter = document.elementsFromPoint(centerX, centerY)
   const startEl =
+    elementsAtCenter.find(
+      (el) =>
+        el instanceof Element &&
+        !el.closest('[data-review-ui]') &&
+        !INLINE_SKIP_TAGS.has(el.tagName)
+    ) ||
     elementsAtCenter.find((el) => el instanceof Element && !el.closest('[data-review-ui]')) ||
     (fallbackTarget instanceof Element ? fallbackTarget : null)
 
   if (!startEl) return document.querySelector('main, section') || document.body
 
-  const tol = 8
+  const tol = 16
   let current = startEl
+  let fullWidthFallback = null
+
   while (current && current !== document.body && current.id !== 'app') {
     if (!current.closest('[data-review-ui]')) {
       const r = current.getBoundingClientRect()
@@ -240,13 +290,23 @@ function findBestAnchorForBox(vBox, fallbackTarget) {
         r.bottom >= vBox.top + vBox.height - tol
 
       if (encloses) {
-        return current
+        if (!isFullViewportWidth(r)) {
+          return current
+        }
+        if (!fullWidthFallback) {
+          fullWidthFallback = current
+        }
       }
     }
     current = current.parentElement
   }
 
-  return findSectionElement(startEl) || document.querySelector('main, section') || document.body
+  if (fullWidthFallback) {
+    return unwrapFullWidthAnchor(fullWidthFallback, vBox)
+  }
+
+  const fallback = findSectionElement(startEl) || document.querySelector('main, section') || document.body
+  return unwrapFullWidthAnchor(fallback, vBox)
 }
 
 function recalculatePositions() {
@@ -665,7 +725,8 @@ watch(
 
 onMounted(() => {
   scheduleRecalculate()
-  window.addEventListener('resize', recalculatePositions, { passive: true })
+  window.addEventListener('resize', scheduleRecalculate, { passive: true })
+  window.visualViewport?.addEventListener('resize', scheduleRecalculate, { passive: true })
   document.addEventListener('mousedown', handleDocumentMouseDown, true)
   document.addEventListener('mousemove', handleDocumentMouseMove, true)
   document.addEventListener('mouseup', handleDocumentMouseUp, true)
@@ -683,7 +744,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   cancelSelecting()
   recalcTimers.forEach((t) => clearTimeout(t))
-  window.removeEventListener('resize', recalculatePositions)
+  window.removeEventListener('resize', scheduleRecalculate)
+  window.visualViewport?.removeEventListener('resize', scheduleRecalculate)
   document.removeEventListener('mousedown', handleDocumentMouseDown, true)
   document.removeEventListener('mousemove', handleDocumentMouseMove, true)
   document.removeEventListener('mouseup', handleDocumentMouseUp, true)
