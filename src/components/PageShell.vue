@@ -168,9 +168,9 @@ function handleBreadcrumbNavigate(item) {
     </div>
 
     <!-- Conteúdo Principal -->
-    <div class="bg-white">
+    <main class="bg-white">
       <slot />
-    </div>
+    </main>
 
     <!-- Faixa Final de CTA Contextual -->
     <section class="bg-[#F6F9FC] border-t border-[#E2EAF2] py-12 md:py-14">

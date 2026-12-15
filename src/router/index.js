@@ -101,9 +101,21 @@ const router = createRouter({
       component: () => import('@/views/ConteudosView.vue'),
       meta: { title: 'Conteúdos' },
     },
+    {
+      path: '/conteudos/novo',
+      name: 'conteudos-novo',
+      component: () => import('@/views/BlogCreateView.vue'),
+      meta: { title: 'Criar artigo — Blog' },
+    },
     { path: '/conteudos/blog', redirect: '/conteudos#blog' },
     { path: '/conteudos/categorias', redirect: '/conteudos#categorias' },
     { path: '/conteudos/imprensa', redirect: '/conteudos#imprensa' },
+    {
+      path: '/conteudos/:slug',
+      name: 'conteudos-post',
+      component: () => import('@/views/BlogPostView.vue'),
+      meta: { title: 'Artigo — Blog' },
+    },
 
     // =========================================================================
     // 7. TRABALHE CONOSCO (página dedicada de carreiras)

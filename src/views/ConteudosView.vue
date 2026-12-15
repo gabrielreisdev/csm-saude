@@ -1,27 +1,25 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import {
-  BirusAvatar,
   BirusBadge,
   BirusButton,
   BirusCard,
   BirusCopyButton,
-  BirusDialog,
   BirusEmptyState,
   BirusInput,
-  BirusSeparator,
 } from 'birus-ui'
-import { ArrowRight, Clock, Download, Mail, Megaphone, Search } from '@lucide/vue'
+import { ArrowRight, Clock, Download, Megaphone, PenSquare, Search } from '@lucide/vue'
 import PageShell from '@/components/PageShell.vue'
-import { BLOG_CATEGORIES, BLOG_POSTS } from '@/data/blogData'
+import { BLOG_CATEGORIES } from '@/data/blogData'
+import { useBlogPosts } from '@/composables/useBlogPosts'
 
 const route = useRoute()
+const router = useRouter()
+const { allPosts } = useBlogPosts()
 
 const searchQuery = ref('')
 const activeCategory = ref('all')
-const activeArticle = ref(null)
-const isArticleDialogOpen = ref(false)
 
 watch(
   () => route.hash,
@@ -43,7 +41,7 @@ const filterOptions = [
 
 const filteredPosts = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
-  return BLOG_POSTS.filter((post) => {
+  return allPosts.value.filter((post) => {
     const matchesCat = activeCategory.value === 'all' || post.categoryId === activeCategory.value
     const matchesSearch =
       !q ||
@@ -55,8 +53,7 @@ const filteredPosts = computed(() => {
 })
 
 function openArticle(post) {
-  activeArticle.value = post
-  isArticleDialogOpen.value = true
+  router.push(`/conteudos/${post.id}`)
 }
 </script>
 
@@ -95,17 +92,29 @@ function openArticle(post) {
           </button>
         </div>
 
-        <div class="w-full lg:w-72 shrink-0">
-          <BirusInput v-model="searchQuery" placeholder="Buscar artigos ou matérias..." clearable size="sm">
-            <template #left>
-              <Search class="w-3.5 h-3.5 text-[#52657A]" />
-            </template>
-          </BirusInput>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
+          <div class="w-full sm:w-64">
+            <BirusInput v-model="searchQuery" placeholder="Buscar artigos ou matérias..." clearable size="sm">
+              <template #left>
+                <Search class="w-3.5 h-3.5 text-[#52657A]" />
+              </template>
+            </BirusInput>
+          </div>
+          <RouterLink to="/conteudos/novo" class="shrink-0">
+            <BirusButton
+              size="sm"
+              class="w-full sm:w-auto bg-[#2484D6] hover:bg-[#196BB5] text-white rounded-full px-4 h-9 font-semibold gap-1.5 border-0"
+            >
+              <PenSquare class="w-3.5 h-3.5" />
+              Novo artigo
+            </BirusButton>
+          </RouterLink>
         </div>
       </div>
 
       <!-- Grid de Artigos e Matérias de Imprensa -->
-      <div v-if="filteredPosts.length" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+      <section id="blog" aria-label="Lista de artigos do Blog" class="space-y-6">
+        <div v-if="filteredPosts.length" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
         <BirusCard
           v-for="post in filteredPosts"
           :key="post.id"
@@ -177,9 +186,10 @@ function openArticle(post) {
           </BirusButton>
         </template>
       </BirusEmptyState>
+      </section>
 
       <!-- Faixa Compacta de Assessoria de Imprensa & Kit de Marca -->
-      <div class="rounded-3xl bg-[#F6F9FC] border border-[#E2EAF2] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <section id="imprensa" aria-label="Assessoria de Imprensa" class="rounded-3xl bg-[#F6F9FC] border border-[#E2EAF2] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="flex items-start gap-4">
           <div class="w-11 h-11 rounded-2xl bg-[#072642] text-[#7CC8FF] flex items-center justify-center shrink-0">
             <Megaphone class="w-5 h-5" />
@@ -208,41 +218,7 @@ function openArticle(post) {
             </BirusButton>
           </a>
         </div>
-      </div>
+      </section>
     </div>
-
-    <!-- Modal Leitor de Artigo / Matéria -->
-    <BirusDialog
-      v-model="isArticleDialogOpen"
-      :title="activeArticle?.title || ''"
-      :description="activeArticle ? `${activeArticle.categoryLabel} • ${activeArticle.readTime}` : ''"
-      size="xl"
-      class="bg-white rounded-3xl border-[#E2EAF2]"
-    >
-      <div v-if="activeArticle" class="space-y-5 pt-2">
-        <div class="rounded-2xl overflow-hidden h-52 sm:h-60">
-          <img :src="activeArticle.image" :alt="activeArticle.title" class="w-full h-full object-cover" />
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-[#F6F9FC] rounded-2xl p-4 border border-[#E2EAF2]">
-          <div class="flex items-center gap-3">
-            <BirusAvatar :name="activeArticle.author" size="sm" class="bg-[#0D3B66] text-white" />
-            <div>
-              <p class="text-sm font-bold text-[#072642]">{{ activeArticle.author }}</p>
-              <p class="text-xs text-[#52657A]">{{ activeArticle.authorRole }} • {{ activeArticle.date }}</p>
-            </div>
-          </div>
-          <BirusCopyButton
-            value="https://csmsaude.med.br/conteudos"
-            label="Copiar link"
-            copied-label="Copiado"
-            variant="button"
-            class="h-7 px-3 text-xs bg-white hover:bg-[#EAF2F8] text-[#0D3B66] border border-[#CBD8E6] rounded-lg shrink-0"
-          />
-        </div>
-        <div class="csm-prose">
-          <p v-for="para in activeArticle.content" :key="para">{{ para }}</p>
-        </div>
-      </div>
-    </BirusDialog>
   </PageShell>
 </template>

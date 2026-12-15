@@ -207,3 +207,42 @@ html.reveal-ready [data-reveal="up"].is-visible {
   color: #3B4F66;
   vertical-align: top;
 }
+
+.csm-prose figure {
+  margin: 1.75rem 0;
+}
+
+.csm-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  border: 1px solid #E2EAF2;
+  margin: 1.5rem auto;
+}
+
+.csm-prose figure img {
+  margin: 0 auto;
+}
+
+.csm-prose figcaption {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #52657A;
+  margin-top: 0.5rem;
+}
+
+.csm-prose blockquote {
+  border-left: 3px solid #2484D6;
+  padding-left: 1rem;
+  color: #3B4F66;
+  font-style: italic;
+  margin: 1.25rem 0;
+}
+
+.csm-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  color: #3B4F66;
+}

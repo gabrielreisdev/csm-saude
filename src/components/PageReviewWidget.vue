@@ -91,7 +91,7 @@ function findSectionElement(target) {
     return preferred
   }
 
-  const fallback = target.closest('article, main > div')
+  const fallback = target.closest('article, main > div > div, main > div, main')
   if (fallback && !fallback.closest('[data-review-ui]')) {
     return fallback
   }
