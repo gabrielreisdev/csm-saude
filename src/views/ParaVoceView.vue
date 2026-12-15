@@ -51,7 +51,7 @@ const faqSearch = ref('')
 const faqItems = [
   {
     id: 'faq-1',
-    title: 'Como funciona o atendimento por telemedicina na CSM Saúde?',
+    title: 'Como funciona o AMO (Atendimento Médico Online) na CSM Saúde?',
     subtitle: 'Resolução CFM nº 2.314/2022',
     content:
       'Você realiza uma triagem rápida (< 10 minutos), manifesta ciência específica registrada em prontuário e realiza sua consulta por vídeo criptografado com médico habilitado.',

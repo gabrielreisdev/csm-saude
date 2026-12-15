@@ -1,19 +1,13 @@
 <script setup>
-import { reactive, ref } from 'vue'
 import {
   BirusAvatar,
   BirusBadge,
-  BirusButton,
   BirusCard,
-  BirusFileUpload,
   BirusHeading,
-  BirusInput,
-  BirusSelect,
   BirusSeparator,
   BirusTable,
   BirusText,
   BirusTimeline,
-  useToast,
 } from 'birus-ui'
 import {
   Activity,
@@ -24,13 +18,10 @@ import {
   Cpu,
   FileCheck,
   HeartHandshake,
-  MapPin,
   ShieldCheck,
   Stethoscope,
 } from '@lucide/vue'
 import PageShell from '@/components/PageShell.vue'
-
-const { toast } = useToast()
 
 const historyTimeline = [
   {
@@ -39,7 +30,7 @@ const historyTimeline = [
     badge: 'Infraestrutura',
     time: 'Fase 1 • Engenharia de Saúde',
     description:
-      'Desenvolvimento do núcleo tecnológico próprio para prontuário eletrônico unificado, criptografia e telemedicina.',
+      'Desenvolvimento do núcleo tecnológico próprio para prontuário eletrônico unificado, criptografia e AMO (Atendimento Médico Online).',
     status: 'info',
   },
   {
@@ -62,7 +53,7 @@ const historyTimeline = [
   },
   {
     id: 'h4',
-    title: 'Comissão de IA & Telemedicina (Res. CFM 2.454/2026)',
+    title: 'Comissão de IA & Atendimento Médico Online (AMO) (Res. CFM 2.454/2026)',
     badge: 'Governança',
     time: 'Fase 4 • IA Supervisionada',
     description:
@@ -115,7 +106,7 @@ const leadership = [
     name: 'Dr. Elias Fernando Miziara',
     role: 'Diretor Técnico Médico',
     credential: 'CRM/BA nº 48.159 • CREMEB nº 18.366',
-    bio: 'Responsável técnico pela operação assistencial da CSM Saúde, coordenação dos protocolos clínicos e supervisão da Comissão de IA e Telemedicina.',
+    bio: 'Responsável técnico pela operação assistencial da CSM Saúde, coordenação dos protocolos clínicos e supervisão da Comissão de IA e Atendimento Médico Online (AMO).',
     tags: ['Direção Médica', 'Governança CFM'],
   },
   {
@@ -126,7 +117,7 @@ const leadership = [
     tags: ['LGPD', 'Segurança & Sigilo'],
   },
   {
-    name: 'Comissão de IA e Telemedicina',
+    name: 'Comissão de IA e Atendimento Médico Online (AMO)',
     role: 'Colegiado Multidisciplinar Médico',
     credential: 'Resolução CFM nº 2.454/2026',
     bio: 'Comitê subordinado à Direção Técnica Médica responsável por validar fluxos de apoio à triagem, mitigar vieses e assegurar transparência clínica.',
@@ -193,45 +184,6 @@ const securityRows = [
     norma: 'Res. CD/ANPD nº 15/2024',
   },
 ]
-
-const careerFiles = ref([])
-const careerForm = reactive({
-  area: 'medicina',
-  name: '',
-  email: '',
-  linkedin: '',
-})
-const careerSubmitting = ref(false)
-const careerAreaOptions = [
-  { value: 'medicina', label: 'Corpo Clínico & Telemedicina' },
-  { value: 'saude-mental', label: 'Programa Mente Saudável (Psicologia / Psiquiatria)' },
-  { value: 'tecnologia', label: 'Engenharia, Produto & IA Clínica' },
-  { value: 'operacoes', label: 'Operações, Qualidade & Sucesso do Cliente' },
-]
-
-function submitCareerForm() {
-  if (!careerForm.name.trim() || !careerForm.email.trim()) {
-    toast({
-      title: 'Campos obrigatórios',
-      description: 'Informe seu nome e e-mail para enviar sua candidatura.',
-      variant: 'destructive',
-    })
-    return
-  }
-  careerSubmitting.value = true
-  setTimeout(() => {
-    careerSubmitting.value = false
-    toast({
-      title: 'Candidatura registrada!',
-      description: 'Obrigado pelo interesse na CSM Saúde. Nossa equipe analisará seu perfil.',
-      variant: 'success',
-    })
-    careerForm.name = ''
-    careerForm.email = ''
-    careerForm.linkedin = ''
-    careerFiles.value = []
-  }, 600)
-}
 </script>
 
 <template>
@@ -239,7 +191,7 @@ function submitCareerForm() {
     section-key="quem-somos"
     badge="Institucional"
     title="Quem somos"
-    subtitle="Conheça nossa história, missão e valores, liderança técnica, estrutura de governança clínica, segurança de dados, Grupo CSM e oportunidades de carreira."
+    subtitle="Conheça nossa história, missão e valores, liderança técnica, estrutura de governança clínica, segurança de dados e Grupo CSM."
     cta-label="Fale conosco"
     cta-to="/fale-conosco"
     hide-sub-nav
@@ -448,88 +400,6 @@ function submitCareerForm() {
                 Responsável pelo desenvolvimento, hospedagem e manutenção segura do aplicativo O Bom Doutor e da Plataforma de Atendimento (arts. 5º, VII, 39 e 42 da LGPD).
               </p>
             </div>
-          </BirusCard>
-        </div>
-      </section>
-
-
-      <!-- 7. Trabalhe conosco -->
-      <section id="trabalhe-conosco" data-scroll-offset class="space-y-8">
-        <div class="flex flex-col items-start gap-2">
-          <BirusBadge variant="secondary" class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">Carreiras</BirusBadge>
-          <BirusHeading as="h2" class="text-2xl sm:text-3xl font-extrabold text-[#072642]">
-            Trabalhe conosco
-          </BirusHeading>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-6 space-y-4">
-            <div
-              v-for="area in [
-                {
-                  id: 'medicina',
-                  title: 'Corpo Clínico & Telemedicina',
-                  sub: 'Médicos Generalistas e Especialistas • Remoto / Salvador-BA',
-                  desc: 'Atuação em triagem avançada, Atendimento Clínico, Corpo Saudável e acompanhamento longitudinal.',
-                },
-                {
-                  id: 'saude-mental',
-                  title: 'Programa Mente Saudável',
-                  sub: 'Psicólogos e Psiquiatras • Remoto / Híbrido',
-                  desc: 'Acolhimento emocional em programas individuais e corporativos alinhados à NR-1.',
-                },
-                {
-                  id: 'tecnologia',
-                  title: 'Engenharia, Produto & IA Clínica',
-                  sub: 'Vue 3, Backend, Dados & QA • Híbrido / Salvador-BA',
-                  desc: 'Evolução da plataforma O Bom Doutor e interoperabilidade em saúde (CNS/SUS).',
-                },
-              ]"
-              :key="area.id"
-              :class="[
-                'rounded-2xl p-5 border transition-all cursor-pointer',
-                careerForm.area === area.id ? 'border-[#2484D6] bg-[#F6F9FC]' : 'border-[#E2EAF2] bg-white',
-              ]"
-              @click="careerForm.area = area.id"
-            >
-              <h3 class="font-bold text-base text-[#072642]">{{ area.title }}</h3>
-              <p class="text-xs font-semibold text-[#2484D6] mt-0.5">{{ area.sub }}</p>
-              <p class="text-sm text-[#52657A] mt-2 leading-relaxed">{{ area.desc }}</p>
-            </div>
-          </div>
-
-          <BirusCard padding="none" class="lg:col-span-6 rounded-3xl border-[#E2EAF2] bg-white shadow-sm">
-            <form class="p-6 space-y-4" @submit.prevent="submitCareerForm">
-              <div class="space-y-1">
-                <h3 class="text-lg font-bold text-[#072642]">Envie seu currículo</h3>
-                <p class="text-xs text-[#52657A] flex items-center gap-1.5">
-                  <MapPin class="w-3.5 h-3.5 text-[#2484D6]" />
-                  Salvador/BA e oportunidades remotas
-                </p>
-              </div>
-                      <BirusSelect v-model="careerForm.area" label="Área de interesse" :options="careerAreaOptions" />
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <BirusInput v-model="careerForm.name" label="Nome completo" placeholder="Seu nome" required />
-                <BirusInput v-model="careerForm.email" type="email" label="E-mail" placeholder="email@exemplo.com" required />
-              </div>
-              <BirusInput v-model="careerForm.linkedin" label="LinkedIn ou Lattes" placeholder="https://linkedin.com/in/..." />
-              <BirusFileUpload
-                v-model="careerFiles"
-                accept=".pdf,.doc,.docx"
-                :multiple="false"
-                :max-size-mb="5"
-                label="Currículo (PDF até 5MB)"
-                hint="Arraste ou clique para anexar"
-              />
-              <BirusButton
-                type="submit"
-                block
-                :loading="careerSubmitting"
-                class="bg-[#0D3B66] hover:bg-[#072642] text-white rounded-full border-0"
-              >
-                Enviar candidatura
-              </BirusButton>
-            </form>
           </BirusCard>
         </div>
       </section>

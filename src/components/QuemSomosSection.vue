@@ -52,7 +52,7 @@ const historyTimeline = [
     badge: 'Infraestrutura',
     time: 'Fase 1 • Engenharia de Saúde',
     description:
-      'Desenvolvimento do núcleo tecnológico próprio para prontuário eletrônico unificado, criptografia e telemedicina.',
+      'Desenvolvimento do núcleo tecnológico próprio para prontuário eletrônico unificado, criptografia e AMO (Atendimento Médico Online).',
     status: 'info',
   },
   {
@@ -75,7 +75,7 @@ const historyTimeline = [
   },
   {
     id: 'h4',
-    title: 'Comissão de IA & Telemedicina (Res. CFM 2.454/2026)',
+    title: 'Comissão de IA & Atendimento Médico Online (AMO) (Res. CFM 2.454/2026)',
     badge: 'Governança',
     time: 'Fase 4 • IA Supervisionada',
     description:
@@ -128,7 +128,7 @@ const leadership = [
     name: 'Dr. Elias Fernando Miziara',
     role: 'Diretor Técnico Médico',
     credential: 'CRM/BA nº 48.159 • CREMEB nº 18.366',
-    bio: 'Responsável técnico pela operação assistencial da CSM Saúde, coordenação dos protocolos clínicos e supervisão da Comissão de IA e Telemedicina.',
+    bio: 'Responsável técnico pela operação assistencial da CSM Saúde, coordenação dos protocolos clínicos e supervisão da Comissão de IA e Atendimento Médico Online (AMO).',
     tags: ['Direção Médica', 'Governança CFM'],
   },
   {
@@ -139,7 +139,7 @@ const leadership = [
     tags: ['LGPD', 'Segurança & Sigilo'],
   },
   {
-    name: 'Comissão de IA e Telemedicina',
+    name: 'Comissão de IA e Atendimento Médico Online (AMO)',
     role: 'Colegiado Multidisciplinar Médico',
     credential: 'Resolução CFM nº 2.454/2026',
     bio: 'Comitê subordinado à Direção Técnica Médica responsável por validar fluxos de apoio à triagem, mitigar vieses e assegurar transparência clínica.',
@@ -216,7 +216,7 @@ const careerForm = reactive({
 })
 const careerSubmitting = ref(false)
 const careerAreaOptions = [
-  { value: 'medicina', label: 'Corpo Clínico & Telemedicina' },
+  { value: 'medicina', label: 'Corpo Clínico & AMO (Atendimento Médico Online)' },
   { value: 'saude-mental', label: 'Programa Mente Saudável (Psicologia / Psiquiatria)' },
   { value: 'tecnologia', label: 'Engenharia, Produto & IA Clínica' },
   { value: 'operacoes', label: 'Operações, Qualidade & Sucesso do Cliente' },
@@ -478,7 +478,7 @@ function submitCareerForm() {
               v-for="area in [
                 {
                   id: 'medicina',
-                  title: 'Corpo Clínico & Telemedicina',
+                  title: 'Corpo Clínico & AMO (Atendimento Médico Online)',
                   sub: 'Médicos Generalistas e Especialistas • Remoto / Salvador-BA',
                   desc: 'Atuação em triagem avançada, Atendimento Clínico, Corpo Saudável e acompanhamento longitudinal.',
                 },

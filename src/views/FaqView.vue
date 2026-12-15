@@ -20,7 +20,7 @@ const allFaqs = [
   {
     id: 'q1',
     topic: 'teleconsulta',
-    title: 'Como funciona o atendimento por telemedicina na CSM Saúde?',
+    title: 'Como funciona o AMO (Atendimento Médico Online) na CSM Saúde?',
     subtitle: 'Resolução CFM nº 2.314/2022',
     content:
       'O atendimento a distância observa a Resolução CFM nº 2.314/2022. Você realiza uma triagem rápida (menos de 10 minutos), manifesta consentimento específico registrado em prontuário e conversa por vídeo criptografado com o médico.',
@@ -87,7 +87,7 @@ const allFaqs = [
     title: 'Por quanto tempo meu prontuário fica armazenado e quem é o DPO?',
     subtitle: 'Guarda legal de 20 anos • LGPD',
     content:
-      'Por determinação legal, o prontuário eletrônico deve ser conservado por 20 anos contados do último registro. Nosso Encarregado de Proteção de Dados (DPO) é Lucas Souza de Azevedo, acessível pelo e-mail dpo@csmtec.com.br ou em Fale Conosco > Ouvidoria e dados pessoais.',
+      'Por determinação legal, o prontuário eletrônico deve ser conservado por 20 anos contados do último registro. Nosso Encarregado de Proteção de Dados (DPO) é Lucas Souza de Azevedo, acessível pelo e-mail dpo@csmtec.com.br ou na página Ouvidoria e dados pessoais.',
   },
 ]
 

@@ -21,7 +21,9 @@ const SECTION_BASE_PATHS = {
   'para-empresas': '/para-empresas',
   'para-voce': '/para-voce',
   conteudos: '/conteudos',
+  'trabalhe-conosco': '/trabalhe-conosco',
   'fale-conosco': '/fale-conosco',
+  ouvidoria: '/ouvidoria',
 }
 
 export async function navigateToSection(router, sectionId, subSlug = null) {

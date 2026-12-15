@@ -78,7 +78,7 @@ const pillars = [
       <BirusAlert
         variant="info"
         title="Inteligência Artificial com Supervisão Médica Garantida"
-        description="A tecnologia organiza dados e agiliza a triagem, mas cada diagnóstico, conduta e prescrição é tomado exclusivamente por médicos habilitados, sob governança da Comissão de IA e Telemedicina (Res. CFM nº 2.454/2026)."
+        description="A tecnologia organiza dados e agiliza a triagem, mas cada diagnóstico, conduta e prescrição é tomado exclusivamente por médicos habilitados, sob governança da Comissão de IA e Atendimento Médico Online (AMO) (Res. CFM nº 2.454/2026)."
         class="bg-[#F6F9FC] border-[#E2EAF2] text-[#072642] rounded-2xl"
       />
 

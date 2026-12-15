@@ -99,14 +99,14 @@ export const BLOG_POSTS = [
       'Por que a governança médica e a transparência com o paciente são indispensáveis quando algoritmos apoiam o fluxo assistencial.',
     readTime: '5 min de leitura',
     date: '19 Nov 2026',
-    author: 'Comissão de IA e Telemedicina CSM',
+    author: 'Comissão de IA e Atendimento Médico Online (AMO) CSM',
     authorRole: 'Governança Clínica',
     image: '/images/card-decisoes.webp',
     featured: true,
     tags: ['CFM 2.454/2026', 'IA Responsável', 'Ética'],
     content: [
       'A inteligência artificial só gera valor legítimo na saúde quando atua como copilo de organização e segurança clínica, jamais substituindo o julgamento do médico.',
-      'Em alinhamento estrito à Resolução CFM nº 2.454/2026, a CSM Saúde mantém uma Comissão própria de IA e Telemedicina subordinada à Direção Técnica Médica. Todos os sistemas são vedados de emitir diagnósticos ou prescrições sem mediação humana.',
+      'Em alinhamento estrito à Resolução CFM nº 2.454/2026, a CSM Saúde mantém uma Comissão própria de IA e Atendimento Médico Online (AMO) subordinada à Direção Técnica Médica. Todos os sistemas são vedados de emitir diagnósticos ou prescrições sem mediação humana.',
       'Além disso, o paciente tem direito à informação clara e à recusa ao uso de apoio automatizado a qualquer momento, podendo optar pelo fluxo exclusivamente humano sem nenhum prejuízo assistencial.',
     ],
   },
@@ -168,10 +168,10 @@ export const BLOG_POSTS = [
     ],
   },
   {
-    id: 'telemedicina-integrada-ao-sus',
+    id: 'amo-integrado-ao-sus',
     categoryId: 'atencao-primaria',
     categoryLabel: 'Atenção Primária & SUS',
-    title: 'Integração entre telemedicina, CNS e vigilância epidemiológica nos municípios',
+    title: 'Integração entre AMO (Atendimento Médico Online), CNS e vigilância epidemiológica nos municípios',
     excerpt:
       'Entenda como a interoperabilidade com os sistemas oficiais fortalece o planejamento sanitário da gestão pública.',
     readTime: '4 min de leitura',
@@ -227,7 +227,7 @@ export const BLOG_POSTS = [
     id: 'imprensa-comissao-ia-cfm-2454',
     categoryId: 'imprensa',
     categoryLabel: 'Imprensa & Matérias',
-    title: 'CSM Saúde consolida Comissão de IA e Telemedicina alinhada à Resolução CFM nº 2.454/2026',
+    title: 'CSM Saúde consolida Comissão de IA e Atendimento Médico Online (AMO) alinhada à Resolução CFM nº 2.454/2026',
     excerpt:
       'Nota à imprensa: estrutura médica dedicada garante supervisão humana integral em fluxos de triagem digital e transparência para pacientes e gestores.',
     readTime: '3 min de leitura',
@@ -238,7 +238,7 @@ export const BLOG_POSTS = [
     featured: false,
     tags: ['Imprensa', 'CFM 2.454/2026', 'Governança'],
     content: [
-      'A CSM Saúde e Tecnologia S/A anunciou a consolidação de sua Comissão de Inteligência Artificial e Telemedicina, colegiado médico subordinado à Direção Técnica Médica (Dr. Elias Fernando Miziara, CRM/BA 48.159).',
+      'A CSM Saúde e Tecnologia S/A anunciou a consolidação de sua Comissão de Inteligência Artificial e Atendimento Médico Online (AMO), colegiado médico subordinado à Direção Técnica Médica (Dr. Elias Fernando Miziara, CRM/BA 48.159).',
       'O modelo reforça o compromisso institucional de utilizar tecnologia exclusivamente como apoio à organização clínica, assegurando que toda decisão diagnóstica e terapêutica permaneça 100% humana.',
     ],
   },

@@ -41,7 +41,7 @@ const programsMap = {
     description:
       'Oferece acompanhamento focado na prevenção, diagnóstico precoce e cuidado personalizado. Por meio de consultas estruturadas e monitoramento da saúde, cada paciente recebe um plano individual para elevar sua qualidade de vida.',
     deliverables: [
-      'Consultas médicas por telemedicina e suporte presencial',
+      'Consultas médicas por teleconsulta e suporte presencial',
       'Plano individual de cuidado preventivo e rastreamento',
       'Solicitação de exames, atestados e prescrição digital',
       'Prontuário unificado com histórico completo de evolução',

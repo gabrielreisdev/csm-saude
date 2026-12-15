@@ -183,7 +183,16 @@ const colConteudos = NAV_SECTIONS.find((s) => s.key === 'conteudos')?.items || [
               <button
                 type="button"
                 class="text-left text-white/75 hover:text-white transition-colors cursor-pointer"
-                @click="navigateToSection(router, 'fale-conosco', 'ouvidoria')"
+                @click="navigateToSection(router, 'trabalhe-conosco')"
+              >
+                Trabalhe conosco
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="text-left text-white/75 hover:text-white transition-colors cursor-pointer"
+                @click="navigateToSection(router, 'ouvidoria')"
               >
                 Ouvidoria e dados pessoais
               </button>

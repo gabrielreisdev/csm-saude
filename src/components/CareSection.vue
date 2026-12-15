@@ -46,7 +46,7 @@ const careCards = [
     bullets: [
       'Prescrições eletrônicas com assinatura ICP-Brasil',
       'Criptografia ponta a ponta e sigilo médico',
-      'Continuidade entre telemedicina e presencial',
+      'Continuidade entre AMO (Atendimento Médico Online) e presencial',
     ],
   },
 ]

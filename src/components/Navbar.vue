@@ -397,7 +397,7 @@ onBeforeUnmount(() => {
 
         <div class="rounded-2xl bg-[#F6F9FC] border border-[#E2EAF2] p-4 space-y-3">
           <BirusText variant="small" class="text-xs text-[#52657A]">
-            Escolha seu perfil, consulte nossos canais ou fale com a ouvidoria LGPD.
+            Escolha seu perfil, consulte nossos canais ou envie sua mensagem diretamente à equipe.
           </BirusText>
           <BirusButton
             block

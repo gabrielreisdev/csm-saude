@@ -12,15 +12,15 @@ const isConsentPage = computed(() => route.path === '/termo-de-consentimento')
 
 <template>
   <PageShell
-    :badge="isConsentPage ? 'Documentação Legal • Telemedicina' : 'Documentação Legal • Plataforma'"
+    :badge="isConsentPage ? 'Documentação Legal • Teleconsulta' : 'Documentação Legal • Plataforma'"
     :title="isConsentPage ? 'Termo de consentimento' : 'Termos de uso'"
     :subtitle="
       isConsentPage
-        ? 'Termo de ciência e consentimento específico para atendimento médico por telemedicina e tratamento assistencial.'
+        ? 'Termo de ciência e consentimento específico para atendimento médico por teleconsulta e tratamento assistencial.'
         : 'Regras e condições gerais de utilização do site, do aplicativo O Bom Doutor e da Plataforma de Atendimento da CSM Saúde.'
     "
     cta-label="Ouvidoria e Dados Pessoais (DPO)"
-    cta-to="/#fale-conosco-ouvidoria"
+    cta-to="/ouvidoria"
     hide-sub-nav
   >
     <div class="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16 space-y-10">
@@ -71,7 +71,7 @@ const isConsentPage = computed(() => route.path === '/termo-de-consentimento')
       <div v-if="isConsentPage" class="csm-prose">
         <h2>1. Objeto do Termo de Consentimento Livre e Esclarecido</h2>
         <p>
-          Este documento estabelece a ciência e autorização específica do paciente ou responsável legal para realização de consultas médicas a distância (telemedicina), em estrita observância à Lei nº 14.510/2022 e à Resolução CFM nº 2.314/2022.
+          Este documento estabelece a ciência e autorização específica do paciente ou responsável legal para realização de consultas médicas a distância (teleconsulta), em estrita observância à Lei nº 14.510/2022 e à Resolução CFM nº 2.314/2022.
         </p>
 
         <h2>2. Limitações inerentes à teleconsulta</h2>

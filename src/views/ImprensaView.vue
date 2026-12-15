@@ -7,7 +7,7 @@ const releases = [
   {
     date: 'Novembro 2026',
     badge: 'Governança de IA',
-    title: 'CSM Saúde consolida Comissão de IA e Telemedicina alinhada à Resolução CFM nº 2.454/2026',
+    title: 'CSM Saúde consolida Comissão de IA e Atendimento Médico Online (AMO) alinhada à Resolução CFM nº 2.454/2026',
     summary:
       'Estrutura médica dedicada garante supervisão humana integral em fluxos de triagem digital e transparência para pacientes e gestores públicos.',
   },

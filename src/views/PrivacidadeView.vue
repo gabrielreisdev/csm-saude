@@ -119,10 +119,10 @@ onBeforeUnmount(() => {
       <main class="min-w-0 flex-1 csm-prose max-w-none">
         <section id="quem-somos" data-scroll-offset>
           <h2>1. Quem somos e quem responde pelos seus dados</h2>
-          <p>A CSM SAÚDE E TECNOLOGIA S/A, sociedade anônima fechada inscrita no CNPJ/ME sob o nº 59.209.792/0001-51, com sede na Rua Professor Leopoldo Amaral, nº 366, Edifício Empresarial Alto do Parque, Pavimento 1001, Salas 09 e 10, Pituba, Salvador/BA, CEP 41.830-494 ("CSM Saúde", "nós") presta serviços médicos ambulatoriais a distância, por telemedicina, e atua como controladora dos dados pessoais tratados na assistência à saúde.</p>
+          <p>A CSM SAÚDE E TECNOLOGIA S/A, sociedade anônima fechada inscrita no CNPJ/ME sob o nº 59.209.792/0001-51, com sede na Rua Professor Leopoldo Amaral, nº 366, Edifício Empresarial Alto do Parque, Pavimento 1001, Salas 09 e 10, Pituba, Salvador/BA, CEP 41.830-494 ("CSM Saúde", "nós") presta serviços médicos ambulatoriais a distância, por meio de AMO (Atendimento Médico Online) e teleconsulta, e atua como controladora dos dados pessoais tratados na assistência à saúde.</p>
           <p>A CSM Saúde é responsável pela operacionalização dos programas de saúde do grupo CSM, entre os quais o Programa de Atendimento Clínico e o Programa Corpo Saudável, voltado à promoção da saúde, ao controle de peso e ao acompanhamento de condições crônicas.</p>
           <p>Os médicos e demais profissionais de saúde que atuam nos programas o fazem sob a responsabilidade técnica da CSM Saúde. O dever de sigilo profissional é pessoal e indelegável de cada profissional e subsiste após o encerramento do vínculo.</p>
-          <p><strong>Governança de inteligência artificial:</strong> nos termos do art. 14, parágrafo único, da Resolução CFM nº 2.454/2026, a CSM Saúde mantém Comissão de IA e Telemedicina, sob coordenação médica e subordinada à Direção Técnica Médica.</p>
+          <p><strong>Governança de inteligência artificial:</strong> nos termos do art. 14, parágrafo único, da Resolução CFM nº 2.454/2026, a CSM Saúde mantém Comissão de IA e Atendimento Médico Online (AMO), sob coordenação médica e subordinada à Direção Técnica Médica.</p>
           <p>O desenvolvimento, a hospedagem e a manutenção do aplicativo e da Plataforma de Atendimento são realizados pela CSM TECNOLOGIA E GESTÃO S/A, CNPJ nº 55.196.025/0001-02, que atua como operadora (arts. 5º, VII, 39 e 42 da LGPD).</p>
           <p>Direção Técnica Médica: Dr. Elias Fernando Miziara, CRM/BA nº 48.159, registro do estabelecimento no CREMEB nº 18.366.</p>
           <p>Encarregado de Proteção de Dados (DPO): Lucas Souza de Azevedo, E-mail: <a href="mailto:dpo@csmtec.com.br">dpo@csmtec.com.br</a>.</p>
@@ -130,7 +130,7 @@ onBeforeUnmount(() => {
 
         <section id="a-quem-se-aplica" data-scroll-offset>
           <h2>2. A quem esta política se aplica</h2>
-          <p>Aplica-se a pacientes atendidos por telemedicina, a seus responsáveis legais, aos profissionais de saúde que atuam na plataforma e a quem utiliza o aplicativo ou a Plataforma de Atendimento da CSM Saúde.</p>
+          <p>Aplica-se a pacientes atendidos por AMO (Atendimento Médico Online) e teleconsulta, a seus responsáveis legais, aos profissionais de saúde que atuam na plataforma e a quem utiliza o aplicativo ou a Plataforma de Atendimento da CSM Saúde.</p>
           <p>Os atendimentos podem ocorrer em caráter particular, por convênio ou plano de saúde, ou no âmbito do Sistema Único de Saúde. As regras específicas do atendimento pelo SUS estão na seção "Atendimento pelo Sistema Único de Saúde".</p>
           <p>Aplica-se, ainda, aos participantes de programas de promoção da saúde contratados por empresas, entidades de classe, operadoras ou instituições de ensino.</p>
         </section>
@@ -253,7 +253,7 @@ onBeforeUnmount(() => {
 
         <section id="normas" data-scroll-offset>
           <h2>17. Normas de referência</h2>
-          <p>Esta Política observa, entre outras normas: a Lei nº 13.709/2018 (LGPD); a Lei nº 12.965/2014 (Marco Civil da Internet); a Lei nº 14.510/2022 e a Resolução CFM nº 2.314/2022 (telessaúde e telemedicina); a Resolução CFM nº 2.454/2026 (inteligência artificial na medicina); a Lei nº 13.787/2018 e a Resolução CFM nº 1.821/2007 (prontuário eletrônico); a Lei nº 14.063/2020 (assinaturas eletrônicas); a Lei nº 8.069/1990 (ECA); e as Resoluções CD/ANPD nº 15/2024 e nº 19/2024.</p>
+          <p>Esta Política observa, entre outras normas: a Lei nº 13.709/2018 (LGPD); a Lei nº 12.965/2014 (Marco Civil da Internet); a Lei nº 14.510/2022 e a Resolução CFM nº 2.314/2022 (telessaúde e teleconsulta); a Resolução CFM nº 2.454/2026 (inteligência artificial na medicina); a Lei nº 13.787/2018 e a Resolução CFM nº 1.821/2007 (prontuário eletrônico); a Lei nº 14.063/2020 (assinaturas eletrônicas); a Lei nº 8.069/1990 (ECA); e as Resoluções CD/ANPD nº 15/2024 e nº 19/2024.</p>
         </section>
 
         <section id="alteracoes" data-scroll-offset>

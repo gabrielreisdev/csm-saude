@@ -122,7 +122,7 @@ const careerForm = reactive({
 const careerSubmitting = ref(false)
 
 const careerAreaOptions = [
-  { value: 'medicina', label: 'Corpo Clínico & Telemedicina' },
+  { value: 'medicina', label: 'Corpo Clínico & AMO (Atendimento Médico Online)' },
   { value: 'saude-mental', label: 'Programa Mente Saudável (Psicologia / Psiquiatria)' },
   { value: 'tecnologia', label: 'Engenharia, Produto & IA Clínica' },
   { value: 'operacoes', label: 'Operações, Qualidade & Sucesso do Cliente' },

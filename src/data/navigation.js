@@ -8,7 +8,7 @@ export const NAV_SECTIONS = [
       badge: 'Governança & CFM',
       title: 'Tecnologia com responsabilidade médica',
       description:
-        'Comissão própria de IA & Telemedicina subordinada à Direção Técnica Médica (CREMEB nº 18.366).',
+        'Comissão própria de IA & Atendimento Médico Online (AMO) subordinada à Direção Técnica Médica (CREMEB nº 18.366).',
       ctaLabel: 'Ver estrutura e governança',
       slug: 'estrutura-e-governanca-clinica',
     },
@@ -48,12 +48,6 @@ export const NAV_SECTIONS = [
         label: 'Grupo CSM',
         icon: 'Layers',
         description: 'Sinergia entre CSM Saúde e Tecnologia S/A e CSM Tecnologia e Gestão.',
-      },
-      {
-        slug: 'trabalhe-conosco',
-        label: 'Trabalhe conosco',
-        icon: 'Briefcase',
-        description: 'Oportunidades para médicos, equipe multidisciplinar e tecnologia.',
       },
     ],
   },
@@ -121,7 +115,7 @@ export const NAV_SECTIONS = [
         slug: 'atencao-primaria',
         label: 'Atenção primária',
         icon: 'Activity',
-        description: 'Triagem digital e telemedicina para desafogar UBSs e prontos-atendimentos.',
+        description: 'Triagem digital e AMO (Atendimento Médico Online) para desafogar UBSs e prontos-atendimentos.',
       },
       {
         slug: 'programas-para-a-rede',
@@ -251,6 +245,34 @@ export const NAV_SECTIONS = [
       },
     ],
   },
+  {
+    key: 'trabalhe-conosco',
+    id: 'trabalhe-conosco',
+    label: 'Trabalhe conosco',
+    tagline: 'Oportunidades para médicos, equipe multidisciplinar e tecnologia.',
+    featured: {
+      badge: 'Carreiras CSM',
+      title: 'Construa o futuro da saúde digital',
+      description:
+        'Atue ao lado de médicos, psicólogos, cientistas de dados e engenheiros comprometidos com impacto humano.',
+      ctaLabel: 'Enviar currículo',
+      slug: 'formulario',
+    },
+    items: [
+      {
+        slug: 'areas',
+        label: 'Áreas de atuação',
+        icon: 'Briefcase',
+        description: 'Corpo Clínico, Programa Mente Saudável e Engenharia & IA Clínica.',
+      },
+      {
+        slug: 'formulario',
+        label: 'Envie seu currículo',
+        icon: 'Send',
+        description: 'Candidate-se às oportunidades em Salvador/BA ou modelo remoto.',
+      },
+    ],
+  },
 ]
 
 export const CONTACT_SECTION = {
@@ -260,7 +282,6 @@ export const CONTACT_SECTION = {
     { slug: 'perfil', label: 'Escolha do perfil', description: 'Direcionamento por tipo de necessidade' },
     { slug: 'canais', label: 'Canais e horários', description: 'E-mails, sede e horários de atendimento' },
     { slug: 'formulario', label: 'Formulário curto', description: 'Envie sua mensagem diretamente à equipe' },
-    { slug: 'ouvidoria', label: 'Ouvidoria e dados pessoais', description: 'Canal LGPD e Encarregado (DPO)' },
   ],
 }
 

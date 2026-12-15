@@ -13,7 +13,7 @@ import { Mail, Smartphone, ShieldCheck, ArrowRight } from '@lucide/vue'
 const faqItems = [
   {
     id: 'faq-1',
-    title: 'Como funciona o atendimento por telemedicina na CSM Saúde?',
+    title: 'Como funciona o AMO (Atendimento Médico Online) na CSM Saúde?',
     subtitle: 'Regulamentação CFM nº 2.314/2022 e prescrições digitais válidas em todo o Brasil',
     content:
       'O atendimento segue rigorosamente a Resolução CFM nº 2.314/2022. Você realiza uma triagem digital rápida (em menos de 10 minutos), tem seus dados clínicos organizados no Prontuário Unificado e é atendido por médicos habilitados em ambiente criptografado.',
@@ -23,7 +23,7 @@ const faqItems = [
     title: 'Qual é o papel da Inteligência Artificial no meu atendimento?',
     subtitle: 'Apoio à triagem e organização clínica — nunca substitui o médico',
     content:
-      'Utilizamos IA exclusivamente como ferramenta de apoio sob supervisão da Comissão de IA e Telemedicina (Res. CFM nº 2.454/2026). Toda decisão de diagnóstico, prescrição e conduta é tomada exclusivamente pelo médico responsável.',
+      'Utilizamos IA exclusivamente como ferramenta de apoio sob supervisão da Comissão de IA e Atendimento Médico Online (AMO) (Res. CFM nº 2.454/2026). Toda decisão de diagnóstico, prescrição e conduta é tomada exclusivamente pelo médico responsável.',
   },
   {
     id: 'faq-3',

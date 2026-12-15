@@ -13,7 +13,7 @@ const videos = [
     role: 'Paciente • Atendimento Clínico',
     duration: '01:45',
     program: 'Atendimento Clínico',
-    summary: 'Como a telemedicina resolveu uma demanda urgente em menos de 15 minutos, com receita digital na hora.',
+    summary: 'Como o AMO (Atendimento Médico Online) resolveu uma demanda urgente em menos de 15 minutos, com receita digital na hora.',
     videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
   },
   {

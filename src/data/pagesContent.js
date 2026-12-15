@@ -42,7 +42,7 @@ export const PAGES_CONTENT = {
             badge: 'Infraestrutura',
             time: 'Fase 1 • Engenharia de Saúde',
             description:
-              'Desenvolvimento do núcleo tecnológico próprio para prontuário eletrônico unificado, criptografia e telemedicina.',
+              'Desenvolvimento do núcleo tecnológico próprio para prontuário eletrônico unificado, criptografia e AMO (Atendimento Médico Online).',
             status: 'info',
           },
           {
@@ -65,7 +65,7 @@ export const PAGES_CONTENT = {
           },
           {
             id: 'h4',
-            title: 'Comissão de IA & Telemedicina (Res. CFM 2.454/2026)',
+            title: 'Comissão de IA & Atendimento Médico Online (AMO) (Res. CFM 2.454/2026)',
             badge: 'Governança 2026',
             time: 'Fase 4 • IA Supervisionada',
             description:
@@ -172,7 +172,7 @@ export const PAGES_CONTENT = {
             name: 'Dr. Elias Fernando Miziara',
             role: 'Diretor Técnico Médico',
             credential: 'CRM/BA nº 48.159 • CREMEB nº 18.366',
-            bio: 'Responsável técnico pela operação assistencial da CSM Saúde, coordenação dos protocolos clínicos ambulatoriais e supervisão da Comissão de IA e Telemedicina.',
+            bio: 'Responsável técnico pela operação assistencial da CSM Saúde, coordenação dos protocolos clínicos ambulatoriais e supervisão da Comissão de IA e Atendimento Médico Online (AMO).',
             tags: ['Direção Médica', 'Governança CFM'],
           },
           {
@@ -183,7 +183,7 @@ export const PAGES_CONTENT = {
             tags: ['LGPD', 'Segurança & Sigilo'],
           },
           {
-            name: 'Comissão de IA e Telemedicina',
+            name: 'Comissão de IA e Atendimento Médico Online (AMO)',
             role: 'Colegiado Multidisciplinar Médico',
             credential: 'Resolução CFM nº 2.454/2026',
             bio: 'Comitê subordinado à Direção Técnica Médica responsável por validar modelos de apoio à triagem, mitigar vieses e assegurar transparência clínica.',
@@ -338,7 +338,7 @@ export const PAGES_CONTENT = {
         eyebrow: 'Sede Administrativa',
         title: 'Estrutura física e atendimento híbrido',
         paragraphs: [
-          'Com sede no Edifício Empresarial Alto do Parque, na Pituba em Salvador/BA, o Grupo CSM opera de maneira integrada em todo o território nacional combinando telemedicina de alta resolutividade e suporte presencial.',
+          'Com sede no Edifício Empresarial Alto do Parque, na Pituba em Salvador/BA, o Grupo CSM opera de maneira integrada em todo o território nacional combinando AMO (Atendimento Médico Online) de alta resolutividade e suporte presencial.',
         ],
         bullets: [
           'Rua Professor Leopoldo Amaral 366, Pavimento 1001, Salas 09 e 10 — Pituba, Salvador/BA',
@@ -365,7 +365,7 @@ export const PAGES_CONTENT = {
         areas: [
           {
             id: 'medicina',
-            title: 'Corpo Clínico & Telemedicina',
+            title: 'Corpo Clínico & AMO (Atendimento Médico Online)',
             roleType: 'Médicos Generalistas e Especialistas',
             location: 'Remoto / Salvador-BA',
             description:
@@ -432,7 +432,7 @@ export const PAGES_CONTENT = {
         eyebrow: 'PAC — Cuidado Ambulatorial Contínuo',
         title: 'Consultas resolutivas e plano individual de saúde',
         paragraphs: [
-          'O Programa de Atendimento Clínico (PAC) foi desenhado para ir além do atendimento pontual de pronto-socorro. Por meio de triagem estruturada e consultas por telemedicina ou presenciais, cada paciente recebe um plano preventivo personalizado.',
+          'O Programa de Atendimento Clínico (PAC) foi desenhado para ir além do atendimento pontual de pronto-socorro. Por meio de triagem estruturada e teleconsultas ou atendimentos presenciais, cada paciente recebe um plano preventivo personalizado.',
           'Todo o histórico clínico, exames solicitados e prescrições ficam centralizados no Prontuário Unificado, garantindo continuidade real entre diferentes encontros médicos.',
         ],
         bullets: [
@@ -578,7 +578,7 @@ export const PAGES_CONTENT = {
       {
         type: 'split-image',
         eyebrow: 'Fortalecimento da Rede Básica',
-        title: 'Desafogue UBSs e UPA com triagem digital e telemedicina',
+        title: 'Desafogue UBSs e UPA com triagem digital e AMO (Atendimento Médico Online)',
         paragraphs: [
           'A CSM Saúde apoia secretarias municipais e estaduais de saúde na ampliação da capacidade resolutiva da Atenção Primária à Saúde (APS), evitando que demandas ambulatoriais de baixa complexidade superlotem prontos-atendimentos.',
           'Nossos fluxos já contemplam o registro obrigatório do Cartão Nacional de Saúde (CNS), exportação de produção aos sistemas oficiais do SUS e suporte à notificação compulsória de agravos.',
@@ -589,7 +589,7 @@ export const PAGES_CONTENT = {
           'Encaminhamento coordenado para a rede presencial quando indicado',
         ],
         image: '/images/senior-woman-using-phone.webp',
-        imageAlt: 'Cidadã utilizando telemedicina na atenção primária',
+        imageAlt: 'Cidadã utilizando o AMO (Atendimento Médico Online) na atenção primária',
       },
     ],
   },

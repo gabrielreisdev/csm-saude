@@ -12,7 +12,7 @@ const publicPillars = [
     badge: 'Atenção Primária',
     title: 'Atenção primária',
     description:
-      'Triagem digital em menos de 10 minutos e telemedicina ambulatorial para reduzir filas nas UBSs e prontos-atendimentos, com registro no Cartão Nacional de Saúde (CNS).',
+      'Triagem digital em menos de 10 minutos e AMO (Atendimento Médico Online) ambulatorial para reduzir filas nas UBSs e prontos-atendimentos, com registro no Cartão Nacional de Saúde (CNS).',
     points: ['Integração com CNS e sistemas SUS', 'Encaminhamento coordenado à rede'],
   },
   {

@@ -14,7 +14,7 @@ const router = createRouter({
     },
 
     // =========================================================================
-    // 1. QUEM SOMOS (página única com 7 seções empilhadas)
+    // 1. QUEM SOMOS (página única com 6 seções empilhadas)
     // =========================================================================
     {
       path: '/quem-somos',
@@ -106,13 +106,33 @@ const router = createRouter({
     { path: '/conteudos/imprensa', redirect: '/conteudos#imprensa' },
 
     // =========================================================================
-    // 7. FALE CONOSCO (página própria com os 4 blocos empilhados)
+    // 7. TRABALHE CONOSCO (página dedicada de carreiras)
+    // =========================================================================
+    {
+      path: '/trabalhe-conosco',
+      name: 'trabalhe-conosco',
+      component: () => import('@/views/TrabalheConoscoView.vue'),
+      meta: { title: 'Trabalhe conosco' },
+    },
+
+    // =========================================================================
+    // 8. FALE CONOSCO (página própria)
     // =========================================================================
     {
       path: '/fale-conosco',
       name: 'fale-conosco',
       component: () => import('@/views/FaleConoscoView.vue'),
       meta: { title: 'Fale conosco' },
+    },
+
+    // =========================================================================
+    // 9. OUVIDORIA E DADOS PESSOAIS (página dedicada fora da navtab)
+    // =========================================================================
+    {
+      path: '/ouvidoria',
+      name: 'ouvidoria',
+      component: () => import('@/views/OuvidoriaView.vue'),
+      meta: { title: 'Ouvidoria e dados pessoais' },
     },
 
     // =========================================================================
