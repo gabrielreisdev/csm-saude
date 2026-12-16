@@ -104,34 +104,42 @@ const values = [
 
 const leadership = [
   {
-    name: 'Caio',
+    name: 'Caio Mattos',
     role: 'Liderança CSM Saúde',
     credential: '',
-    bio: '',
+    bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    image: '/images/caio.jpg',
+    imageClass: '[&_img]:object-[50%_20%]',
   },
   {
-    name: 'Cristiano',
+    name: 'Cristiano Vasconcelos',
     role: 'Liderança CSM Saúde',
     credential: '',
-    bio: '',
+    bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    image: '/images/Cristiano%202.jpg',
   },
   {
     name: 'Dr. Elias Fernando Miziara',
     role: 'Diretor Técnico Médico',
     credential: 'CRM/BA nº 48.159 • CREMEB nº 18.366',
     bio: 'Responsável técnico pela operação assistencial da CSM Saúde, coordenação dos protocolos clínicos e supervisão da Comissão de IA e Atendimento Médico Online (AMO).',
+    image: '/images/elias.jpg',
+    imageClass: '[&_img]:object-[50%_20%]',
   },
   {
-    name: 'Ivan',
+    name: 'Ivan Paiva',
     role: 'Liderança CSM Saúde',
     credential: '',
-    bio: '',
+    bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.',
+    image: '/images/ivan.jpg',
   },
   {
-    name: 'Gabriel',
+    name: 'Gabriel Ribeiro',
     role: 'Liderança CSM Saúde',
     credential: '',
-    bio: '',
+    bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.',
+    image: '/images/gabriel.jpeg',
+    imageClass: '[&_img]:object-[50%_20%]',
   },
 ]
 
@@ -294,7 +302,8 @@ const securityRows = [
             <div class="p-6 flex flex-col justify-between gap-4 flex-1">
               <div class="space-y-4">
                 <div class="flex items-center gap-3.5">
-                  <BirusAvatar :name="m.name" size="lg" class="bg-[#0D3B66] text-white font-bold" />
+                  <BirusAvatar :src="m.image" :alt="m.name" :name="m.name" size="lg"
+                    :class="['bg-[#0D3B66] text-white font-bold shrink-0', m.imageClass]" />
                   <div>
                     <h3 class="font-bold text-base sm:text-lg text-[#072642] leading-snug">{{ m.name }}</h3>
                     <p v-if="m.role" class="text-xs font-semibold text-[#2484D6]">{{ m.role }}</p>
@@ -378,12 +387,8 @@ const securityRows = [
                 Responsável pela prestação dos serviços médicos ambulatoriais a distância, coordenação dos programas de
                 saúde e guarda legal de 20 anos dos prontuários.
               </p>
-              <a
-                href="https://csmsaude.med.br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-auto pt-3 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-sm font-semibold text-[#2484D6] hover:text-[#0D3B66] transition-colors"
-              >
+              <a href="https://csmsaude.med.br/" target="_blank" rel="noopener noreferrer"
+                class="mt-auto pt-3 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-sm font-semibold text-[#2484D6] hover:text-[#0D3B66] transition-colors">
                 Acessar site
                 <ArrowUpRight class="w-4 h-4" />
               </a>
@@ -404,12 +409,8 @@ const securityRows = [
                 Responsável pelo desenvolvimento, hospedagem e manutenção segura do aplicativo O Bom Doutor e da
                 Plataforma de Atendimento (arts. 5º, VII, 39 e 42 da LGPD).
               </p>
-              <a
-                href="https://csmtec.com.br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-auto pt-3 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-sm font-semibold text-[#2484D6] hover:text-[#0D3B66] transition-colors"
-              >
+              <a href="https://csmtec.com.br/" target="_blank" rel="noopener noreferrer"
+                class="mt-auto pt-3 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-sm font-semibold text-[#2484D6] hover:text-[#0D3B66] transition-colors">
                 Acessar site
                 <ArrowUpRight class="w-4 h-4" />
               </a>
@@ -430,12 +431,8 @@ const securityRows = [
                 Braço educacional do Grupo CSM dedicado à formação, capacitação e pesquisa aplicada em saúde, gestão e
                 tecnologia para profissionais e instituições.
               </p>
-              <a
-                href="https://faculdadecsm.edu.br/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-auto pt-3 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-sm font-semibold text-[#2484D6] hover:text-[#0D3B66] transition-colors"
-              >
+              <a href="https://faculdadecsm.edu.br/" target="_blank" rel="noopener noreferrer"
+                class="mt-auto pt-3 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-sm font-semibold text-[#2484D6] hover:text-[#0D3B66] transition-colors">
                 Acessar site
                 <ArrowUpRight class="w-4 h-4" />
               </a>

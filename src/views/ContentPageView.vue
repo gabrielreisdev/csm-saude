@@ -287,7 +287,7 @@ function submitCareerForm() {
               class="rounded-3xl border-[#E2EAF2] bg-white shadow-xs">
               <div class="p-6 space-y-4">
                 <div class="flex items-center gap-3.5">
-                  <BirusAvatar :name="m.name" size="lg" class="bg-[#0D3B66] text-white font-bold" />
+                  <BirusAvatar :src="m.image" :alt="m.name" :name="m.name" size="lg" :class="['bg-[#0D3B66] text-white font-bold shrink-0', m.imageClass]" />
                   <div>
                     <h3 class="font-bold text-lg text-[#072642] leading-snug">{{ m.name }}</h3>
                     <p class="text-xs font-semibold text-[#2484D6]">{{ m.role }}</p>
