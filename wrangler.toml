@@ -7,3 +7,7 @@ directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
 run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "COMMENTS_KV"
+id = "c17c7031871f4d00ac8ccd9772338b11"
