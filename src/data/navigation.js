@@ -56,7 +56,46 @@ export const NAV_SECTIONS = [
     id: 'o-bom-doutor',
     label: 'O Bom Doutor',
     tagline: 'Seu assistente médico pessoal em uma plataforma unificada.',
-    items: [],
+    featured: {
+      badge: 'App O Bom Doutor',
+      title: 'Cuidado completo na palma da mão',
+      description:
+        'Triagem em menos de 10 minutos, teleconsulta criptografada, receitas digitais e suporte técnico dedicado.',
+      ctaLabel: 'Baixar o aplicativo',
+      slug: 'aplicativo',
+    },
+    items: [
+      {
+        slug: 'aplicativo',
+        label: 'Baixe o aplicativo',
+        icon: 'Download',
+        description: 'Disponível gratuitamente para iOS (App Store) e Android (Google Play).',
+      },
+      {
+        slug: 'diferenciais',
+        label: 'Recursos da plataforma',
+        icon: 'Smartphone',
+        description: 'Prontuário unificado, receitas digitais e integração com os programas.',
+      },
+      {
+        slug: 'como-instalar',
+        label: 'Como começar',
+        icon: 'Layers',
+        description: 'Passo a passo simples do download ao primeiro atendimento.',
+      },
+      {
+        slug: 'perguntas-frequentes',
+        label: 'Perguntas frequentes',
+        icon: 'HelpCircle',
+        description: 'Dúvidas sobre teleconsulta, receitas, IA médica e privacidade.',
+      },
+      {
+        slug: 'suporte-ao-aplicativo',
+        label: 'Suporte ao aplicativo',
+        icon: 'LifeBuoy',
+        description: 'Canal direto para ajuda técnica com o app O Bom Doutor.',
+      },
+    ],
   },
   {
     key: 'programas',
@@ -172,6 +211,7 @@ export const NAV_SECTIONS = [
       },
     ],
   },
+  /*
   {
     key: 'para-voce',
     id: 'para-voce',
@@ -200,6 +240,7 @@ export const NAV_SECTIONS = [
       },
     ],
   },
+  */
   {
     key: 'conteudos',
     id: 'conteudos',

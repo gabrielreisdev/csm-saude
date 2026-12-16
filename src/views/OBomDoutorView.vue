@@ -181,7 +181,7 @@ function submitSupport() {
   >
     <div class="max-w-7xl mx-auto px-5 md:px-10 pt-6 pb-12 md:pt-10 md:pb-16 space-y-12">
       <!-- Bloco principal: Apresentação e Download -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section id="aplicativo" data-scroll-offset class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-6 space-y-6">
           <img src="/images/logo-obd-sistema.svg" alt="O Bom Doutor" class="h-12 w-auto" />
           <BirusHeading as="h2" class="text-2xl sm:text-3xl font-extrabold text-[#072642]">
@@ -269,7 +269,7 @@ function submitSupport() {
       />
 
       <!-- Pilares da plataforma -->
-      <section class="space-y-5">
+      <section id="diferenciais" data-scroll-offset class="space-y-5">
         <div class="flex flex-col items-start gap-2">
           <BirusBadge variant="secondary" class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">
             Diferenciais
@@ -296,7 +296,7 @@ function submitSupport() {
       </section>
 
       <!-- Passo a passo -->
-      <section id="como-instalar" class="rounded-3xl bg-[#F6F9FC] border border-[#E2EAF2] p-6 sm:p-8 space-y-5">
+      <section id="como-instalar" data-scroll-offset class="rounded-3xl bg-[#F6F9FC] border border-[#E2EAF2] p-6 sm:p-8 space-y-5">
         <h3 class="text-lg font-bold text-[#072642]">Passo a passo para começar no aplicativo</h3>
         <BirusStepper v-model="appStep" :steps="appSteps" clickable />
       </section>
