@@ -84,17 +84,28 @@ const iconMap = {
   UsersRound,
 }
 
-const activeSectionObj = computed(() =>
-  NAV_SECTIONS.find((s) => s.key === activeDropdown.value) || null
-)
+function hasSubsections(section) {
+  return Array.isArray(section?.items) && section.items.length > 0
+}
+
+const isHomeActive = computed(() => route.path === '/')
+
+const activeSectionObj = computed(() => {
+  const sec = NAV_SECTIONS.find((s) => s.key === activeDropdown.value)
+  return sec && hasSubsections(sec) ? sec : null
+})
 
 const mobileAccordionItems = computed(() =>
-  NAV_SECTIONS.map((sec) => ({
+  NAV_SECTIONS.filter((sec) => hasSubsections(sec)).map((sec) => ({
     id: sec.key,
     title: sec.label,
     subtitle: `${sec.items.length} tópicos`,
     section: sec,
   }))
+)
+
+const mobileDirectSections = computed(() =>
+  NAV_SECTIONS.filter((sec) => !hasSubsections(sec))
 )
 
 function isSectionActive(section) {
@@ -197,46 +208,94 @@ onBeforeUnmount(() => {
         />
       </RouterLink>
 
-      <!-- 6 Itens do Menu Principal (Desktop xl+) -->
+      <!-- Menu Principal (Desktop xl+) -->
       <nav aria-label="Navegação principal" class="hidden xl:flex items-center gap-0.5">
+        <button
+          type="button"
+          :class="[
+            'inline-flex items-center px-2.5 py-2 rounded-xl text-[13px] font-medium transition-all duration-150 cursor-pointer whitespace-nowrap',
+            isHomeActive
+              ? 'text-[#0D3B66] bg-[#F2F6FA]'
+              : 'text-[#3B4F66] hover:text-[#0D3B66] hover:bg-[#F6F9FC]',
+          ]"
+          @mouseenter="activeDropdown = null"
+          @click="handleNavClick('inicio')"
+        >
+          <span>Início</span>
+        </button>
+
         <div
           v-for="section in NAV_SECTIONS"
           :key="section.key"
           class="relative"
+          @mouseenter="hasSubsections(section) ? openDropdown(section.key) : (activeDropdown = null)"
         >
           <button
             type="button"
+            :aria-expanded="hasSubsections(section) ? String(activeDropdown === section.key) : undefined"
+            :aria-haspopup="hasSubsections(section) ? 'menu' : undefined"
             :class="[
-              'inline-flex items-center px-3 py-2 rounded-xl text-[13.5px] font-medium transition-all duration-150 cursor-pointer whitespace-nowrap',
-              isSectionActive(section)
+              'inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-[13px] font-medium transition-all duration-150 cursor-pointer whitespace-nowrap',
+              isSectionActive(section) || activeDropdown === section.key
                 ? 'text-[#0D3B66] bg-[#F2F6FA]'
                 : 'text-[#3B4F66] hover:text-[#0D3B66] hover:bg-[#F6F9FC]',
             ]"
             @click="handleNavClick(section.id)"
           >
             <span>{{ section.label }}</span>
+            <ChevronDown
+              v-if="hasSubsections(section)"
+              :class="[
+                'w-3.5 h-3.5 transition-transform duration-150 shrink-0',
+                activeDropdown === section.key ? 'rotate-180 text-[#2484D6]' : 'text-[#64748B]',
+              ]"
+            />
           </button>
         </div>
       </nav>
 
-      <!-- Versão compacta lg..xl com 6 itens -->
+      <!-- Versão compacta lg..xl -->
       <nav aria-label="Navegação principal" class="hidden lg:flex xl:hidden items-center gap-0.5">
+        <button
+          type="button"
+          :class="[
+            'inline-flex items-center px-2 py-1.5 rounded-lg text-[11.5px] font-medium transition-all cursor-pointer whitespace-nowrap',
+            isHomeActive
+              ? 'text-[#0D3B66] bg-[#F2F6FA]'
+              : 'text-[#3B4F66] hover:text-[#0D3B66] hover:bg-[#F6F9FC]',
+          ]"
+          @mouseenter="activeDropdown = null"
+          @click="handleNavClick('inicio')"
+        >
+          <span>Início</span>
+        </button>
+
         <div
           v-for="section in NAV_SECTIONS"
           :key="section.key"
           class="relative"
+          @mouseenter="hasSubsections(section) ? openDropdown(section.key) : (activeDropdown = null)"
         >
           <button
             type="button"
+            :aria-expanded="hasSubsections(section) ? String(activeDropdown === section.key) : undefined"
+            :aria-haspopup="hasSubsections(section) ? 'menu' : undefined"
             :class="[
-              'inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap',
-              isSectionActive(section)
+              'inline-flex items-center gap-0.5 px-2 py-1.5 rounded-lg text-[11.5px] font-medium transition-all cursor-pointer whitespace-nowrap',
+              isSectionActive(section) || activeDropdown === section.key
                 ? 'text-[#0D3B66] bg-[#F2F6FA]'
                 : 'text-[#3B4F66] hover:text-[#0D3B66] hover:bg-[#F6F9FC]',
             ]"
             @click="handleNavClick(section.id)"
           >
             <span>{{ section.label }}</span>
+            <ChevronDown
+              v-if="hasSubsections(section)"
+              :class="[
+                'w-3 h-3 transition-transform duration-150 shrink-0',
+                activeDropdown === section.key ? 'rotate-180 text-[#2484D6]' : 'text-[#64748B]',
+              ]"
+            />
           </button>
         </div>
       </nav>
@@ -367,6 +426,20 @@ onBeforeUnmount(() => {
       description="Navegue pelas seções da CSM Saúde"
     >
       <div class="flex flex-col gap-5 pt-2 pb-6">
+        <button
+          type="button"
+          :class="[
+            'w-full text-left flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold border transition-colors cursor-pointer',
+            isHomeActive
+              ? 'bg-[#EAF2F8] text-[#0D3B66] border-[#CFE0F2]'
+              : 'bg-[#F6F9FC] text-[#072642] border-[#E2EAF2] hover:bg-[#EAF2F8]',
+          ]"
+          @click="handleNavClick('inicio')"
+        >
+          <span>Início</span>
+          <ArrowRight class="w-4 h-4 text-[#2484D6]" />
+        </button>
+
         <BirusAccordion
           :items="mobileAccordionItems"
           variant="separated"
@@ -392,6 +465,19 @@ onBeforeUnmount(() => {
             </div>
           </template>
         </BirusAccordion>
+
+        <div v-if="mobileDirectSections.length" class="flex flex-col gap-2">
+          <button
+            v-for="sec in mobileDirectSections"
+            :key="sec.key"
+            type="button"
+            class="w-full text-left flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold bg-[#F6F9FC] text-[#072642] border border-[#E2EAF2] hover:bg-[#EAF2F8] transition-colors cursor-pointer"
+            @click="handleNavClick(sec.id)"
+          >
+            <span>{{ sec.label }}</span>
+            <ArrowRight class="w-4 h-4 text-[#2484D6]" />
+          </button>
+        </div>
 
         <BirusSeparator label="Contato" />
 

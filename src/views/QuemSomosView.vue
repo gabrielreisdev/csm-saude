@@ -11,6 +11,7 @@ import {
 } from 'birus-ui'
 import {
   Activity,
+  ArrowUpRight,
   Award,
   BarChart3,
   CheckCircle2,
@@ -103,25 +104,34 @@ const values = [
 
 const leadership = [
   {
+    name: 'Caio',
+    role: 'Liderança CSM Saúde',
+    credential: '',
+    bio: '',
+  },
+  {
+    name: 'Cristiano',
+    role: 'Liderança CSM Saúde',
+    credential: '',
+    bio: '',
+  },
+  {
     name: 'Dr. Elias Fernando Miziara',
     role: 'Diretor Técnico Médico',
     credential: 'CRM/BA nº 48.159 • CREMEB nº 18.366',
     bio: 'Responsável técnico pela operação assistencial da CSM Saúde, coordenação dos protocolos clínicos e supervisão da Comissão de IA e Atendimento Médico Online (AMO).',
-    tags: ['Direção Médica', 'Governança CFM'],
   },
   {
-    name: 'Lucas Souza de Azevedo',
-    role: 'Encarregado de Proteção de Dados (DPO)',
-    credential: 'dpo@csmtec.com.br • LGPD Art. 41',
-    bio: 'Lidera a governança de privacidade, auditorias de segurança da informação, atendimento aos direitos dos titulares e interlocução com a ANPD.',
-    tags: ['LGPD', 'Segurança & Sigilo'],
+    name: 'Ivan',
+    role: 'Liderança CSM Saúde',
+    credential: '',
+    bio: '',
   },
   {
-    name: 'Comissão de IA e Atendimento Médico Online (AMO)',
-    role: 'Colegiado Multidisciplinar Médico',
-    credential: 'Resolução CFM nº 2.454/2026',
-    bio: 'Comitê subordinado à Direção Técnica Médica responsável por validar fluxos de apoio à triagem, mitigar vieses e assegurar transparência clínica.',
-    tags: ['IA Supervisionada', 'Auditoria Clínica'],
+    name: 'Gabriel',
+    role: 'Liderança CSM Saúde',
+    credential: '',
+    bio: '',
   },
 ]
 
@@ -187,15 +197,9 @@ const securityRows = [
 </script>
 
 <template>
-  <PageShell
-    section-key="quem-somos"
-    badge="Institucional"
-    title="Quem somos"
+  <PageShell section-key="quem-somos" badge="Institucional" title="Quem somos"
     subtitle="Conheça nossa história, missão e valores, liderança técnica, estrutura de governança clínica, segurança de dados e Grupo CSM."
-    cta-label="Fale conosco"
-    cta-to="/fale-conosco"
-    hide-sub-nav
-  >
+    cta-label="Fale conosco" cta-to="/fale-conosco" hide-sub-nav>
     <div class="max-w-7xl mx-auto px-5 md:px-10 pt-4 pb-10 md:pt-12 md:pb-12 space-y-8">
       <!-- 1. Nossa história -->
       <section id="nossa-historia" data-scroll-offset class="space-y-8">
@@ -214,7 +218,8 @@ const securityRows = [
             <div class="space-y-3">
               <h3 class="text-2xl font-bold text-[#072642]">Da fragmentação ao cuidado integrado</h3>
               <p class="text-sm sm:text-base text-[#3B4F66] leading-relaxed">
-                A CSM Saúde e Tecnologia S/A nasceu com sede em Salvador/BA para eliminar barreiras entre o surgimento do sintoma, a consulta médica, os exames e o acompanhamento preventivo contínuo.
+                A CSM Saúde e Tecnologia S/A nasceu com sede em Salvador/BA para eliminar barreiras entre o surgimento
+                do sintoma, a consulta médica, os exames e o acompanhamento preventivo contínuo.
               </p>
               <ul class="space-y-2 pt-1">
                 <li class="flex items-center gap-2 text-sm font-medium text-[#0D3B66]">
@@ -245,21 +250,18 @@ const securityRows = [
           </BirusHeading>
         </div>
 
-        <div class="rounded-2xl bg-[#F6F9FC] border border-[#E2EAF2] border-l-4 border-l-[#2484D6] px-6 py-6 sm:px-8 sm:py-7">
+        <div
+          class="rounded-2xl bg-[#F6F9FC] border border-[#E2EAF2] border-l-4 border-l-[#2484D6] px-6 py-6 sm:px-8 sm:py-7">
           <p class="text-xs font-bold uppercase tracking-wider text-[#2484D6] mb-2">Nossa Missão</p>
           <p class="text-lg sm:text-xl font-semibold text-[#072642] leading-relaxed max-w-4xl">
-            Revolucionar a experiência em saúde unindo diagnósticos precisos, acompanhamento contínuo e uma jornada digital integrada que coloca o paciente sempre em primeiro lugar.
+            Revolucionar a experiência em saúde unindo diagnósticos precisos, acompanhamento contínuo e uma jornada
+            digital integrada que coloca o paciente sempre em primeiro lugar.
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-          <BirusCard
-            v-for="val in values"
-            :key="val.title"
-            accent-top
-            padding="none"
-            class="rounded-2xl border-[#E2EAF2] bg-white h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col"
-          >
+          <BirusCard v-for="val in values" :key="val.title" accent-top padding="none"
+            class="rounded-2xl border-[#E2EAF2] bg-white h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col">
             <div class="p-6 flex flex-col gap-3 flex-1">
               <div class="flex items-center justify-between">
                 <div class="w-10 h-10 rounded-xl bg-[#EAF2F8] text-[#0D3B66] flex items-center justify-center">
@@ -287,35 +289,19 @@ const securityRows = [
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          <BirusCard
-            v-for="m in leadership"
-            :key="m.name"
-            accent-top
-            padding="none"
-            class="rounded-3xl border-[#E2EAF2] bg-white h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col"
-          >
+          <BirusCard v-for="m in leadership" :key="m.name" accent-top padding="none"
+            class="rounded-3xl border-[#E2EAF2] bg-white h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col">
             <div class="p-6 flex flex-col justify-between gap-4 flex-1">
               <div class="space-y-4">
                 <div class="flex items-center gap-3.5">
                   <BirusAvatar :name="m.name" size="lg" class="bg-[#0D3B66] text-white font-bold" />
                   <div>
                     <h3 class="font-bold text-base sm:text-lg text-[#072642] leading-snug">{{ m.name }}</h3>
-                    <p class="text-xs font-semibold text-[#2484D6]">{{ m.role }}</p>
-                    <p class="text-[11px] text-[#52657A] mt-0.5">{{ m.credential }}</p>
+                    <p v-if="m.role" class="text-xs font-semibold text-[#2484D6]">{{ m.role }}</p>
+                    <p v-if="m.credential" class="text-[11px] text-[#52657A] mt-0.5">{{ m.credential }}</p>
                   </div>
                 </div>
-                <p class="text-sm text-[#3B4F66] leading-relaxed">{{ m.bio }}</p>
-              </div>
-
-              <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#F1F5F9] mt-auto">
-                <BirusBadge
-                  v-for="t in m.tags"
-                  :key="t"
-                  variant="secondary"
-                  class="bg-[#F6F9FC] text-[#0D3B66] border-0 text-[11px]"
-                >
-                  {{ t }}
-                </BirusBadge>
+                <p v-if="m.bio" class="text-sm text-[#3B4F66] leading-relaxed">{{ m.bio }}</p>
               </div>
             </div>
           </BirusCard>
@@ -326,23 +312,20 @@ const securityRows = [
       <!-- 4. Estrutura e governança clínica -->
       <section id="estrutura-e-governanca-clinica" data-scroll-offset class="space-y-8">
         <div class="flex flex-col items-start gap-2">
-          <BirusBadge variant="secondary" class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">CFM &amp; Protocolos</BirusBadge>
+          <BirusBadge variant="secondary" class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">CFM &amp; Protocolos
+          </BirusBadge>
           <BirusHeading as="h2" class="text-2xl sm:text-3xl font-extrabold text-[#072642]">
             Estrutura e governança clínica
           </BirusHeading>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-          <BirusCard
-            v-for="g in governanceCards"
-            :key="g.title"
-            accent-top
-            padding="none"
-            class="rounded-2xl border-[#E2EAF2] bg-[#F6F9FC] h-full"
-          >
+          <BirusCard v-for="g in governanceCards" :key="g.title" accent-top padding="none"
+            class="rounded-2xl border-[#E2EAF2] bg-[#F6F9FC] h-full">
             <div class="p-6 space-y-3">
               <div class="flex items-center justify-between gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white border border-[#E2EAF2] text-[#0D3B66] flex items-center justify-center">
+                <div
+                  class="w-10 h-10 rounded-xl bg-white border border-[#E2EAF2] text-[#0D3B66] flex items-center justify-center">
                   <component :is="g.icon" class="w-5 h-5" />
                 </div>
                 <BirusBadge variant="secondary" class="bg-white text-[#2484D6] border-[#CBD8E6] text-xs">
@@ -360,7 +343,8 @@ const securityRows = [
       <!-- 5. Qualidade, segurança e privacidade -->
       <section id="qualidade-seguranca-e-privacidade" data-scroll-offset class="space-y-6">
         <div class="flex flex-col items-start gap-2">
-          <BirusBadge variant="secondary" class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">Segurança &amp; LGPD</BirusBadge>
+          <BirusBadge variant="secondary" class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">Segurança &amp; LGPD
+          </BirusBadge>
           <BirusHeading as="h2" class="text-2xl sm:text-3xl font-extrabold text-[#072642]">
             Qualidade, segurança e privacidade
           </BirusHeading>
@@ -379,26 +363,82 @@ const securityRows = [
           </BirusHeading>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          <BirusCard accent-top padding="none" class="rounded-3xl border-[#E2EAF2] bg-white h-full">
-            <div class="p-7 space-y-3">
-              <BirusBadge class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">Controladora Assistencial</BirusBadge>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <BirusCard accent-top padding="none"
+            class="rounded-3xl border-[#E2EAF2] bg-white h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col">
+            <div class="p-7 flex flex-col gap-4 flex-1">
+              <div class="h-14 flex items-center">
+                <img src="/images/logo-csm-saude-grupo.png" alt="Logo CSM Saúde"
+                  class="max-h-10 w-auto object-contain" />
+              </div>
+              <!-- <BirusBadge class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">Controladora Assistencial</BirusBadge> -->
               <h3 class="text-xl font-bold text-[#072642]">CSM Saúde e Tecnologia S/A</h3>
-              <p class="text-xs font-semibold text-[#2484D6]">CNPJ 59.209.792/0001-51 • CREMEB nº 18.366</p>
+              <!-- <p class="text-xs font-semibold text-[#2484D6]">CNPJ 59.209.792/0001-51 • CREMEB nº 18.366</p> -->
               <p class="text-sm text-[#52657A] leading-relaxed">
-                Responsável pela prestação dos serviços médicos ambulatoriais a distância, coordenação dos programas de saúde e guarda legal de 20 anos dos prontuários.
+                Responsável pela prestação dos serviços médicos ambulatoriais a distância, coordenação dos programas de
+                saúde e guarda legal de 20 anos dos prontuários.
               </p>
+              <a
+                href="https://csmsaude.med.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-auto pt-3 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-sm font-semibold text-[#2484D6] hover:text-[#0D3B66] transition-colors"
+              >
+                Acessar site
+                <ArrowUpRight class="w-4 h-4" />
+              </a>
             </div>
           </BirusCard>
 
-          <BirusCard accent-top padding="none" class="rounded-3xl border-[#E2EAF2] bg-[#F6F9FC] h-full">
-            <div class="p-7 space-y-3">
-              <BirusBadge class="bg-white text-[#0D3B66] border-[#CBD8E6] text-xs">Operadora Tecnológica</BirusBadge>
+          <BirusCard accent-top padding="none"
+            class="rounded-3xl border-[#E2EAF2] bg-[#FFF] h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col">
+            <div class="p-7 flex flex-col gap-4 flex-1">
+              <div class="h-14 flex items-center">
+                <img src="/images/logo-csm-tecnologia.png" alt="Logo CSM Tecnologia"
+                  class="max-h-10 w-auto object-contain" />
+              </div>
+              <!-- <BirusBadge class="bg-white text-[#0D3B66] border-[#CBD8E6] text-xs">Operadora Tecnológica</BirusBadge> -->
               <h3 class="text-xl font-bold text-[#072642]">CSM Tecnologia e Gestão S/A</h3>
-              <p class="text-xs font-semibold text-[#2484D6]">CNPJ 55.196.025/0001-02</p>
+              <!-- <p class="text-xs font-semibold text-[#2484D6]">CNPJ 55.196.025/0001-02</p> -->
               <p class="text-sm text-[#52657A] leading-relaxed">
-                Responsável pelo desenvolvimento, hospedagem e manutenção segura do aplicativo O Bom Doutor e da Plataforma de Atendimento (arts. 5º, VII, 39 e 42 da LGPD).
+                Responsável pelo desenvolvimento, hospedagem e manutenção segura do aplicativo O Bom Doutor e da
+                Plataforma de Atendimento (arts. 5º, VII, 39 e 42 da LGPD).
               </p>
+              <a
+                href="https://csmtec.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-auto pt-3 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-sm font-semibold text-[#2484D6] hover:text-[#0D3B66] transition-colors"
+              >
+                Acessar site
+                <ArrowUpRight class="w-4 h-4" />
+              </a>
+            </div>
+          </BirusCard>
+
+          <BirusCard accent-top padding="none"
+            class="rounded-3xl border-[#E2EAF2] bg-white h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col">
+            <div class="p-7 flex flex-col gap-4 flex-1">
+              <div class="h-14 flex items-center">
+                <img src="/images/logo-faculdade-csm.png" alt="Logo Faculdade CSM"
+                  class="max-h-12 w-auto object-contain" />
+              </div>
+              <!-- <BirusBadge class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">Educação &amp; Pesquisa</BirusBadge> -->
+              <h3 class="text-xl font-bold text-[#072642]">Faculdade CSM</h3>
+              <!-- <p class="text-xs font-semibold text-[#2484D6]">Ensino Superior • Educação Continuada</p> -->
+              <p class="text-sm text-[#52657A] leading-relaxed">
+                Braço educacional do Grupo CSM dedicado à formação, capacitação e pesquisa aplicada em saúde, gestão e
+                tecnologia para profissionais e instituições.
+              </p>
+              <a
+                href="https://faculdadecsm.edu.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-auto pt-3 border-t border-[#F1F5F9] inline-flex items-center gap-1.5 text-sm font-semibold text-[#2484D6] hover:text-[#0D3B66] transition-colors"
+              >
+                Acessar site
+                <ArrowUpRight class="w-4 h-4" />
+              </a>
             </div>
           </BirusCard>
         </div>

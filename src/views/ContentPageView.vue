@@ -526,10 +526,10 @@ function submitCareerForm() {
                     <path fill="#EA4335"
                       d="M13.793 12L3.61 22.186c.414.37 1.03.427 1.407.154l12.188-6.928L13.793 12z" />
                   </svg>
-                  <a class="text-left">
+                  <div class="text-left">
                     <p class="text-[10px] uppercase tracking-wider text-white/70">Disponível no</p>
                     <p class="text-sm font-bold leading-tight">Google Play (Android)</p>
-                  </a>
+                  </div>
                 </a>
 
                 <RouterLink to="/para-voce/suporte-ao-aplicativo">

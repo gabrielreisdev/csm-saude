@@ -79,7 +79,7 @@ function handleDelete() {
             <RouterLink to="/conteudos"
               class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D3B66] hover:text-[#2484D6] transition-colors">
               <ArrowLeft class="w-3.5 h-3.5" />
-              Voltar para o Blog
+              Voltar para Notícias
             </RouterLink>
 
             <div class="flex items-center gap-2">
@@ -206,7 +206,7 @@ function handleDelete() {
         <template #actions>
           <RouterLink to="/conteudos">
             <BirusButton class="bg-[#0D3B66] text-white rounded-full border-0">
-              Voltar para o Blog
+              Voltar para Notícias
             </BirusButton>
           </RouterLink>
         </template>

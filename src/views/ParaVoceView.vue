@@ -141,36 +141,8 @@ function submitSupport() {
     subtitle="Veja como ser atendido, baixe o aplicativo O Bom Doutor, consulte as perguntas frequentes ou acione o suporte técnico."
     cta-label="Fale conosco" cta-to="/fale-conosco" hide-sub-nav>
     <div class="max-w-7xl mx-auto px-5 md:px-10 pt-4 pb-10 md:pt-12 md:pb-12 space-y-8">
-      <!-- 1. Como ser atendido -->
-      <section id="como-ser-atendido" data-scroll-offset class="space-y-6">
-        <div class="flex flex-col items-start gap-2">
-          <BirusBadge variant="secondary" class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">
-            Passo a Passo
-          </BirusBadge>
-          <BirusHeading as="h2" class="text-2xl sm:text-3xl font-extrabold text-[#072642]">
-            Como ser atendido
-          </BirusHeading>
-        </div>
 
-        <div class="bg-[#F6F9FC] rounded-3xl p-6 sm:p-8 border border-[#E2EAF2] space-y-6">
-          <BirusStepper v-model="currentStep" :steps="careSteps" clickable />
-
-          <div class="rounded-2xl bg-white border border-[#E2EAF2] p-5 sm:p-6 space-y-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#2484D6]">
-              Passo {{ currentStep + 1 }} de {{ careSteps.length }}
-            </p>
-            <h3 class="text-xl font-bold text-[#072642]">{{ stepDetails[currentStep].title }}</h3>
-            <p class="text-sm sm:text-base text-[#52657A] leading-relaxed">{{ stepDetails[currentStep].text }}</p>
-          </div>
-        </div>
-
-        <BirusAlert variant="warning" title="Atenção para urgências e emergências"
-          description="A plataforma não se destina a urgências e emergências médicas. Em risco iminente, procure imediatamente um pronto-socorro ou ligue 192 (SAMU)."
-          class="rounded-2xl" />
-      </section>
-
-
-      <!-- 2. Baixe o aplicativo -->
+      <!-- 1. Baixe o aplicativo -->
       <section id="baixe-o-aplicativo" data-scroll-offset class="space-y-6">
         <div class="flex flex-col items-start gap-2">
           <BirusBadge variant="secondary" class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">
@@ -233,6 +205,37 @@ function submitSupport() {
           </div>
         </BirusCard>
       </section>
+
+      <!-- 2. Como ser atendido -->
+      <section id="como-ser-atendido" data-scroll-offset class="space-y-6">
+        <div class="flex flex-col items-start gap-2">
+          <BirusBadge variant="secondary" class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">
+            Passo a Passo
+          </BirusBadge>
+          <BirusHeading as="h2" class="text-2xl sm:text-3xl font-extrabold text-[#072642]">
+            Como ser atendido
+          </BirusHeading>
+        </div>
+
+        <div class="bg-[#F6F9FC] rounded-3xl p-6 sm:p-8 border border-[#E2EAF2] space-y-6">
+          <BirusStepper v-model="currentStep" :steps="careSteps" clickable />
+
+          <div class="rounded-2xl bg-white border border-[#E2EAF2] p-5 sm:p-6 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-[#2484D6]">
+              Passo {{ currentStep + 1 }} de {{ careSteps.length }}
+            </p>
+            <h3 class="text-xl font-bold text-[#072642]">{{ stepDetails[currentStep].title }}</h3>
+            <p class="text-sm sm:text-base text-[#52657A] leading-relaxed">{{ stepDetails[currentStep].text }}</p>
+          </div>
+        </div>
+
+        <BirusAlert variant="warning" title="Atenção para urgências e emergências"
+          description="A plataforma não se destina a urgências e emergências médicas. Em risco iminente, procure imediatamente um pronto-socorro ou ligue 192 (SAMU)."
+          class="rounded-2xl" />
+      </section>
+
+
+
 
 
       <!-- 3. Perguntas frequentes -->

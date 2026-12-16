@@ -32,11 +32,13 @@ import {
   Underline,
   Undo2,
   Upload,
+  Video,
 } from '@lucide/vue'
 import {
   ALL_BLOG_CATEGORIES,
   COVER_GALLERY,
   estimateReadTime,
+  resolveVideoEmbed,
   sanitizePostHtml,
   slugifyTitle,
   useBlogPosts,
@@ -49,12 +51,16 @@ const { createPost } = useBlogPosts()
 const editorRef = ref(null)
 const fileInputRef = ref(null)
 const inlineFileInputRef = ref(null)
+const inlineVideoInputRef = ref(null)
 const isPreviewMode = ref(false)
 const isImageModalOpen = ref(false)
+const isVideoModalOpen = ref(false)
 const htmlContent = ref('')
 const customImageUrl = ref('')
 const inlineImageUrl = ref('')
 const inlineImageCaption = ref('')
+const inlineVideoUrl = ref('')
+const inlineVideoCaption = ref('')
 let savedSelectionRange = null
 
 const categoryOptions = ALL_BLOG_CATEGORIES.map((c) => ({
@@ -120,6 +126,132 @@ function openInlineImageDialog() {
   inlineImageUrl.value = ''
   inlineImageCaption.value = ''
   isImageModalOpen.value = true
+}
+
+function openInlineVideoDialog() {
+  if (isPreviewMode.value) {
+    isPreviewMode.value = false
+  }
+  saveEditorSelection()
+  inlineVideoUrl.value = ''
+  inlineVideoCaption.value = ''
+  isVideoModalOpen.value = true
+}
+
+function insertNodeAtSavedSelection(node) {
+  if (!editorRef.value) return
+  editorRef.value.focus()
+
+  const trailingParagraph = document.createElement('p')
+  trailingParagraph.innerHTML = '<br>'
+
+  const sel = window.getSelection()
+  if (savedSelectionRange && editorRef.value.contains(savedSelectionRange.commonAncestorContainer)) {
+    sel?.removeAllRanges()
+    sel?.addRange(savedSelectionRange)
+    savedSelectionRange.deleteContents()
+    savedSelectionRange.insertNode(trailingParagraph)
+    savedSelectionRange.insertNode(node)
+
+    const nextRange = document.createRange()
+    nextRange.setStart(trailingParagraph, 0)
+    nextRange.collapse(true)
+    sel?.removeAllRanges()
+    sel?.addRange(nextRange)
+  } else {
+    editorRef.value.appendChild(node)
+    editorRef.value.appendChild(trailingParagraph)
+  }
+
+  savedSelectionRange = null
+  syncEditorContent()
+}
+
+function insertVideoIntoEditor(rawUrl, caption = '') {
+  const resolved = resolveVideoEmbed(rawUrl)
+  if (!resolved) {
+    toast({
+      title: 'Link de vídeo inválido',
+      description: 'Use um link do YouTube, Vimeo ou URL direta de vídeo (.mp4 / .webm).',
+      variant: 'destructive',
+    })
+    return
+  }
+
+  const figure = document.createElement('figure')
+  figure.setAttribute('contenteditable', 'false')
+
+  if (resolved.kind === 'iframe') {
+    const wrapper = document.createElement('div')
+    wrapper.className = 'csm-video-embed'
+    const iframe = document.createElement('iframe')
+    iframe.src = resolved.src
+    iframe.title = caption.trim() || 'Vídeo incorporado'
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture')
+    iframe.setAttribute('allowfullscreen', 'true')
+    wrapper.appendChild(iframe)
+    figure.appendChild(wrapper)
+  } else {
+    const video = document.createElement('video')
+    video.src = resolved.src
+    video.controls = true
+    video.playsInline = true
+    video.preload = 'metadata'
+    figure.appendChild(video)
+  }
+
+  if (caption.trim()) {
+    const figcaption = document.createElement('figcaption')
+    figcaption.textContent = caption.trim()
+    figure.appendChild(figcaption)
+  }
+
+  insertNodeAtSavedSelection(figure)
+  isVideoModalOpen.value = false
+}
+
+function handleInsertInlineVideoByUrl() {
+  if (!inlineVideoUrl.value.trim()) {
+    toast({
+      title: 'Informe a URL do vídeo',
+      description: 'Cole um link do YouTube, Vimeo ou arquivo MP4/WebM.',
+      variant: 'destructive',
+    })
+    return
+  }
+  insertVideoIntoEditor(inlineVideoUrl.value, inlineVideoCaption.value)
+}
+
+function handleInlineVideoUpload(event) {
+  const file = event.target?.files?.[0]
+  if (!file) return
+
+  if (!file.type.startsWith('video/')) {
+    toast({
+      title: 'Arquivo inválido',
+      description: 'Selecione um arquivo de vídeo (MP4, WebM ou OGG).',
+      variant: 'destructive',
+    })
+    return
+  }
+
+  if (file.size > 4 * 1024 * 1024) {
+    toast({
+      title: 'Vídeo muito grande para envio direto',
+      description: 'Envie vídeos de até 4 MB ou cole um link do YouTube/Vimeo.',
+      variant: 'destructive',
+    })
+    return
+  }
+
+  const reader = new FileReader()
+  reader.onload = () => {
+    if (typeof reader.result === 'string') {
+      insertVideoIntoEditor(reader.result, inlineVideoCaption.value || file.name.replace(/\.[^.]+$/, ''))
+    }
+  }
+  reader.readAsDataURL(file)
+  event.target.value = ''
 }
 
 function insertImageIntoEditor(src, caption = '') {
@@ -298,7 +430,7 @@ function handlePublish() {
     return
   }
 
-  if (!plainBody && !htmlContent.value.includes('<img')) {
+  if (!plainBody && !htmlContent.value.includes('<img') && !htmlContent.value.includes('<iframe') && !htmlContent.value.includes('<video')) {
     toast({
       title: 'Escreva o conteúdo',
       description: 'O corpo do artigo está vazio.',
@@ -339,7 +471,7 @@ function handlePublish() {
             class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0D3B66] hover:text-[#2484D6]"
           >
             <ArrowLeft class="w-3.5 h-3.5" />
-            Voltar para o Blog
+            Voltar para Notícias
           </RouterLink>
           <BirusHeading as="h1" class="text-2xl sm:text-3xl font-extrabold text-[#072642]">
             Criar novo artigo
@@ -492,6 +624,15 @@ function handlePublish() {
                   >
                     <ImageIcon class="w-4 h-4 text-[#2484D6]" />
                     <span class="hidden sm:inline">Imagem</span>
+                  </button>
+                  <button
+                    type="button"
+                    title="Inserir vídeo no texto"
+                    class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold text-[#0D3B66] hover:bg-[#EAF2F8] cursor-pointer"
+                    @mousedown.prevent="openInlineVideoDialog"
+                  >
+                    <Video class="w-4 h-4 text-[#2484D6]" />
+                    <span class="hidden sm:inline">Vídeo</span>
                   </button>
 
                   <span class="w-px h-5 bg-[#CBD8E6] mx-1"></span>
@@ -719,6 +860,61 @@ function handlePublish() {
             <img :src="item.url" :alt="item.label" class="w-full h-full object-cover" />
           </button>
         </div>
+      </div>
+    </BirusDialog>
+
+    <!-- Modal para inserir vídeo no corpo da notícia -->
+    <BirusDialog
+      v-model="isVideoModalOpen"
+      title="Inserir vídeo na notícia"
+      description="Cole um link do YouTube, Vimeo, vídeo MP4/WebM ou envie um vídeo curto"
+      size="md"
+      class="bg-white rounded-3xl border-[#E2EAF2]"
+    >
+      <div class="space-y-4 pt-2">
+        <BirusInput
+          v-model="inlineVideoCaption"
+          label="Legenda do vídeo (opcional)"
+          placeholder="Ex: Apresentação da Plataforma O Bom Doutor"
+        />
+
+        <div class="flex items-end gap-2">
+          <BirusInput
+            v-model="inlineVideoUrl"
+            label="Link do YouTube, Vimeo ou MP4/WebM"
+            placeholder="https://www.youtube.com/watch?v=..."
+            class="flex-1"
+            @keyup.enter="handleInsertInlineVideoByUrl"
+          />
+          <BirusButton
+            class="bg-[#2484D6] hover:bg-[#196BB5] text-white rounded-xl border-0 shrink-0"
+            @click="handleInsertInlineVideoByUrl"
+          >
+            Inserir
+          </BirusButton>
+        </div>
+
+        <BirusSeparator label="Ou enviar arquivo" />
+
+        <input
+          ref="inlineVideoInputRef"
+          type="file"
+          accept="video/mp4,video/webm,video/ogg"
+          class="hidden"
+          @change="handleInlineVideoUpload"
+        />
+        <BirusButton
+          variant="outline"
+          block
+          class="rounded-xl border-dashed border-[#9BC2E6] text-[#0D3B66] bg-[#F6F9FC] hover:bg-[#EAF2F8] gap-2"
+          @click="inlineVideoInputRef?.click()"
+        >
+          <Upload class="w-4 h-4" />
+          Enviar vídeo do computador (MP4/WebM até 4 MB)
+        </BirusButton>
+        <p class="text-[11px] text-[#52657A]">
+          Para vídeos maiores, recomendamos publicar no YouTube ou Vimeo e colar o link acima.
+        </p>
       </div>
     </BirusDialog>
   </main>

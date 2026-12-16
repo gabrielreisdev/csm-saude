@@ -214,28 +214,22 @@ export const NAV_SECTIONS = [
   {
     key: 'conteudos',
     id: 'conteudos',
-    label: 'Blog',
-    tagline: 'Artigos médicos, seis categorias editoriais e sala de imprensa.',
+    label: 'Notícias',
+    tagline: 'Notícias, artigos médicos baseados em evidências e sala de imprensa.',
     featured: {
       badge: 'Editorial CSM',
       title: 'Conhecimento baseado em evidências',
       description:
         'Publicações sobre atenção primária, saúde corporativa NR-1, saúde mental e inteligência artificial clínica.',
-      ctaLabel: 'Explorar Blog',
+      ctaLabel: 'Explorar Notícias',
       slug: 'blog',
     },
     items: [
       {
         slug: 'blog',
-        label: 'Blog',
+        label: 'Notícias e artigos',
         icon: 'Newspaper',
         description: 'Artigos e análises produzidos por especialistas em saúde e tecnologia.',
-      },
-      {
-        slug: 'categorias',
-        label: 'Seis categorias',
-        icon: 'Tags',
-        description: 'Navegue pelos seis eixos temáticos da nossa central editorial.',
       },
       {
         slug: 'imprensa',
@@ -250,28 +244,7 @@ export const NAV_SECTIONS = [
     id: 'trabalhe-conosco',
     label: 'Trabalhe conosco',
     tagline: 'Oportunidades para médicos, equipe multidisciplinar e tecnologia.',
-    featured: {
-      badge: 'Carreiras CSM',
-      title: 'Construa o futuro da saúde digital',
-      description:
-        'Atue ao lado de médicos, psicólogos, cientistas de dados e engenheiros comprometidos com impacto humano.',
-      ctaLabel: 'Enviar currículo',
-      slug: 'formulario',
-    },
-    items: [
-      {
-        slug: 'areas',
-        label: 'Áreas de atuação',
-        icon: 'Briefcase',
-        description: 'Corpo Clínico, Programa Mente Saudável e Engenharia & IA Clínica.',
-      },
-      {
-        slug: 'formulario',
-        label: 'Envie seu currículo',
-        icon: 'Send',
-        description: 'Candidate-se às oportunidades em Salvador/BA ou modelo remoto.',
-      },
-    ],
+    items: [],
   },
 ]
 

@@ -66,6 +66,47 @@ export function slugifyTitle(text) {
     .slice(0, 72)
 }
 
+const ALLOWED_IFRAME_PREFIXES = [
+  'https://www.youtube.com/embed/',
+  'https://www.youtube-nocookie.com/embed/',
+  'https://player.vimeo.com/video/',
+]
+
+export function resolveVideoEmbed(rawUrl) {
+  const url = String(rawUrl || '').trim()
+  if (!url) return null
+
+  // YouTube (watch, youtu.be, shorts, embed)
+  const ytMatch = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  )
+  if (ytMatch) {
+    return {
+      kind: 'iframe',
+      src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}`,
+    }
+  }
+
+  // Vimeo (vimeo.com/123456 ou player.vimeo.com/video/123456)
+  const vimeoMatch = url.match(/(?:vimeo\.com\/(?:video\/)?)(\d+)/)
+  if (vimeoMatch) {
+    return {
+      kind: 'iframe',
+      src: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
+    }
+  }
+
+  // Vídeo direto (.mp4, .webm, .ogg) ou data:video/
+  if (/^(https?:\/\/|\/|data:video\/)/i.test(url)) {
+    return {
+      kind: 'video',
+      src: url,
+    }
+  }
+
+  return null
+}
+
 export function sanitizePostHtml(html) {
   if (!html) return ''
   if (typeof window === 'undefined' || typeof DOMParser === 'undefined') {
@@ -75,7 +116,15 @@ export function sanitizePostHtml(html) {
   const parser = new DOMParser()
   const doc = parser.parseFromString(String(html), 'text/html')
 
-  doc.querySelectorAll('script, style, iframe, object, embed, form').forEach((el) => el.remove())
+  doc.querySelectorAll('script, style, object, embed, form').forEach((el) => el.remove())
+
+  doc.querySelectorAll('iframe').forEach((iframe) => {
+    const src = (iframe.getAttribute('src') || '').trim()
+    const isAllowed = ALLOWED_IFRAME_PREFIXES.some((prefix) => src.startsWith(prefix))
+    if (!isAllowed) {
+      iframe.remove()
+    }
+  })
 
   doc.querySelectorAll('*').forEach((el) => {
     for (const attr of Array.from(el.attributes)) {

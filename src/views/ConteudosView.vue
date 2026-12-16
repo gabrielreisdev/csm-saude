@@ -58,8 +58,8 @@ function openArticle(post) {
 </script>
 
 <template>
-  <PageShell section-key="conteudos" badge="Blog & Imprensa" title="Blog CSM Saúde"
-    subtitle="Artigos baseados em evidências distribuídos em seis categorias editoriais, além de matérias, notas oficiais e press kit para imprensa."
+  <PageShell section-key="conteudos" badge="Notícias & Imprensa" title="Notícias CSM Saúde"
+    subtitle="Notícias e artigos baseados em evidências distribuídos em seis categorias editoriais, além de matérias, notas oficiais e press kit para imprensa."
     cta-label="Contato com a equipe editorial" cta-to="/fale-conosco" hide-sub-nav>
     <div class="max-w-7xl mx-auto px-5 md:px-10 pt-4 pb-10 md:pt-12 md:pb-12 space-y-8">
       <!-- Barra de busca e filtros (6 categorias + Imprensa) -->

@@ -1,7 +1,17 @@
 import { computed, ref, watch } from 'vue'
 
 const STORAGE_KEY = 'csm_section_comments_v1'
+const AUTHOR_STORAGE_KEY = 'csm_review_author_v1'
 const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
+
+function loadSavedAuthor() {
+  if (typeof window === 'undefined') return ''
+  try {
+    return window.localStorage.getItem(AUTHOR_STORAGE_KEY) || ''
+  } catch {
+    return ''
+  }
+}
 
   function loadLocalComments() {
     if (typeof window === 'undefined') return []
@@ -15,12 +25,27 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
   }
 
   const comments = ref(loadLocalComments())
+  const savedAuthor = ref(loadSavedAuthor())
   const storageMode = ref('local') // 'kv' | 'local'
   const syncStatus = ref('idle') // 'idle' | 'loading' | 'saving' | 'synced' | 'error'
 
   let hasInitializedRemote = false
   let isHydratingFromRemote = false
   let saveDebounceTimer = null
+
+  function normalizeThread(rawThread) {
+    if (!Array.isArray(rawThread)) return []
+    return rawThread
+      .filter((entry) => entry && typeof entry === 'object' && String(entry.text || '').trim().length > 0)
+      .map((entry, idx) => ({
+        id: String(entry.id || `th-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 5)}`),
+        type: entry.type === 'edit' ? 'edit' : 'reply',
+        author: String(entry.author || (entry.type === 'edit' ? 'Versão anterior' : 'Avaliador')),
+        text: String(entry.text).trim(),
+        createdAt: entry.createdAt || new Date().toISOString(),
+      }))
+      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0))
+  }
 
   function normalizeImportedItem(raw, index = 0) {
     if (!raw || typeof raw !== 'object') return null
@@ -63,6 +88,8 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
               : null
           : null,
       text,
+      author: String(raw.author || '').trim(),
+      thread: normalizeThread(raw.thread),
       createdAt: raw.createdAt || now,
       updatedAt: raw.updatedAt || now,
     }
@@ -142,6 +169,14 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
   }
 
   if (typeof window !== 'undefined') {
+    watch(savedAuthor, (next) => {
+      try {
+        window.localStorage.setItem(AUTHOR_STORAGE_KEY, next)
+      } catch {
+        // Ignore storage quota errors
+      }
+    })
+
     watch(
       comments,
       (next) => {
@@ -170,7 +205,11 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
       return comments.value.filter((c) => c.path === path)
     }
 
-    function createComment({ path, pageTitle, selector, sectionLabel, relX, relY, box = null, text = '' }) {
+    function createComment({ path, pageTitle, selector, sectionLabel, relX, relY, box = null, author = '', text = '' }) {
+      const cleanAuthor = String(author || savedAuthor.value || '').trim()
+      if (cleanAuthor) {
+        savedAuthor.value = cleanAuthor
+      }
       const entry = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         path,
@@ -180,12 +219,61 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
         relX: typeof relX === 'number' ? relX : 0.92,
         relY: typeof relY === 'number' ? relY : 24,
         box: box && typeof box === 'object' ? { ...box } : null,
+        author: cleanAuthor,
         text: String(text || ''),
+        thread: [],
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       }
       comments.value.push(entry)
       return entry
+    }
+
+    function updateCommentAuthor(id, author) {
+      const item = comments.value.find((c) => c.id === id)
+      if (!item) return
+      const clean = String(author ?? '')
+      item.author = clean
+      if (clean.trim()) {
+        savedAuthor.value = clean.trim()
+      }
+      item.updatedAt = new Date().toISOString()
+    }
+
+    function addThreadEntry(commentId, { type = 'reply', author = '', text = '' }) {
+      const cleanText = String(text || '').trim()
+      if (!cleanText) return null
+
+      const item = comments.value.find((c) => c.id === commentId)
+      if (!item) return null
+
+      if (!Array.isArray(item.thread)) {
+        item.thread = []
+      }
+
+      const cleanAuthor = String(author || '').trim()
+      if (type === 'reply' && cleanAuthor) {
+        savedAuthor.value = cleanAuthor
+      }
+
+      const entry = {
+        id: `th-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: type === 'edit' ? 'edit' : 'reply',
+        author: cleanAuthor || (type === 'edit' ? 'Versão anterior' : savedAuthor.value || 'Avaliador'),
+        text: cleanText,
+        createdAt: new Date().toISOString(),
+      }
+
+      item.thread.unshift(entry)
+      item.updatedAt = new Date().toISOString()
+      return entry
+    }
+
+    function deleteThreadEntry(commentId, entryId) {
+      const item = comments.value.find((c) => c.id === commentId)
+      if (!item || !Array.isArray(item.thread)) return
+      item.thread = item.thread.filter((e) => e.id !== entryId)
+      item.updatedAt = new Date().toISOString()
     }
 
     function updateCommentText(id, text) {
@@ -224,7 +312,8 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
         lines.push('')
         group.items.forEach((item, idx) => {
           lines.push(`### ${idx + 1}. ${item.sectionLabel}`)
-          lines.push(`*Atualizado em ${new Date(item.updatedAt).toLocaleString('pt-BR')}*`)
+          const authorLabel = item.author ? `Por ${item.author} • ` : ''
+          lines.push(`*${authorLabel}Atualizado em ${new Date(item.updatedAt).toLocaleString('pt-BR')}*`)
           lines.push(
             `<!-- csm-pin:${JSON.stringify({
               id: item.id,
@@ -232,10 +321,25 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
               relX: item.relX,
               relY: item.relY,
               box: item.box || null,
+              author: item.author || '',
+              thread: Array.isArray(item.thread) ? item.thread : [],
             })} -->`
           )
           lines.push('')
           lines.push(item.text.trim())
+          if (Array.isArray(item.thread) && item.thread.length) {
+            lines.push('')
+            lines.push('**Thread / Histórico:**')
+            for (const entry of item.thread) {
+              const tag =
+                entry.type === 'edit'
+                  ? entry.author && entry.author !== 'Versão anterior'
+                    ? `Versão anterior (${entry.author})`
+                    : 'Versão anterior'
+                  : entry.author
+              lines.push(`- *${tag}* (${new Date(entry.createdAt).toLocaleString('pt-BR')}): ${entry.text.replace(/\n+/g, ' ')}`)
+            }
+          }
           lines.push('')
         })
       }
@@ -286,7 +390,9 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
               relX: currentItem.meta?.relX,
               relY: currentItem.meta?.relY,
               box: currentItem.meta?.box || null,
-              text: body,
+              author: currentItem.meta?.author || '',
+              thread: currentItem.meta?.thread || [],
+              text: body.replace(/\n*\*\*Thread \/ Histórico:\*\*[\s\S]*$/m, '').trim(),
             },
             parsed.length
           )
@@ -342,7 +448,7 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
           continue
         }
 
-        if (/^\*Atualizado em .+\*$/.test(line.trim())) {
+        if (/^\*(?:Por .+? • )?Atualizado em .+\*$/.test(line.trim())) {
           continue
         }
 
@@ -380,6 +486,7 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
 
     return {
       comments,
+      savedAuthor,
       totalCount,
       storageMode,
       syncStatus,
@@ -387,7 +494,10 @@ const API_ENDPOINT = import.meta.env.VITE_COMMENTS_API_URL || '/api/comments'
       getCommentsForPath,
       createComment,
       updateCommentText,
+      updateCommentAuthor,
       deleteComment,
+      addThreadEntry,
+      deleteThreadEntry,
       buildMarkdownReport,
       exportMarkdownFile,
       exportJsonFile,

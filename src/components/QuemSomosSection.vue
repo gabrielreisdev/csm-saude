@@ -125,25 +125,34 @@ const values = [
 
 const leadership = [
   {
+    name: 'Caio',
+    role: 'Liderança CSM Saúde',
+    credential: '',
+    bio: '',
+  },
+  {
+    name: 'Cristiano',
+    role: 'Liderança CSM Saúde',
+    credential: '',
+    bio: '',
+  },
+  {
     name: 'Dr. Elias Fernando Miziara',
     role: 'Diretor Técnico Médico',
     credential: 'CRM/BA nº 48.159 • CREMEB nº 18.366',
     bio: 'Responsável técnico pela operação assistencial da CSM Saúde, coordenação dos protocolos clínicos e supervisão da Comissão de IA e Atendimento Médico Online (AMO).',
-    tags: ['Direção Médica', 'Governança CFM'],
   },
   {
-    name: 'Lucas Souza de Azevedo',
-    role: 'Encarregado de Proteção de Dados (DPO)',
-    credential: 'dpo@csmtec.com.br • LGPD Art. 41',
-    bio: 'Lidera a governança de privacidade, auditorias de segurança da informação, atendimento aos direitos dos titulares e interlocução com a ANPD.',
-    tags: ['LGPD', 'Segurança & Sigilo'],
+    name: 'Ivan',
+    role: 'Liderança CSM Saúde',
+    credential: '',
+    bio: '',
   },
   {
-    name: 'Comissão de IA e Atendimento Médico Online (AMO)',
-    role: 'Colegiado Multidisciplinar Médico',
-    credential: 'Resolução CFM nº 2.454/2026',
-    bio: 'Comitê subordinado à Direção Técnica Médica responsável por validar fluxos de apoio à triagem, mitigar vieses e assegurar transparência clínica.',
-    tags: ['IA Supervisionada', 'Auditoria Clínica'],
+    name: 'Gabriel',
+    role: 'Liderança CSM Saúde',
+    credential: '',
+    bio: '',
   },
 ]
 
@@ -252,24 +261,23 @@ function submitCareerForm() {
     <div class="max-w-7xl mx-auto px-5 md:px-10 space-y-10" data-reveal="up">
       <!-- Header alinhado pelo topo -->
       <div class="space-y-4">
-        <BirusBadge variant="secondary" class="bg-[#EAF2F8] text-[#0D3B66] border-0 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+        <BirusBadge variant="secondary"
+          class="bg-[#EAF2F8] text-[#0D3B66] border-0 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
           Quem somos
         </BirusBadge>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-2 lg:items-start">
           <div class="lg:col-span-12">
-            <BirusHeading
-              as="h2"
-              weight="bold"
-              class="text-[#072642] text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight"
-            >
+            <BirusHeading as="h2" weight="bold"
+              class="text-[#072642] text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
               Tecnologia, governança médica e acolhimento humano
             </BirusHeading>
           </div>
 
           <div class="lg:col-span-12">
             <p class="text-lg sm:text-base text-[#52657A] leading-relaxed">
-              Na <strong class="text-[#072642]">CSM Saúde</strong>, integramos assistência médica ambulatorial, ciência de dados e responsabilidade ética. Explore os 7 pilares institucionais abaixo.
+              Na <strong class="text-[#072642]">CSM Saúde</strong>, integramos assistência médica ambulatorial, ciência
+              de dados e responsabilidade ética. Explore os 7 pilares institucionais abaixo.
             </p>
           </div>
         </div>
@@ -280,33 +288,22 @@ function submitCareerForm() {
         <BirusTabs v-model="activeTabs['quem-somos']" :tabs="tabs" variant="pills" />
       </div>
 
-      <Transition
-        mode="out-in"
-        enter-active-class="transition duration-200 ease-out"
-        enter-from-class="opacity-0 translate-y-2"
-        enter-to-class="opacity-100 translate-y-0"
-        leave-active-class="transition duration-150 ease-in"
-        leave-from-class="opacity-100 translate-y-0"
-        leave-to-class="opacity-0 -translate-y-2"
-      >
+      <Transition mode="out-in" enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0 translate-y-2" enter-to-class="opacity-100 translate-y-0"
+        leave-active-class="transition duration-150 ease-in" leave-from-class="opacity-100 translate-y-0"
+        leave-to-class="opacity-0 -translate-y-2">
         <!-- 1. Nossa história -->
-        <div
-          v-if="activeTabs['quem-somos'] === 'nossa-historia'"
-          key="nossa-historia"
-          class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
-        >
+        <div v-if="activeTabs['quem-somos'] === 'nossa-historia'" key="nossa-historia"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-6 space-y-5">
             <div class="rounded-3xl overflow-hidden border border-[#E2EAF2]">
-              <img
-                src="/images/card-acolhimento.webp"
-                alt="Acolhimento CSM Saúde"
-                class="w-full h-64 object-cover"
-              />
+              <img src="/images/card-acolhimento.webp" alt="Acolhimento CSM Saúde" class="w-full h-64 object-cover" />
             </div>
             <div class="space-y-3">
               <h3 class="text-2xl font-bold text-[#072642]">Da fragmentação ao cuidado integrado</h3>
               <p class="text-sm sm:text-base text-[#3B4F66] leading-relaxed">
-                A CSM Saúde e Tecnologia S/A nasceu com sede em Salvador/BA para eliminar barreiras entre o surgimento do sintoma, a consulta médica, os exames e o acompanhamento preventivo contínuo.
+                A CSM Saúde e Tecnologia S/A nasceu com sede em Salvador/BA para eliminar barreiras entre o surgimento
+                do sintoma, a consulta médica, os exames e o acompanhamento preventivo contínuo.
               </p>
               <ul class="space-y-2 pt-1">
                 <li class="flex items-center gap-2 text-sm font-medium text-[#0D3B66]">
@@ -328,23 +325,20 @@ function submitCareerForm() {
 
         <!-- 2. Missão e valores -->
         <div v-else-if="activeTabs['quem-somos'] === 'missao-e-valores'" key="missao-e-valores" class="space-y-6">
-          <div class="rounded-2xl bg-[#F6F9FC] border border-[#E2EAF2] border-l-4 border-l-[#2484D6] px-6 py-6 sm:px-8 sm:py-7">
+          <div
+            class="rounded-2xl bg-[#F6F9FC] border border-[#E2EAF2] border-l-4 border-l-[#2484D6] px-6 py-6 sm:px-8 sm:py-7">
             <p class="text-xs font-bold uppercase tracking-wider text-[#2484D6] mb-2">
               Nossa Missão
             </p>
             <p class="text-lg sm:text-xl font-semibold text-[#072642] leading-relaxed max-w-4xl">
-              Revolucionar a experiência em saúde unindo diagnósticos precisos, acompanhamento contínuo e uma jornada digital integrada que coloca o paciente sempre em primeiro lugar.
+              Revolucionar a experiência em saúde unindo diagnósticos precisos, acompanhamento contínuo e uma jornada
+              digital integrada que coloca o paciente sempre em primeiro lugar.
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-            <BirusCard
-              v-for="val in values"
-              :key="val.title"
-              accent-top
-              padding="none"
-              class="rounded-2xl border-[#E2EAF2] bg-white h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col"
-            >
+            <BirusCard v-for="val in values" :key="val.title" accent-top padding="none"
+              class="rounded-2xl border-[#E2EAF2] bg-white h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col">
               <div class="p-6 flex flex-col gap-3 flex-1">
                 <div class="flex items-center justify-between">
                   <div class="w-10 h-10 rounded-xl bg-[#EAF2F8] text-[#0D3B66] flex items-center justify-center">
@@ -362,18 +356,10 @@ function submitCareerForm() {
         </div>
 
         <!-- 3. Liderança -->
-        <div
-          v-else-if="activeTabs['quem-somos'] === 'lideranca'"
-          key="lideranca"
-          class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
-        >
-          <BirusCard
-            v-for="m in leadership"
-            :key="m.name"
-            accent-top
-            padding="none"
-            class="rounded-3xl border-[#E2EAF2] bg-white h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col"
-          >
+        <div v-else-if="activeTabs['quem-somos'] === 'lideranca'" key="lideranca"
+          class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <BirusCard v-for="m in leadership" :key="m.name" accent-top padding="none"
+            class="rounded-3xl border-[#E2EAF2] bg-white h-full flex flex-col [&>div:last-child]:flex-1 [&>div:last-child]:flex [&>div:last-child]:flex-col">
             <div class="p-6 flex flex-col justify-between gap-4 flex-1">
               <div class="space-y-4">
                 <div class="flex items-center gap-3.5">
@@ -386,37 +372,19 @@ function submitCareerForm() {
                 </div>
                 <p class="text-sm text-[#3B4F66] leading-relaxed">{{ m.bio }}</p>
               </div>
-
-              <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#F1F5F9] mt-auto">
-                <BirusBadge
-                  v-for="t in m.tags"
-                  :key="t"
-                  variant="secondary"
-                  class="bg-[#F6F9FC] text-[#0D3B66] border-0 text-[11px]"
-                >
-                  {{ t }}
-                </BirusBadge>
-              </div>
             </div>
           </BirusCard>
         </div>
 
         <!-- 4. Estrutura e governança clínica -->
-        <div
-          v-else-if="activeTabs['quem-somos'] === 'estrutura-e-governanca-clinica'"
-          key="estrutura-e-governanca-clinica"
-          class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch"
-        >
-          <BirusCard
-            v-for="g in governanceCards"
-            :key="g.title"
-            accent-top
-            padding="none"
-            class="rounded-2xl border-[#E2EAF2] bg-[#F6F9FC] h-full"
-          >
+        <div v-else-if="activeTabs['quem-somos'] === 'estrutura-e-governanca-clinica'"
+          key="estrutura-e-governanca-clinica" class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+          <BirusCard v-for="g in governanceCards" :key="g.title" accent-top padding="none"
+            class="rounded-2xl border-[#E2EAF2] bg-[#F6F9FC] h-full">
             <div class="p-6 space-y-3">
               <div class="flex items-center justify-between gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white border border-[#E2EAF2] text-[#0D3B66] flex items-center justify-center">
+                <div
+                  class="w-10 h-10 rounded-xl bg-white border border-[#E2EAF2] text-[#0D3B66] flex items-center justify-center">
                   <component :is="g.icon" class="w-5 h-5" />
                 </div>
                 <BirusBadge variant="secondary" class="bg-white text-[#2484D6] border-[#CBD8E6] text-xs">
@@ -430,27 +398,22 @@ function submitCareerForm() {
         </div>
 
         <!-- 5. Qualidade, segurança e privacidade -->
-        <div
-          v-else-if="activeTabs['quem-somos'] === 'qualidade-seguranca-e-privacidade'"
-          key="qualidade-seguranca-e-privacidade"
-          class="space-y-5"
-        >
+        <div v-else-if="activeTabs['quem-somos'] === 'qualidade-seguranca-e-privacidade'"
+          key="qualidade-seguranca-e-privacidade" class="space-y-5">
           <BirusTable :columns="securityColumns" :rows="securityRows" striped />
         </div>
 
         <!-- 6. Grupo CSM -->
-        <div
-          v-else-if="activeTabs['quem-somos'] === 'grupo-csm'"
-          key="grupo-csm"
-          class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
-        >
+        <div v-else-if="activeTabs['quem-somos'] === 'grupo-csm'" key="grupo-csm"
+          class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           <BirusCard accent-top padding="none" class="rounded-3xl border-[#E2EAF2] bg-white h-full">
             <div class="p-7 space-y-3">
               <BirusBadge class="bg-[#EAF2F8] text-[#0D3B66] border-0 text-xs">Controladora Assistencial</BirusBadge>
               <h3 class="text-xl font-bold text-[#072642]">CSM Saúde e Tecnologia S/A</h3>
               <p class="text-xs font-semibold text-[#2484D6]">CNPJ 59.209.792/0001-51 • CREMEB nº 18.366</p>
               <p class="text-sm text-[#52657A] leading-relaxed">
-                Responsável pela prestação dos serviços médicos ambulatoriais a distância, coordenação dos programas de saúde e guarda legal de 20 anos dos prontuários.
+                Responsável pela prestação dos serviços médicos ambulatoriais a distância, coordenação dos programas de
+                saúde e guarda legal de 20 anos dos prontuários.
               </p>
             </div>
           </BirusCard>
@@ -461,47 +424,40 @@ function submitCareerForm() {
               <h3 class="text-xl font-bold text-[#072642]">CSM Tecnologia e Gestão S/A</h3>
               <p class="text-xs font-semibold text-[#2484D6]">CNPJ 55.196.025/0001-02</p>
               <p class="text-sm text-[#52657A] leading-relaxed">
-                Responsável pelo desenvolvimento, hospedagem e manutenção segura do aplicativo O Bom Doutor e da Plataforma de Atendimento (arts. 5º, VII, 39 e 42 da LGPD).
+                Responsável pelo desenvolvimento, hospedagem e manutenção segura do aplicativo O Bom Doutor e da
+                Plataforma de Atendimento (arts. 5º, VII, 39 e 42 da LGPD).
               </p>
             </div>
           </BirusCard>
         </div>
 
         <!-- 7. Trabalhe conosco -->
-        <div
-          v-else-if="activeTabs['quem-somos'] === 'trabalhe-conosco'"
-          key="trabalhe-conosco"
-          class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
-        >
+        <div v-else-if="activeTabs['quem-somos'] === 'trabalhe-conosco'" key="trabalhe-conosco"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-6 space-y-4">
-            <div
-              v-for="area in [
-                {
-                  id: 'medicina',
-                  title: 'Corpo Clínico & AMO (Atendimento Médico Online)',
-                  sub: 'Médicos Generalistas e Especialistas • Remoto / Salvador-BA',
-                  desc: 'Atuação em triagem avançada, Atendimento Clínico, Corpo Saudável e acompanhamento longitudinal.',
-                },
-                {
-                  id: 'saude-mental',
-                  title: 'Programa Mente Saudável',
-                  sub: 'Psicólogos e Psiquiatras • Remoto / Híbrido',
-                  desc: 'Acolhimento emocional em programas individuais e corporativos alinhados à NR-1.',
-                },
-                {
-                  id: 'tecnologia',
-                  title: 'Engenharia, Produto & IA Clínica',
-                  sub: 'Vue 3, Backend, Dados & QA • Híbrido / Salvador-BA',
-                  desc: 'Evolução da plataforma O Bom Doutor e interoperabilidade em saúde (CNS/SUS).',
-                },
-              ]"
-              :key="area.id"
-              :class="[
-                'rounded-2xl p-5 border transition-all cursor-pointer',
-                careerForm.area === area.id ? 'border-[#2484D6] bg-[#F6F9FC]' : 'border-[#E2EAF2] bg-white',
-              ]"
-              @click="careerForm.area = area.id"
-            >
+            <div v-for="area in [
+              {
+                id: 'medicina',
+                title: 'Corpo Clínico & AMO (Atendimento Médico Online)',
+                sub: 'Médicos Generalistas e Especialistas • Remoto / Salvador-BA',
+                desc: 'Atuação em triagem avançada, Atendimento Clínico, Corpo Saudável e acompanhamento longitudinal.',
+              },
+              {
+                id: 'saude-mental',
+                title: 'Programa Mente Saudável',
+                sub: 'Psicólogos e Psiquiatras • Remoto / Híbrido',
+                desc: 'Acolhimento emocional em programas individuais e corporativos alinhados à NR-1.',
+              },
+              {
+                id: 'tecnologia',
+                title: 'Engenharia, Produto & IA Clínica',
+                sub: 'Vue 3, Backend, Dados & QA • Híbrido / Salvador-BA',
+                desc: 'Evolução da plataforma O Bom Doutor e interoperabilidade em saúde (CNS/SUS).',
+              },
+            ]" :key="area.id" :class="[
+              'rounded-2xl p-5 border transition-all cursor-pointer',
+              careerForm.area === area.id ? 'border-[#2484D6] bg-[#F6F9FC]' : 'border-[#E2EAF2] bg-white',
+            ]" @click="careerForm.area = area.id">
               <h3 class="font-bold text-base text-[#072642]">{{ area.title }}</h3>
               <p class="text-xs font-semibold text-[#2484D6] mt-0.5">{{ area.sub }}</p>
               <p class="text-sm text-[#52657A] mt-2 leading-relaxed">{{ area.desc }}</p>
@@ -521,23 +477,15 @@ function submitCareerForm() {
               <BirusSelect v-model="careerForm.area" label="Área de interesse" :options="careerAreaOptions" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <BirusInput v-model="careerForm.name" label="Nome completo" placeholder="Seu nome" required />
-                <BirusInput v-model="careerForm.email" type="email" label="E-mail" placeholder="email@exemplo.com" required />
+                <BirusInput v-model="careerForm.email" type="email" label="E-mail" placeholder="email@exemplo.com"
+                  required />
               </div>
-              <BirusInput v-model="careerForm.linkedin" label="LinkedIn ou Lattes" placeholder="https://linkedin.com/in/..." />
-              <BirusFileUpload
-                v-model="careerFiles"
-                accept=".pdf,.doc,.docx"
-                :multiple="false"
-                :max-size-mb="5"
-                label="Currículo (PDF até 5MB)"
-                hint="Arraste ou clique para anexar"
-              />
-              <BirusButton
-                type="submit"
-                block
-                :loading="careerSubmitting"
-                class="bg-[#0D3B66] hover:bg-[#072642] text-white rounded-full border-0"
-              >
+              <BirusInput v-model="careerForm.linkedin" label="LinkedIn ou Lattes"
+                placeholder="https://linkedin.com/in/..." />
+              <BirusFileUpload v-model="careerFiles" accept=".pdf,.doc,.docx" :multiple="false" :max-size-mb="5"
+                label="Currículo (PDF até 5MB)" hint="Arraste ou clique para anexar" />
+              <BirusButton type="submit" block :loading="careerSubmitting"
+                class="bg-[#0D3B66] hover:bg-[#072642] text-white rounded-full border-0">
                 Enviar candidatura
               </BirusButton>
             </form>

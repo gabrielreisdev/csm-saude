@@ -99,13 +99,13 @@ const router = createRouter({
       path: '/conteudos',
       name: 'conteudos',
       component: () => import('@/views/ConteudosView.vue'),
-      meta: { title: 'Conteúdos' },
+      meta: { title: 'Notícias' },
     },
     {
       path: '/conteudos/novo',
       name: 'conteudos-novo',
       component: () => import('@/views/BlogCreateView.vue'),
-      meta: { title: 'Criar artigo — Blog' },
+      meta: { title: 'Criar notícia — Notícias' },
     },
     { path: '/conteudos/blog', redirect: '/conteudos#blog' },
     { path: '/conteudos/categorias', redirect: '/conteudos#categorias' },
@@ -114,7 +114,7 @@ const router = createRouter({
       path: '/conteudos/:slug',
       name: 'conteudos-post',
       component: () => import('@/views/BlogPostView.vue'),
-      meta: { title: 'Artigo — Blog' },
+      meta: { title: 'Notícia' },
     },
 
     // =========================================================================
