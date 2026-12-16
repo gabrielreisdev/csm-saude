@@ -190,7 +190,7 @@ function submitCareerForm() {
           <div class="lg:col-span-6">
             <div
               class="rounded-3xl overflow-hidden border border-[#E2EAF2] shadow-[0_20px_50px_-20px_rgba(7,38,66,0.18)]">
-              <img :src="block.image" :alt="block.imageAlt" class="w-full h-[300px] sm:h-[300px] object-fit" />
+              <img :src="block.image" :alt="block.imageAlt" class="w-full h-[300px] sm:h-[300px] object-cover" />
             </div>
           </div>
         </section>
@@ -313,21 +313,21 @@ function submitCareerForm() {
               {
                 title: 'Atendimento Clínico',
                 badge: 'PAC',
-                image: '/images/background-pac.webp',
+                image: '/images/background-pac.png',
                 to: '/programas/atendimento-clinico',
                 desc: 'Prevenção, diagnóstico precoce e consultas com plano individual de saúde.',
               },
               {
                 title: 'Corpo Saudável',
                 badge: 'PCS',
-                image: '/images/background-pcs.webp',
+                image: '/images/background-pcs.png',
                 to: '/programas/corpo-saudavel',
                 desc: 'Hábitos sustentáveis, controle metabólico e prevenção de doenças crônicas.',
               },
               {
                 title: 'Mente Saudável',
                 badge: 'PMS',
-                image: '/images/background-pms.webp',
+                image: '/images/background-pms.png',
                 to: '/programas/mente-saudavel',
                 desc: 'Equilíbrio emocional com acompanhamento individualizado e sigiloso.',
               },
@@ -370,7 +370,7 @@ function submitCareerForm() {
                   programas.
                 </p>
               </div>
-              <RouterLink to="/programas/plataforma-o-bom-doutor" class="shrink-0">
+              <RouterLink to="/o-bom-doutor" class="shrink-0">
                 <BirusButton class="bg-[#2484D6] hover:bg-[#196BB5] text-white rounded-full border-0 gap-2">
                   Conhecer a plataforma
                   <ArrowRight class="w-4 h-4" />

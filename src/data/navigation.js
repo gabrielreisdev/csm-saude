@@ -52,17 +52,24 @@ export const NAV_SECTIONS = [
     ],
   },
   {
+    key: 'o-bom-doutor',
+    id: 'o-bom-doutor',
+    label: 'O Bom Doutor',
+    tagline: 'Seu assistente médico pessoal em uma plataforma unificada.',
+    items: [],
+  },
+  {
     key: 'programas',
     id: 'programas',
     label: 'Programas',
     tagline: 'Um ecossistema com três programas integrados em saúde.',
     featured: {
-      badge: 'Plataforma Digital',
-      title: 'Plataforma O Bom Doutor',
+      badge: 'Ecossistema CSM',
+      title: 'Cuidado médico integrado',
       description:
-        'Consultas, triagem inteligente, prontuário unificado e acompanhamento longitudinal em um só aplicativo.',
-      ctaLabel: 'Conhecer a plataforma',
-      slug: 'plataforma-o-bom-doutor',
+        'Conheça a arquitetura dos três programas assistenciais e como eles se conectam à sua rotina.',
+      ctaLabel: 'Ver visão geral',
+      slug: 'visao-geral',
     },
     items: [
       {
@@ -88,12 +95,6 @@ export const NAV_SECTIONS = [
         label: 'Mente Saudável',
         icon: 'Brain',
         description: 'Equilíbrio emocional e acompanhamento individualizado contínuo.',
-      },
-      {
-        slug: 'plataforma-o-bom-doutor',
-        label: 'Plataforma O Bom Doutor',
-        icon: 'Smartphone',
-        description: 'Jornada unificada para pacientes, médicos e gestores.',
       },
     ],
   },
@@ -197,18 +198,6 @@ export const NAV_SECTIONS = [
         icon: 'Download',
         description: 'Disponível para iOS, Android e acesso rápido via navegador.',
       },
-      {
-        slug: 'perguntas-frequentes',
-        label: 'Perguntas frequentes',
-        icon: 'HelpCircle',
-        description: 'Dúvidas sobre teleconsulta, receitas, IA médica e privacidade.',
-      },
-      {
-        slug: 'suporte-ao-aplicativo',
-        label: 'Suporte ao aplicativo',
-        icon: 'LifeBuoy',
-        description: 'Canal direto para ajuda técnica com o app O Bom Doutor.',
-      },
     ],
   },
   {
@@ -240,17 +229,17 @@ export const NAV_SECTIONS = [
     ],
   },
   {
-    key: 'trabalhe-conosco',
-    id: 'trabalhe-conosco',
-    label: 'Trabalhe conosco',
-    tagline: 'Oportunidades para médicos, equipe multidisciplinar e tecnologia.',
+    key: 'contato',
+    id: 'contato',
+    label: 'Contato',
+    tagline: 'Fale com nossa equipe ou envie seu currículo para a CSM Saúde.',
     items: [],
   },
 ]
 
 export const CONTACT_SECTION = {
-  id: 'fale-conosco',
-  label: 'Fale conosco',
+  id: 'contato',
+  label: 'Contato',
   items: [
     { slug: 'perfil', label: 'Escolha do perfil', description: 'Direcionamento por tipo de necessidade' },
     { slug: 'canais', label: 'Canais e horários', description: 'E-mails, sede e horários de atendimento' },

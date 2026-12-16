@@ -196,7 +196,7 @@ onBeforeUnmount(() => {
       <!-- Logo -->
       <RouterLink
         to="/"
-        class="flex items-center shrink-0 cursor-pointer active:scale-95 transition-transform duration-150 focus:outline-none"
+        class="flex items-center shrink-0 cursor-pointer active:scale-95 transition-transform duration-150 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2484D6]"
         @click="handleNavClick('inicio')"
       >
         <img
@@ -300,25 +300,14 @@ onBeforeUnmount(() => {
         </div>
       </nav>
 
-      <!-- Ação Direita: Botão Fale Conosco -->
-      <div class="hidden lg:flex items-center shrink-0">
-        <BirusButton
-          class="bg-[#2484D6] hover:bg-[#196BB5] text-white font-semibold text-sm rounded-full px-5 h-10 border-0 shadow-[0_6px_18px_-4px_rgba(36,132,214,0.5)] gap-1.5"
-          @click="handleNavClick('fale-conosco')"
-        >
-          Fale conosco
-          <ArrowRight class="w-3.5 h-3.5" />
-        </BirusButton>
-      </div>
-
       <!-- Controles Mobile -->
       <div class="flex items-center gap-2 lg:hidden">
         <BirusButton
           size="sm"
           class="bg-[#2484D6] hover:bg-[#196BB5] text-white rounded-full px-3.5 text-xs font-semibold border-0"
-          @click="handleNavClick('fale-conosco')"
+          @click="handleNavClick('contato')"
         >
-          Fale conosco
+          Contato
         </BirusButton>
 
         <BirusButton
@@ -477,22 +466,6 @@ onBeforeUnmount(() => {
             <span>{{ sec.label }}</span>
             <ArrowRight class="w-4 h-4 text-[#2484D6]" />
           </button>
-        </div>
-
-        <BirusSeparator label="Contato" />
-
-        <div class="rounded-2xl bg-[#F6F9FC] border border-[#E2EAF2] p-4 space-y-3">
-          <BirusText variant="small" class="text-xs text-[#52657A]">
-            Escolha seu perfil, consulte nossos canais ou envie sua mensagem diretamente à equipe.
-          </BirusText>
-          <BirusButton
-            block
-            class="bg-[#2484D6] hover:bg-[#196BB5] text-white rounded-xl font-semibold gap-2 border-0"
-            @click="handleNavClick('fale-conosco')"
-          >
-            Fale conosco
-            <ArrowRight class="w-4 h-4" />
-          </BirusButton>
         </div>
       </div>
     </BirusDrawer>

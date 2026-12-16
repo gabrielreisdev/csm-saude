@@ -59,6 +59,7 @@ const isDrawerOpen = ref(false)
 const activeCommentId = ref(null)
 const activeInitialText = ref('')
 const replyText = ref('')
+const replyTextareaRef = ref(null)
 const hoveredPinId = ref(null)
 const hoveredBox = ref(null) // { top, left, width, height, label }
 const dragRect = ref(null) // { left, top, width, height } in viewport coords while dragging
@@ -561,6 +562,13 @@ function finishActiveComment() {
   })
 }
 
+function autoResizeReply() {
+  const el = replyTextareaRef.value
+  if (!el) return
+  el.style.height = 'auto'
+  el.style.height = `${el.scrollHeight}px`
+}
+
 function handleAddReply() {
   const current = activeComment.value
   if (!current || !replyText.value.trim()) return
@@ -571,6 +579,11 @@ function handleAddReply() {
     text: replyText.value,
   })
   replyText.value = ''
+  nextTick(() => {
+    if (replyTextareaRef.value) {
+      replyTextareaRef.value.style.height = 'auto'
+    }
+  })
 }
 
 function handleRemoveComment(id) {
@@ -1007,6 +1020,7 @@ onBeforeUnmount(() => {
       class="w-full rounded-xl border border-[#E2EAF2] bg-[#F8FAFC] px-3 py-1.5 text-xs text-[#072642] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2484D6]" />
 
     <BirusTextarea v-model="activeCommentText" :rows="3" auto-resize
+      class="leading-5 py-2 max-h-[13.5rem] !overflow-y-auto"
       placeholder="Escreva o comentário ou mudança sugerida para esta seção..." />
 
     <!-- Thread & Histórico de edições -->
@@ -1058,10 +1072,11 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Adicionar resposta na thread -->
-      <div class="flex items-center gap-1.5 pt-0.5">
-        <input v-model="replyText" type="text" placeholder="Comentar..."
-          class="flex-1 rounded-xl border border-[#CBD8E6] bg-white px-3 py-1.5 text-xs text-[#0B1F33] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2484D6]"
-          @keyup.enter="handleAddReply" />
+      <div class="flex items-end gap-1.5 pt-0.5">
+        <textarea ref="replyTextareaRef" v-model="replyText" rows="1" placeholder="Comentar..."
+          class="flex-1 resize-none overflow-y-auto max-h-[3.75rem] rounded-xl border border-[#CBD8E6] bg-white px-3 py-1.5 text-xs leading-4 text-[#0B1F33] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#2484D6]"
+          @input="autoResizeReply"
+          @keydown.enter.exact.prevent="handleAddReply" />
         <button type="button" title="Adicionar à thread" :disabled="!replyText.trim()"
           class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#0D3B66] hover:bg-[#072642] disabled:opacity-40 text-white cursor-pointer shrink-0 transition-colors"
           @click="handleAddReply">

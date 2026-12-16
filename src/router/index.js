@@ -52,9 +52,13 @@ const router = createRouter({
     },
     {
       path: '/programas/plataforma-o-bom-doutor',
-      name: 'programas-obd',
-      component: ContentPageView,
-      meta: { title: 'Plataforma O Bom Doutor' },
+      redirect: '/o-bom-doutor',
+    },
+    {
+      path: '/o-bom-doutor',
+      name: 'o-bom-doutor',
+      component: () => import('@/views/OBomDoutorView.vue'),
+      meta: { title: 'O Bom Doutor' },
     },
     {
       path: '/programas/resultados-e-evidencias',
@@ -90,7 +94,7 @@ const router = createRouter({
       component: () => import('@/views/ParaVoceView.vue'),
       meta: { title: 'Para você' },
     },
-    { path: '/suporte', redirect: '/para-voce#suporte-ao-aplicativo' },
+    { path: '/suporte', redirect: '/o-bom-doutor#suporte-ao-aplicativo' },
 
     // =========================================================================
     // 6. CONTEÚDOS (página própria com Blog, Seis categorias e Imprensa empilhados)
@@ -118,23 +122,21 @@ const router = createRouter({
     },
 
     // =========================================================================
-    // 7. TRABALHE CONOSCO (página dedicada de carreiras)
+    // 7. CONTATO (página com abas Fale conosco + Trabalhe conosco)
     // =========================================================================
     {
-      path: '/trabalhe-conosco',
-      name: 'trabalhe-conosco',
-      component: () => import('@/views/TrabalheConoscoView.vue'),
-      meta: { title: 'Trabalhe conosco' },
+      path: '/contato',
+      name: 'contato',
+      component: () => import('@/views/ContatoView.vue'),
+      meta: { title: 'Contato' },
     },
-
-    // =========================================================================
-    // 8. FALE CONOSCO (página própria)
-    // =========================================================================
     {
       path: '/fale-conosco',
-      name: 'fale-conosco',
-      component: () => import('@/views/FaleConoscoView.vue'),
-      meta: { title: 'Fale conosco' },
+      redirect: '/contato',
+    },
+    {
+      path: '/trabalhe-conosco',
+      redirect: '/contato?tab=trabalhe-conosco',
     },
 
     // =========================================================================
